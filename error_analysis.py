@@ -9,8 +9,6 @@ A question counts as correct when EM = 1 or F1 >= --f1_threshold (default 0.5).
 Each wrong question gets the FIRST label below that applies:
 
   sai_ten          (only with --aliases) the prediction is another name of the gold entity
-  loi_dinh_dang    format error: the prediction is a refusal / "NOT FOUND" / a reasoning text
-                   instead of an answer (checked before the retrieval labels)
   tra_loi_cuoi_sai the gold answer is already in the final clues / evidence, but the final answer is wrong
   thieu_doan_vang  at least one supporting (gold) passage was never retrieved in any round
   roi_mat_xich     the chain broke: clues were dropped, or unresolved clues remain at the end
@@ -36,11 +34,10 @@ import string
 import unicodedata
 from collections import Counter, OrderedDict
 
-LABELS = ["sai_ten", "loi_dinh_dang", "tra_loi_cuoi_sai", "thieu_doan_vang", "roi_mat_xich", "dien_sai_buoc_giua", "khac"]
+LABELS = ["sai_ten", "tra_loi_cuoi_sai", "thieu_doan_vang", "roi_mat_xich", "dien_sai_buoc_giua", "khac"]
 LABEL_VI = {
     "dung": "Đúng",
     "sai_ten": "Đúng người, sai tên",
-    "loi_dinh_dang": "Lỗi định dạng (từ chối / suy luận dài)",
     "tra_loi_cuoi_sai": "Trả lời cuối sai (bộ ba đã có đáp án)",
     "thieu_doan_vang": "Không tìm thấy đoạn vàng",
     "roi_mat_xich": "Rơi mắt xích (bộ ba bị bỏ / chưa giải)",
@@ -141,6 +138,8 @@ def analyse(record, trace, gold, alias_groups, f1_threshold):
             "question": record.get("question", ""), "prediction": record.get("prediction", ""),
             "gold": " | ".join(record.get("gold_answers", []))}
     correct = record["em"] >= 1.0 or record["f1"] >= f1_threshold
+    # side column, not a label: "unknown" is often the result of a broken chain, which the label keeps
+    info["format_error"] = is_format_error(record.get("prediction", ""), record.get("gold_answers", []))
     retrieved, initial, final_clues, evidence, unresolved, dropped = [], [], [], "", 0, None
     if trace:
         for it in trace.get("iterations", []):
@@ -177,8 +176,6 @@ def analyse(record, trace, gold, alias_groups, f1_threshold):
     label = "khac"
     if alias_groups and any(norm(pred) in g and any(norm(x) in g for x in golds) for g in alias_groups):
         label = "sai_ten"
-    elif is_format_error(pred, golds):
-        label = "loi_dinh_dang"
     elif any(contains(text, g) for g in golds):
         label = "tra_loi_cuoi_sai"
     elif gold_docs and found is not None and found < len(gold_docs):
@@ -213,11 +210,12 @@ def count_table(rows, title):
     groups = ["tổng"] + sorted({f"{r['hops']} bước" for r in rows if r.get("hops")})
     order = ["dung"] + LABELS
     lines = [f"### {title}", "", "| Nhãn | " + " | ".join(groups) + " |", "|---|" + "---|" * len(groups)]
-    per = {}
+    per, fmt = {}, {}
     for g in groups:
         sel = [r for r in rows if g == "tổng" or f"{r.get('hops')} bước" == g]
         wrong = [r for r in sel if r["label"] != "dung"]
         per[g] = (Counter(r["label"] for r in sel), len(sel), len(wrong))
+        fmt[g] = Counter(r["label"] for r in wrong if r.get("format_error"))  # wrong answers only
     for lab in order:
         if all(per[g][0][lab] == 0 for g in groups):
             continue
@@ -227,8 +225,11 @@ def count_table(rows, title):
             if lab == "dung":
                 cells.append(f"{c[lab]} ({100 * c[lab] / n:.1f}% số câu)" if n else "–")
             else:
-                cells.append(f"{c[lab]} ({100 * c[lab] / nw:.1f}% câu sai)" if nw else "–")
+                k = fmt[g][lab]
+                cells.append((f"{c[lab]} ({100 * c[lab] / nw:.1f}% câu sai)" + (f", định dạng {k}" if k else ""))
+                             if nw else "–")
         lines.append(f"| {LABEL_VI[lab]} | " + " | ".join(cells) + " |")
+    lines.append("| *trong đó lỗi định dạng* | " + " | ".join(str(sum(fmt[g].values())) for g in groups) + " |")
     lines.append("| **Số câu / số câu sai** | " + " | ".join(f"{per[g][1]} / {per[g][2]}" for g in groups) + " |")
     return "\n".join(lines) + "\n"
 
@@ -271,9 +272,13 @@ def main(argv=None):
         print(f"Lưu ý: chỉ có vết cho {n_trace}/{len(rows)} câu.")
 
     write_csv(os.path.join(out_dir, f"errors_{name}.csv"), rows)
+    with open(os.path.join(out_dir, f"errors_{name}.json"), "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=1)
     md = f"# Phân tích lỗi: {name}\n\n" + count_table(rows, s.get("method", name))
     md += ("\nNhãn được gán tự động theo thứ tự: sai tên → trả lời cuối sai → không tìm thấy đoạn vàng → "
-           "rơi mắt xích → điền sai bước giữa → khác. Cần kiểm tay một mẫu (--sample) để báo độ tin cậy.\n")
+           "rơi mắt xích → điền sai bước giữa → khác. Cột phụ `format_error` đánh dấu câu trả lời là từ chối / "
+           "NOT FOUND / đoạn suy luận thay cho đáp án (không đổi nhãn chính). "
+           "Cần kiểm tay một mẫu (--sample) để báo độ tin cậy.\n")
 
     if args.compare:
         s2, rows2, _, _ = label_run(args.compare, args.dataset_file, args.compare_trace_dir, alias_groups,

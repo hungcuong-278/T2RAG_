@@ -188,15 +188,16 @@ class TestEndToEnd(unittest.TestCase):
         self.in_root(error_analysis.main, [self.results["plus"]])
         orig, plus = self.labels("trag"), self.labels("plus")
         # Original T2RAG loses the 3-hop chain after round 1 (bug L1) -> broken chain.
-        # the original T2RAG answers "unknown" when its chain breaks: a format error comes first
-        self.assertEqual(orig["3hop1__bachdang"]["label"], "loi_dinh_dang")
+        self.assertEqual(orig["3hop1__bachdang"]["label"], "roi_mat_xich")
+        # its answer is "unknown": flagged in the side column, the label keeps the broken chain
+        self.assertEqual(orig["3hop1__bachdang"]["format_error"], "True")
         self.assertEqual(orig["3hop1__bachdang"]["has_trace"], "True")
         self.assertEqual(plus["3hop1__bachdang"]["label"], "dung")
         cmp_files = [f for f in os.listdir(os.path.join(self.root, "outputs", "results")) if f.startswith("errors_compare")]
         self.assertEqual(len(cmp_files), 1)
         text = read(os.path.join(self.root, "outputs", "results", cmp_files[0]))
         # The fake LLM has no script for the 2-hop question, so both runs miss it; B fixes the 3-hop one.
-        self.assertIn("| Lỗi định dạng (từ chối / suy luận dài) | 2 | 1 |", text)  # both answers are "unknown"
+        self.assertIn("| Rơi mắt xích (bộ ba bị bỏ / chưa giải) | 2 | 1 |", text)
 
     def test_make_table_on_real_runs(self):
         import make_table
@@ -277,7 +278,7 @@ class TestCheckDataset(unittest.TestCase):
 
 
 class TestFormatErrorLabel(unittest.TestCase):
-    def test_format_error_comes_before_retrieval_labels(self):
+    def test_format_error_is_a_side_column(self):
         from error_analysis import analyse, is_format_error
         gold = {"gold_docs": ["T\nA", "U\nB"]}
         trace = {"iterations": [{"step_2_retrieval_and_expansion": {"retrieved_passages": [{"text": "T\nA"}]}}],
@@ -285,10 +286,22 @@ class TestFormatErrorLabel(unittest.TestCase):
         for pred in ["Để trả lời câu hỏi này, cần biết năm sinh của ông", "NOT FOUND",
                      "[Not provided in context passages]", "Không có thông tin"]:
             r = {"qid": "q", "em": 0.0, "f1": 0.0, "prediction": pred, "gold_answers": ["1288"]}
-            self.assertEqual(analyse(r, trace, gold, [], 0.5)["label"], "loi_dinh_dang", pred)
-        # a short wrong answer with a missing gold passage keeps the retrieval label
+            out = analyse(r, trace, gold, [], 0.5)
+            self.assertEqual(out["label"], "thieu_doan_vang", pred)  # primary label unchanged
+            self.assertTrue(out["format_error"], pred)
         r = {"qid": "q", "em": 0.0, "f1": 0.0, "prediction": "Trần Quang Khải", "gold_answers": ["Trần Hưng Đạo"]}
-        self.assertEqual(analyse(r, trace, gold, [], 0.5)["label"], "thieu_doan_vang")
+        out = analyse(r, trace, gold, [], 0.5)
+        self.assertEqual(out["label"], "thieu_doan_vang")
+        self.assertFalse(out["format_error"])
+        # the summary table gets a "trong đó lỗi định dạng" line
+        from error_analysis import count_table
+        rows = [dict(analyse({"qid": "a", "em": 0.0, "f1": 0.0, "prediction": "NOT FOUND", "gold_answers": ["x"],
+                              "hops": 2}, trace, gold, [], 0.5)),
+                dict(analyse({"qid": "b", "em": 0.0, "f1": 0.0, "prediction": "y", "gold_answers": ["x"],
+                              "hops": 2}, trace, gold, [], 0.5))]
+        md = count_table(rows, "t")
+        self.assertIn("| *trong đó lỗi định dạng* | 1 | 1 |", md)
+        self.assertIn("định dạng 1", md)
         self.assertFalse(is_format_error("Na Uy", ["Na Uy"]))
         self.assertFalse(is_format_error("Trận Bạch Đằng năm 1288 trên sông Bạch Đằng", ["trận Bạch Đằng 1288"]))
         self.assertTrue(is_format_error(" ".join(["từ"] * 30), ["Hà Nội"]))
