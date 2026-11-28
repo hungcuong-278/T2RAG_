@@ -50,6 +50,24 @@ LABEL_VI = {
 LANG = {"value": "en"}  # set from the run (summary.lang, or vi for vnhistory*)
 
 
+# Refusals, "not found" and reasoning texts given instead of an answer (Vietnamese and English).
+FORMAT_ERROR = re.compile(
+    r"(not\s*found|not provided|no information|cannot be determined|unknown|n/a\b|"
+    r"không (rõ|có thông tin|tìm thấy|xác định được|được cung cấp|đề cập)|chưa (rõ|có thông tin)|"
+    r"^\W*(để trả lời|dựa (vào|trên)|theo (các )?(manh mối|thông tin|đoạn)|to answer|based on|"
+    r"the (question|context|passages?)|according to))",
+    re.IGNORECASE)
+
+
+def is_format_error(prediction, golds, max_words=15):
+    """A refusal / reasoning text instead of an answer; long answers count only if far longer than the gold."""
+    pred = str(prediction or "").strip()
+    if not pred or FORMAT_ERROR.search(pred):
+        return True
+    gold_words = max((len(str(g).split()) for g in golds), default=1)
+    return len(pred.split()) > max(max_words, 3 * gold_words)
+
+
 def norm(text):
     text = unicodedata.normalize("NFC", str(text)).lower()
     if LANG["value"] == "vi":  # Unicode punctuation; keep "an" (a Vietnamese syllable)
@@ -120,6 +138,8 @@ def analyse(record, trace, gold, alias_groups, f1_threshold):
             "question": record.get("question", ""), "prediction": record.get("prediction", ""),
             "gold": " | ".join(record.get("gold_answers", []))}
     correct = record["em"] >= 1.0 or record["f1"] >= f1_threshold
+    # side column, not a label: "unknown" is often the result of a broken chain, which the label keeps
+    info["format_error"] = is_format_error(record.get("prediction", ""), record.get("gold_answers", []))
     retrieved, initial, final_clues, evidence, unresolved, dropped = [], [], [], "", 0, None
     if trace:
         for it in trace.get("iterations", []):
@@ -190,11 +210,12 @@ def count_table(rows, title):
     groups = ["tổng"] + sorted({f"{r['hops']} bước" for r in rows if r.get("hops")})
     order = ["dung"] + LABELS
     lines = [f"### {title}", "", "| Nhãn | " + " | ".join(groups) + " |", "|---|" + "---|" * len(groups)]
-    per = {}
+    per, fmt = {}, {}
     for g in groups:
         sel = [r for r in rows if g == "tổng" or f"{r.get('hops')} bước" == g]
         wrong = [r for r in sel if r["label"] != "dung"]
         per[g] = (Counter(r["label"] for r in sel), len(sel), len(wrong))
+        fmt[g] = Counter(r["label"] for r in wrong if r.get("format_error"))  # wrong answers only
     for lab in order:
         if all(per[g][0][lab] == 0 for g in groups):
             continue
@@ -204,8 +225,11 @@ def count_table(rows, title):
             if lab == "dung":
                 cells.append(f"{c[lab]} ({100 * c[lab] / n:.1f}% số câu)" if n else "–")
             else:
-                cells.append(f"{c[lab]} ({100 * c[lab] / nw:.1f}% câu sai)" if nw else "–")
+                k = fmt[g][lab]
+                cells.append((f"{c[lab]} ({100 * c[lab] / nw:.1f}% câu sai)" + (f", định dạng {k}" if k else ""))
+                             if nw else "–")
         lines.append(f"| {LABEL_VI[lab]} | " + " | ".join(cells) + " |")
+    lines.append("| *trong đó lỗi định dạng* | " + " | ".join(str(sum(fmt[g].values())) for g in groups) + " |")
     lines.append("| **Số câu / số câu sai** | " + " | ".join(f"{per[g][1]} / {per[g][2]}" for g in groups) + " |")
     return "\n".join(lines) + "\n"
 
@@ -248,9 +272,13 @@ def main(argv=None):
         print(f"Lưu ý: chỉ có vết cho {n_trace}/{len(rows)} câu.")
 
     write_csv(os.path.join(out_dir, f"errors_{name}.csv"), rows)
+    with open(os.path.join(out_dir, f"errors_{name}.json"), "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=1)
     md = f"# Phân tích lỗi: {name}\n\n" + count_table(rows, s.get("method", name))
     md += ("\nNhãn được gán tự động theo thứ tự: sai tên → trả lời cuối sai → không tìm thấy đoạn vàng → "
-           "rơi mắt xích → điền sai bước giữa → khác. Cần kiểm tay một mẫu (--sample) để báo độ tin cậy.\n")
+           "rơi mắt xích → điền sai bước giữa → khác. Cột phụ `format_error` đánh dấu câu trả lời là từ chối / "
+           "NOT FOUND / đoạn suy luận thay cho đáp án (không đổi nhãn chính). "
+           "Cần kiểm tay một mẫu (--sample) để báo độ tin cậy.\n")
 
     if args.compare:
         s2, rows2, _, _ = label_run(args.compare, args.dataset_file, args.compare_trace_dir, alias_groups,

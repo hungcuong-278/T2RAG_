@@ -224,6 +224,8 @@ class TestEndToEnd(unittest.TestCase):
         orig, plus = self.labels("trag"), self.labels("plus")
         # Original T2RAG loses the 3-hop chain after round 1 (bug L1) -> broken chain.
         self.assertEqual(orig["3hop1__bachdang"]["label"], "roi_mat_xich")
+        # its answer is "unknown": flagged in the side column, the label keeps the broken chain
+        self.assertEqual(orig["3hop1__bachdang"]["format_error"], "True")
         self.assertEqual(orig["3hop1__bachdang"]["has_trace"], "True")
         self.assertEqual(plus["3hop1__bachdang"]["label"], "dung")
         cmp_files = [f for f in os.listdir(os.path.join(self.root, "outputs", "results")) if f.startswith("errors_compare")]
@@ -308,6 +310,36 @@ class TestCheckDataset(unittest.TestCase):
         oie["docs"][0]["extracted_triples"].append(["only", "two"])
         json.dump(oie, open(oie_path, "w"))
         self.assertEqual(check_vnhistory.main(["--dataset", "fake", "--root", self.root]), 1)
+
+
+class TestFormatErrorLabel(unittest.TestCase):
+    def test_format_error_is_a_side_column(self):
+        from error_analysis import analyse, is_format_error
+        gold = {"gold_docs": ["T\nA", "U\nB"]}
+        trace = {"iterations": [{"step_2_retrieval_and_expansion": {"retrieved_passages": [{"text": "T\nA"}]}}],
+                 "step_1_reasoning": {"all_triples": [{}]}, "final_results": {"all_final_clues": []}}
+        for pred in ["Để trả lời câu hỏi này, cần biết năm sinh của ông", "NOT FOUND",
+                     "[Not provided in context passages]", "Không có thông tin"]:
+            r = {"qid": "q", "em": 0.0, "f1": 0.0, "prediction": pred, "gold_answers": ["1288"]}
+            out = analyse(r, trace, gold, [], 0.5)
+            self.assertEqual(out["label"], "thieu_doan_vang", pred)  # primary label unchanged
+            self.assertTrue(out["format_error"], pred)
+        r = {"qid": "q", "em": 0.0, "f1": 0.0, "prediction": "Trần Quang Khải", "gold_answers": ["Trần Hưng Đạo"]}
+        out = analyse(r, trace, gold, [], 0.5)
+        self.assertEqual(out["label"], "thieu_doan_vang")
+        self.assertFalse(out["format_error"])
+        # the summary table gets a "trong đó lỗi định dạng" line
+        from error_analysis import count_table
+        rows = [dict(analyse({"qid": "a", "em": 0.0, "f1": 0.0, "prediction": "NOT FOUND", "gold_answers": ["x"],
+                              "hops": 2}, trace, gold, [], 0.5)),
+                dict(analyse({"qid": "b", "em": 0.0, "f1": 0.0, "prediction": "y", "gold_answers": ["x"],
+                              "hops": 2}, trace, gold, [], 0.5))]
+        md = count_table(rows, "t")
+        self.assertIn("| *trong đó lỗi định dạng* | 1 | 1 |", md)
+        self.assertIn("định dạng 1", md)
+        self.assertFalse(is_format_error("Na Uy", ["Na Uy"]))
+        self.assertFalse(is_format_error("Trận Bạch Đằng năm 1288 trên sông Bạch Đằng", ["trận Bạch Đằng 1288"]))
+        self.assertTrue(is_format_error(" ".join(["từ"] * 30), ["Hà Nội"]))
 
 
 if __name__ == "__main__":
