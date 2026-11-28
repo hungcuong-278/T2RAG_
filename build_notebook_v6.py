@@ -86,7 +86,7 @@ for name in ['GWAI_API_KEY', 'GWAI_API_KEY_2', 'GWAI_API_KEY_3', 'GWAI_API_KEY_4
     except Exception:
         pass
 os.environ['OPENAI_API_KEY'] = 'local-proxy'   # run_colab.py chỉ cần một giá trị bất kỳ; proxy gắn key thật
-proxy = subprocess.Popen(['python', 'data_vi/gw_proxy.py', '--port', '4000', '--timeout', '180'],
+proxy = subprocess.Popen(['python', 'data_vi/gw_proxy.py', '--port', '4000', '--timeout', '180', '--deadline', '300'],
                          cwd='/content/T2RAG', env=env, start_new_session=True,
                          stdout=open('/content/gw_proxy.log', 'a'), stderr=subprocess.STDOUT)
 for _ in range(30):
