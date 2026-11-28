@@ -256,6 +256,14 @@ def mark(text, answer, question=""):
         return text
     q = set(syllables(question))
     best = max(sents, key=lambda x: len(q & set(syllables(x))))
+    # The fact may continue in the next sentence ("He opened a school ... like X"): extend when that sentence adds question words.
+    alls = sentences(text)
+    i = alls.index(best)
+    if i + 1 < len(alls):
+        nxt = alls[i + 1]
+        if len((q & set(syllables(nxt))) - set(syllables(best))) >= 2:
+            span = text[text.find(best):text.find(nxt, text.find(best)) + len(nxt)]
+            return text.replace(span, f">>> {span} <<<", 1)
     return text.replace(best, f">>> {best} <<<", 1)
 
 

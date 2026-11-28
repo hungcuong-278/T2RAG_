@@ -61,6 +61,15 @@ class TestCheck(unittest.TestCase):
         text = "Hưng Đạo Vương rút về Vạn Kiếp. Hưng Đạo Vương thảo bài hịch."
         self.assertIn(">>> Hưng Đạo Vương thảo bài hịch. <<<", ch.mark(text, "Hưng Đạo Vương", "Ai thảo bài hịch?"))
 
+    def test_mark_extends_to_next_sentence(self):
+        text = "Trần Ích Tắc là hoàng tử. Ông mở học đường, đào tạo Mạc Đĩnh Chi. Ông giỏi cờ."
+        out = ch.mark(text, "Trần Ích Tắc", "Mạc Đĩnh Chi từng được hoàng tử nào đào tạo ở học đường?")
+        self.assertIn(">>> Trần Ích Tắc là hoàng tử. Ông mở học đường, đào tạo Mạc Đĩnh Chi. <<<", out)
+
+    def test_mark_does_not_extend_without_new_words(self):
+        text = "Hưng Đạo Vương thảo bài hịch. Quân sĩ đọc hịch."
+        self.assertIn(">>> Hưng Đạo Vương thảo bài hịch. <<<", ch.mark(text, "Hưng Đạo Vương", "Ai thảo bài hịch?"))
+
     def test_sentences_keep_question_mark_in_dates(self):
         self.assertEqual(len(ch.sentences("Linh Từ (? - 1259), là vợ vua. Bà mất.")), 2)
 
