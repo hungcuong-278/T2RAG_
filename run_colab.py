@@ -89,7 +89,10 @@ def vi_tone_canonical(syllable):
     Rule (old style): a vowel with a hat or horn (ê ô ơ â ă ư; the second one of ươ, uô, iê)
     takes the tone; otherwise the last vowel if a consonant follows, else the first vowel of a
     two-vowel nucleus and the middle one of a three-vowel nucleus. "qu" and "gi" + vowel count
-    as consonants. Words that are not Vietnamese syllables come back unchanged except NFC."""
+    as consonants. Words that are not Vietnamese syllables come back unchanged except NFC.
+    The input must be lower case (normalize() lowers the text first): an upper-case vowel is not
+    recognised, and a foreign word with one accent may move it ("josé" -> "jóse"), which is harmless
+    because both prediction and gold go through the same function."""
     import unicodedata
     d = unicodedata.normalize("NFD", syllable)
     tones = [ch for ch in d if ch in VI_TONES]

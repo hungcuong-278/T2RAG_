@@ -221,6 +221,15 @@ class TestS5(unittest.TestCase):
                      "Không Lộ", "Nhân Thành hầu Trần Phó Duyệt"):
             self.assertIsNone(rag._answer_problem(good), good)
 
+    def test_detector_na(self):
+        """'Na Uy' (Norway) is an answer, 'N/A' is an abstention."""
+        from src.TRAG_plus import TRAGPlus
+        rag, _ = build(TRAGPlus, fe.chain_rules(), fixes=["s5"])
+        for good in ("Na Uy", "Nam Định", "NA Uy"):
+            self.assertIsNone(rag._answer_problem(good), good)
+        for bad in ("N/A", "n/a", "[N/A]"):
+            self.assertEqual(rag._answer_problem(bad), "abstain", bad)
+
 
 class TestS4(unittest.TestCase):
     def test_supported_values_are_accepted(self):

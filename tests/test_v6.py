@@ -403,3 +403,19 @@ class TestMergeSameFields(unittest.TestCase):
                 merge_results.merge([data(), data(**{k: v})])
         old = {k: v for k, v in base.items() if k not in ("openie_md5", "settings", "lang")}  # an old file
         self.assertEqual(merge_results.differing_fields(base, old), [])
+
+
+class TestToneCanonicalLowerCase(unittest.TestCase):
+    def test_lower_case_contract(self):
+        import run_colab
+        self.assertEqual(run_colab.vi_tone_canonical("hoà"), run_colab.vi_tone_canonical("hòa"))
+        # normalize() (Vietnamese mode) lowers the text first, so upper case never reaches vi_tone_canonical
+        old = os.environ.get("T2RAG_LANG")
+        os.environ["T2RAG_LANG"] = "vi"
+        try:
+            self.assertEqual(run_colab.normalize("HOÀ BÌNH"), run_colab.normalize("hòa bình"))
+        finally:
+            if old is None:
+                del os.environ["T2RAG_LANG"]
+            else:
+                os.environ["T2RAG_LANG"] = old
