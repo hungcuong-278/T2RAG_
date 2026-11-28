@@ -61,6 +61,9 @@ class TestCheck(unittest.TestCase):
         text = "Hưng Đạo Vương rút về Vạn Kiếp. Hưng Đạo Vương thảo bài hịch."
         self.assertIn(">>> Hưng Đạo Vương thảo bài hịch. <<<", ch.mark(text, "Hưng Đạo Vương", "Ai thảo bài hịch?"))
 
+    def test_sentences_keep_question_mark_in_dates(self):
+        self.assertEqual(len(ch.sentences("Linh Từ (? - 1259), là vợ vua. Bà mất.")), 2)
+
     def test_same_entity(self):
         self.assertTrue(ch.same_entity("Trần Khâm", "Trần Nhân Tông", ALIASES))
         self.assertFalse(ch.same_entity("Trần Khâm", "Trận X", ALIASES))

@@ -194,10 +194,21 @@ def write_sheet(path, drafts, results, by_id):
                         d.get("note", ""), "", "", "", "", "", "", ""])
 
 
+def sentences(text):
+    """Split on . ! ? … but not inside "(? - 1259)" or before a lower-case word."""
+    parts, out = re.split(r"(?<=[.!?…])\s+", text), []
+    for p in parts:
+        if out and (not p[:1].isupper() or out[-1].endswith("(?")):
+            out[-1] += " " + p
+        else:
+            out.append(p)
+    return out
+
+
 def mark(text, answer, question=""):
     """Put the sentence holding the step answer, and closest to the step question, between >>> and <<<."""
     short = " ".join(answer.split()[-2:])  # a name is often written without its family name ("Đăng Dung")
-    sents = [x for x in re.split(r"(?<=[.!?…])\s+", text) if fh.contains(x, answer) or fh.contains(x, short)]
+    sents = [x for x in sentences(text) if fh.contains(x, answer) or fh.contains(x, short)]
     if not sents:
         return text
     q = set(syllables(question))
