@@ -6,8 +6,9 @@ Records are concatenated (a question that appears twice keeps the later file), s
 and the summary is recomputed from the records: EM, F1, EM_lenient, F1_lenient, scores by hop,
 recall@5, average LLM calls / tokens, total seconds and errors; total_llm and plus_totals are summed
 over the batches. Fields that must be identical in
-every batch (dataset, method, llm, embedding, answer_format, llm_cache, tag, questions_md5) are
-checked; the run stops if they differ, so batches of different configurations are never mixed.
+every batch (dataset, method, llm, embedding, answer_format, llm_cache, tag, questions_md5, fixes,
+openie_md5, lang, base_method, qa_top_k, max_qa_steps, settings) are checked (a field missing in an old
+file is skipped); the run stops if they differ, so batches of different configurations are never mixed.
 """
 import argparse
 import json
@@ -18,7 +19,23 @@ import run_colab as rc
 
 PLUS_KEYS = ("n_bindings", "bindings_applied", "s4_rejected", "s4_accepted", "n_dropped_clues",
              "s5_extracted", "s5_reasked")
-SAME = ("dataset", "method", "llm", "embedding", "answer_format", "llm_cache", "tag", "questions_md5", "fixes")
+SAME = ("dataset", "method", "llm", "embedding", "answer_format", "llm_cache", "tag", "questions_md5", "fixes",
+        "openie_md5", "lang", "base_method", "qa_top_k", "max_qa_steps", "settings")
+
+
+def differing_fields(a, b):
+    """Fields of SAME that differ between two summaries; a field missing in either (old files) is skipped."""
+    out = []
+    for k in SAME:
+        if k not in a or k not in b:
+            continue
+        x, y = a[k], b[k]
+        if isinstance(x, dict) and isinstance(y, dict):  # settings: compare as dicts
+            if dict(x) != dict(y):
+                out.append(k)
+        elif x != y:
+            out.append(k)
+    return out
 
 
 def sum_dicts(dicts):
@@ -40,7 +57,7 @@ def merge(datas, run_name=None):
     first = datas[0]["summary"]
     for d in datas[1:]:
         s = d["summary"]
-        diff = [k for k in SAME if s.get(k) != first.get(k)]
+        diff = differing_fields(first, s)
         if diff:
             raise SystemExit(f"Cannot merge {s.get('run_name')} with {first.get('run_name')}: different {diff}")
     by_qid = {}

@@ -14,6 +14,9 @@ Outputs (in --out_dir, default "tables"):
     table_cost.md   LLM calls, tokens, rounds, recall@5 and seconds per question
     table_main.csv  one row per (dataset, method, group) with EM, F1, n, p-values
 
+Pooling refuses runs that share one llm_cache (a cache replay is not an independent run) or that differ
+in answer_format, embedding, llm, questions_md5, qa_top_k or max_qa_steps; the pooled tags are printed.
+--pool_map FILE pools exactly the files listed per row: {"row name": ["file1", "file2"]}.
 Repeated runs (--pool_runs): files whose tags differ only by a run suffix (default "_r1", "_r2", ...)
 form one row; each question scores the mean over the runs that answered it, and the † test is the
 same paired bootstrap on those per-question means. The row label shows the number of runs.
@@ -33,6 +36,23 @@ import numpy as np
 
 # ---------------------------------------------------------------- loading
 VN_QID = re.compile(r"^[123]hop_\d+$")
+METHODS = ("trag_plus", "trag", "standard", "hippo", "nor")
+# fields that must be equal for runs to be averaged (--pool_runs / --pool_map); missing ones are skipped
+POOL_SAME = ("answer_format", "embedding", "llm", "questions_md5", "qa_top_k", "max_qa_steps")
+
+
+def method_from_name(path, dataset):
+    """v2 files have no summary.method: take it from '<dataset>_<method>_<llm>_...json'."""
+    name = os.path.splitext(os.path.basename(path))[0]
+    if dataset and name.startswith(dataset + "_"):
+        name = name[len(dataset) + 1:]
+    for m in METHODS:  # trag_plus before trag
+        if name == m or name.startswith(m + "_"):
+            if m == "trag_plus":
+                fx = re.match(r"trag_plus(_fx-[a-z0-9-]+)?", name)
+                return fx.group(0)
+            return m
+    return "unknown"
 
 
 def load_runs(paths):
@@ -49,7 +69,8 @@ def load_runs(paths):
             qids = [str(r.get("qid", "")) for r in data["records"]]
             s["dataset"] = "vnhistory" if qids and all(VN_QID.match(q) for q in qids) else \
                 (s.get("run_name") or "unknown").split("_")[0]
-        s.setdefault("method", "unknown")
+        if not s.get("method"):
+            s["method"] = method_from_name(path, s["dataset"])
         # runs that differ only by --tag (e.g. another S4 threshold) are separate rows
         key = (s["dataset"], s["method"] + (f":{s['tag']}" if s.get("tag") else ""))
         run = runs.setdefault(key, {"summaries": [], "records": OrderedDict(), "files": []})
@@ -61,6 +82,57 @@ def load_runs(paths):
 
 
 SCORE_KEYS = ("em", "f1", "em_lenient", "f1_lenient")
+
+
+def check_poolable(key, members):
+    """Refuse to average runs that are not independent repetitions of one configuration."""
+    sums = [run["summaries"][0] for run in members]
+    names = [s.get("tag") or s.get("run_name") for s in sums]
+    caches = [s.get("llm_cache") for s in sums]
+    if any(not c for c in caches):
+        print(f"WARNING {key}: {sum(not c for c in caches)} file(s) without llm_cache (v2): "
+              "cannot check that the runs are independent")
+    known = [c for c in caches if c]
+    if len(set(known)) < len(known):
+        raise SystemExit(f"Cannot pool {key}: runs {names} share the same llm_cache {known} "
+                         "(a cache replay is not an independent run)")
+    for k in POOL_SAME:
+        vals = [s.get(k) for s in sums if k in s]
+        if len(set(map(str, vals))) > 1:
+            raise SystemExit(f"Cannot pool {key}: runs {names} differ in {k}: {vals}")
+    print(f"pooled {key[1]} ({key[0]}): {names}")
+
+
+def average_members(key, members):
+    check_poolable(key, members)
+    qids = list(OrderedDict.fromkeys(q for run in members for q in run["records"]))
+    records = OrderedDict()
+    for q in qids:
+        rs = [run["records"][q] for run in members if q in run["records"]]
+        rec = copy.deepcopy(rs[0])
+        for k in SCORE_KEYS:
+            vals = [float(r[k]) for r in rs if r.get(k) is not None]
+            rec[k] = float(np.mean(vals)) if vals else None
+        rec["n_runs"] = len(rs)
+        records[q] = rec
+    return {"summaries": [s for run in members for s in run["summaries"]], "records": records,
+            "files": [f for run in members for f in run["files"]], "n_runs": len(members),
+            "member_records": [run["records"] for run in members]}
+
+
+def pool_map_runs(pool_map):
+    """--pool_map: {"row name": [file1, file2, ...]} -> one averaged row per group."""
+    out = OrderedDict()
+    for name, files in pool_map.items():
+        members = [next(iter(load_runs([f]).values())) for f in files]
+        d = members[0]["summaries"][0]["dataset"]
+        key = (d, name)
+        if len(members) == 1:
+            members[0]["n_runs"] = 1
+            out[key] = members[0]
+        else:
+            out[key] = average_members(key, members)
+    return out
 
 
 def pool_runs(runs, suffix=r"_r\d+$"):
@@ -76,19 +148,7 @@ def pool_runs(runs, suffix=r"_r\d+$"):
             members[0]["n_runs"] = 1
             pooled[key] = members[0]
             continue
-        qids = list(OrderedDict.fromkeys(q for run in members for q in run["records"]))
-        records = OrderedDict()
-        for q in qids:
-            rs = [run["records"][q] for run in members if q in run["records"]]
-            rec = copy.deepcopy(rs[0])
-            for k in SCORE_KEYS:
-                vals = [float(r[k]) for r in rs if r.get(k) is not None]
-                rec[k] = float(np.mean(vals)) if vals else None
-            rec["n_runs"] = len(rs)
-            records[q] = rec
-        pooled[key] = {"summaries": [s for run in members for s in run["summaries"]], "records": records,
-                       "files": [f for run in members for f in run["files"]], "n_runs": len(members),
-                       "member_records": [run["records"] for run in members]}
+        pooled[key] = average_members(key, members)
     return pooled
 
 
@@ -146,6 +206,8 @@ def main(argv=None):
                     help="strict = EM / F1 as in the paper; lenient = EM_lenient / F1_lenient (v6 result files)")
     ap.add_argument("--pool_runs", nargs="?", const=r"_r\d+$", default=None, metavar="REGEX",
                     help=r"Average repeated runs whose tags differ only by this suffix (default _r\d+$)")
+    ap.add_argument("--pool_map", default=None, metavar="FILE",
+                    help='JSON {"row name": ["file1", "file2"]}: average exactly these files into one row each')
     ap.add_argument("--price_in", type=float, default=None, help="USD per million input tokens (adds a cost column)")
     ap.add_argument("--price_out", type=float, default=None, help="USD per million output tokens")
     args = ap.parse_args(argv)
@@ -164,11 +226,18 @@ def main(argv=None):
     for pattern in args.glob:
         paths += sorted(glob.glob(pattern))
     paths = list(OrderedDict.fromkeys(paths))
-    if not paths:
+    mapped = OrderedDict()
+    if args.pool_map:
+        with open(args.pool_map, encoding="utf-8") as f:
+            mapped = pool_map_runs(json.load(f, object_pairs_hook=OrderedDict))
+        in_map = {os.path.abspath(p) for run in mapped.values() for p in run["files"]}
+        paths = [p for p in paths if os.path.abspath(p) not in in_map]
+    if not paths and not mapped:
         raise SystemExit("No result files given.")
-    runs = load_runs(paths)
+    runs = load_runs(paths) if paths else OrderedDict()
     if args.pool_runs:
         runs = pool_runs(runs, args.pool_runs)
+    runs.update(mapped)
 
     def row_label(m, labels_):
         n_runs = next((run.get("n_runs", 1) for (_, mm), run in runs.items() if mm == m), 1)

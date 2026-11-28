@@ -273,6 +273,19 @@ class TestRunColabV6(unittest.TestCase):
         self.assertIn("s4_rejected", recs[0])
         self.assertEqual(s["plus_totals"]["n_bindings"], sum(r["n_bindings"] for r in recs))
 
+    def test_summary_records_start_time_and_thinking_mode(self):
+        import re
+        os.environ["T2RAG_THINKING"] = "off"
+        try:
+            _, data = self.run_main(["--method", "trag_plus", "--fixes", "b", "--limit", "1", "--tag", "when"])
+        finally:
+            del os.environ["T2RAG_THINKING"]
+        s = data["summary"]
+        self.assertRegex(s["run_started"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+        self.assertEqual(s["thinking"], "off")
+        import run_colab
+        self.assertIsNone(run_colab.proxy_thinking("https://generativelanguage.googleapis.com/v1beta/openai/"))
+
     def test_batches_merge_to_the_full_run(self):
         import merge_results
         _, full = self.run_main(["--method", "trag_plus", "--fixes", "b,s1", "--limit", "2", "--tag", "full"])
@@ -365,3 +378,44 @@ class TestRescore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMergeSameFields(unittest.TestCase):
+    def test_new_fields_must_match_and_missing_ones_are_skipped(self):
+        import merge_results
+        base = {"dataset": "d", "method": "m", "llm": "x", "embedding": "e", "answer_format": "paper",
+                "llm_cache": "c", "tag": "t", "questions_md5": "q", "fixes": ["b"], "openie_md5": "o", "lang": "vi",
+                "base_method": "trag_plus", "qa_top_k": 5, "max_qa_steps": 3,
+                "settings": {"s1_max_steps": 2, "s2_max_k": 10}}
+        rec = {"qid": "1", "id": "1", "em": 1.0, "f1": 1.0}
+
+        def data(**kw):
+            s = dict(base, run_name="r", num_questions=1, **kw)
+            return {"summary": s, "records": [dict(rec)]}
+
+        self.assertEqual(merge_results.differing_fields(base, dict(base)), [])
+        # settings compared as a dict: key order does not matter
+        self.assertEqual(merge_results.differing_fields(base, dict(base, settings={"s2_max_k": 10, "s1_max_steps": 2})), [])
+        for k, v in [("openie_md5", "other"), ("lang", "en"), ("base_method", "trag"), ("qa_top_k", 10),
+                     ("max_qa_steps", 4), ("settings", {"s1_max_steps": 3, "s2_max_k": 10})]:
+            self.assertEqual(merge_results.differing_fields(base, dict(base, **{k: v})), [k])
+            with self.assertRaises(SystemExit):
+                merge_results.merge([data(), data(**{k: v})])
+        old = {k: v for k, v in base.items() if k not in ("openie_md5", "settings", "lang")}  # an old file
+        self.assertEqual(merge_results.differing_fields(base, old), [])
+
+
+class TestToneCanonicalLowerCase(unittest.TestCase):
+    def test_lower_case_contract(self):
+        import run_colab
+        self.assertEqual(run_colab.vi_tone_canonical("hoà"), run_colab.vi_tone_canonical("hòa"))
+        # normalize() (Vietnamese mode) lowers the text first, so upper case never reaches vi_tone_canonical
+        old = os.environ.get("T2RAG_LANG")
+        os.environ["T2RAG_LANG"] = "vi"
+        try:
+            self.assertEqual(run_colab.normalize("HOÀ BÌNH"), run_colab.normalize("hòa bình"))
+        finally:
+            if old is None:
+                del os.environ["T2RAG_LANG"]
+            else:
+                os.environ["T2RAG_LANG"] = old

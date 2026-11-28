@@ -17,8 +17,10 @@ message, and /v1/usage counts failures by kind. Client errors (400/401/403/404) 
 except a bare 400 "bad request", which the gateway returns at random and which gets one retry.
 
 --timeout is a read timeout of the HTTP client, so a reply that trickles in never hits it (calls of
-290-990 s were seen). --deadline caps the whole attempt: past it the proxy stops waiting, logs a
-"deadline" error and retries (the abandoned call may still finish and be billed by the gateway).
+290-990 s were seen). --deadline (default 300 s) caps one attempt, counted from when the call starts
+running (time waiting for a free worker does not count): past it the proxy stops waiting, logs a
+"deadline" error and retries. The abandoned call may still finish and be billed by the gateway;
+/v1/usage counts them ("abandoned") and also reports the thinking mode and the deadline.
 
 --thinking off (default) sends thinking={"type": "disabled"}. From 2026-11-18 evening the gateway's
 gemini-3.8-flash thinks by default (hidden reasoning tokens, billed as output); all results before that
@@ -45,15 +47,15 @@ def load_keys():
 
 
 class Upstream:
-    def __init__(self, keys, max_tokens, timeout, retries, deadline=None, thinking="off"):
+    def __init__(self, keys, max_tokens, timeout, retries, deadline=None, thinking="off", workers=64):
         if not keys:
             sys.exit("No GWAI_API_KEY* variable set")
         self.keys, self.i, self.lock = keys, 0, threading.Lock()
         self.max_tokens, self.timeout, self.retries = max_tokens, timeout, retries
         self.deadline = deadline or timeout
         self.thinking = thinking
-        self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=64)
-        self.usage = {"calls": 0, "errors": 0, "in": 0, "out": 0}
+        self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+        self.usage = {"calls": 0, "errors": 0, "in": 0, "out": 0, "abandoned": 0}
         self.error_kinds = collections.Counter()
 
     def client(self):
@@ -67,6 +69,29 @@ class Upstream:
             if self.i == idx:
                 self.i += 1
                 print(f"[gw_proxy] key #{idx + 1} reached its cost limit; switching to key #{self.i + 1}", flush=True)
+
+    def call_with_deadline(self, cl, kwargs):
+        """Run one gateway call in the pool. The deadline counts from when the call starts running,
+        not from when it was queued; past it the call is abandoned (it may still finish and be billed)."""
+        started = threading.Event()
+        t0 = [None]
+
+        def run():
+            t0[0] = time.time()
+            started.set()
+            return cl.messages.create(**kwargs)
+
+        future = self.pool.submit(run)
+        if not started.wait(timeout=max(4 * self.deadline, 600)):  # the pool is full of hung calls
+            future.cancel()
+            raise TimeoutError("the call never started: all proxy workers are busy")
+        try:
+            return future.result(timeout=max(0.0, self.deadline - (time.time() - t0[0])))
+        except concurrent.futures.TimeoutError:
+            if not future.cancel():  # already running: it keeps a worker until the gateway answers
+                with self.lock:
+                    self.usage["abandoned"] += 1
+            raise TimeoutError(f"no complete reply within the {self.deadline:.0f}s deadline") from None
 
     def chat(self, body):
         msgs = body.get("messages", [])
@@ -84,11 +109,7 @@ class Upstream:
             idx, cl = self.client()
             start = time.time()
             try:
-                future = self.pool.submit(cl.messages.create, **kwargs)
-                try:
-                    resp = future.result(timeout=self.deadline)
-                except concurrent.futures.TimeoutError:
-                    raise TimeoutError(f"no complete reply within the {self.deadline:.0f}s deadline") from None
+                resp = self.call_with_deadline(cl, kwargs)
                 text = "".join(getattr(b, "text", "") or "" for b in resp.content or [])
                 if not text:
                     raise RuntimeError("empty response from the gateway")
@@ -144,7 +165,8 @@ def make_handler(up, model_name):
             if self.path.rstrip("/").endswith("/models"):
                 self.send_json(200, {"object": "list", "data": [{"id": model_name, "object": "model"}]})
             elif self.path.rstrip("/").endswith("/usage"):
-                self.send_json(200, {**up.usage, "error_kinds": dict(up.error_kinds)})
+                self.send_json(200, {**up.usage, "error_kinds": dict(up.error_kinds), "thinking": up.thinking,
+                                     "deadline": up.deadline})
             else:
                 self.send_json(404, {"error": {"message": "not found"}})
 
@@ -177,8 +199,9 @@ def main():
     ap.add_argument("--max_tokens", type=int, default=32000)
     ap.add_argument("--timeout", type=float, default=300, help="Seconds to wait for one gateway reply")
     ap.add_argument("--retries", type=int, default=3, help="Quick retries inside the proxy before reporting an error")
-    ap.add_argument("--deadline", type=float, default=None,
-                    help="Total seconds for one attempt, however slowly the reply arrives (default: --timeout)")
+    ap.add_argument("--deadline", type=float, default=300,
+                    help="Seconds for one attempt from when it starts running, however slowly the reply arrives "
+                         "(use >= 420 with --thinking default)")
     ap.add_argument("--thinking", choices=["off", "default"], default="off",
                     help="off: ask the gateway for no hidden reasoning (as in all runs before 2026-11-18 evening); "
                          "default: send nothing and let the gateway decide")

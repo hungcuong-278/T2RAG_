@@ -197,7 +197,8 @@ S4_RESOLVE_NOTE = """
 
 # S5: answers that are abstentions or reasoning texts instead of one short answer
 S5_MAX_WORDS = 12
-ABSTAIN = re.compile(r"^\W*(not found|unknown|none|n/?a|không rõ|chưa rõ|không xác định|không tìm thấy|"
+# "n/a" needs its slash: a bare "na" would catch answers such as "Na Uy" (Norway)
+ABSTAIN = re.compile(r"^\W*(not found|unknown|none|n/a|không rõ|chưa rõ|không xác định|không tìm thấy|"
                      r"không (?:được )?đề cập|không có (?:thông tin|dữ liệu)|không biết)\b|"
                      r"\b(không được đề cập|không có thông tin|không tìm thấy thông tin|not mentioned|not found)\b",
                      re.IGNORECASE)
