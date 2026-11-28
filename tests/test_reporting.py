@@ -91,6 +91,41 @@ class TestMakeTable(unittest.TestCase):
         self.assertIn("| trag_plus:test (TB 2 lượt) | vnhistory | 40 |", cost)
         self.assertIn("USD/câu", cost)
 
+    def test_pool_refuses_cache_replays_and_config_differences(self):
+        import make_table
+        p = lambda n: os.path.join(self.root, n)  # noqa: E731
+        r = [rec(f"2hop_{i}", 1.0, 1.0) for i in range(4)]
+        write_result(p("c_r1.json"), "vnhistory", "trag", r, tag="t_r1", llm_cache="outputs/c1")
+        write_result(p("c_r2.json"), "vnhistory", "trag", r, tag="t_r2", llm_cache="outputs/c1")
+        with self.assertRaises(SystemExit) as e:
+            make_table.main([p("c_r1.json"), p("c_r2.json"), "--pool_runs", "--out_dir", p("t1")])
+        self.assertIn("same llm_cache", str(e.exception))
+        write_result(p("c_r2.json"), "vnhistory", "trag", r, tag="t_r2", llm_cache="outputs/c2", answer_format="long")
+        write_result(p("c_r1.json"), "vnhistory", "trag", r, tag="t_r1", llm_cache="outputs/c1", answer_format="paper")
+        with self.assertRaises(SystemExit) as e:
+            make_table.main([p("c_r1.json"), p("c_r2.json"), "--pool_runs", "--out_dir", p("t2")])
+        self.assertIn("answer_format", str(e.exception))
+
+    def test_pool_map_and_method_from_file_name(self):
+        import make_table
+        p = lambda n: os.path.join(self.root, n)  # noqa: E731
+        self.assertEqual(make_table.method_from_name("x/vnhistory_trag_gemini-3.8-flash_test116.json", "vnhistory"),
+                         "trag")
+        self.assertEqual(make_table.method_from_name("vnhistory_trag_plus_fx-b-s1_gemini_x.json", "vnhistory"),
+                         "trag_plus_fx-b-s1")
+        self.assertEqual(make_table.method_from_name("vnhistory_hippo_gemini.json", "vnhistory"), "hippo")
+        r1 = [rec(f"2hop_{i}", 1.0 if i < 2 else 0.0, 1.0) for i in range(4)]
+        r2 = [rec(f"2hop_{i}", 0.0, 1.0) for i in range(4)]
+        write_result(p("vnhistory_trag_gemini_a.json"), "", "", r1, llm_cache="outputs/a")  # v2: no method
+        write_result(p("vnhistory_trag_gemini_nocache.json"), "", "", r2, llm_cache="outputs/b")
+        with open(p("map.json"), "w") as f:
+            json.dump({"T2RAG gốc": [p("vnhistory_trag_gemini_a.json"), p("vnhistory_trag_gemini_nocache.json")]}, f)
+        out = p("t3")
+        make_table.main(["--pool_map", p("map.json"), "--out_dir", out, "--n_boot", "200"])
+        md = read(os.path.join(out, "table_main.md"))
+        line = [x for x in md.splitlines() if x.startswith("| T2RAG gốc (TB 2 lượt)")][0]
+        self.assertIn("25,0", line)  # (2 + 0) / 2 / 4
+
     def test_two_sided(self):
         from make_table import paired_bootstrap_p
         a = [1.0] * 12 + [0.0] * 88
