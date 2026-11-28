@@ -372,6 +372,20 @@ def missing_openie_chunks(openie_path, docs):
     return [d for d in docs if "chunk-" + hashlib.md5(d.encode("utf-8")).hexdigest() not in have]
 
 
+def proxy_thinking(base_url):
+    """Thinking mode of the LLM endpoint: env T2RAG_THINKING, else /v1/usage of the local gw_proxy, else None."""
+    if os.environ.get("T2RAG_THINKING"):
+        return os.environ["T2RAG_THINKING"]
+    if "localhost" not in base_url and "127.0.0.1" not in base_url:
+        return None
+    try:
+        import urllib.request
+        with urllib.request.urlopen(base_url.rstrip("/") + "/usage", timeout=2) as resp:
+            return json.loads(resp.read().decode("utf-8")).get("thinking")
+    except Exception:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="hotpotqa",
@@ -523,6 +537,8 @@ def main():
     os.makedirs(shared_cache, exist_ok=True)
 
     t0 = time.time()
+    run_started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0))
+    thinking = proxy_thinking(args.llm_base_url)
     print(f"Dataset {dataset}: {len(queries)} questions, {len(docs)} passages in the corpus")
     print(f"Method {method_label} | LLM {args.llm_name} | embedding {args.embedding_name} | lang {lang} | "
           f"questions {args.start}..{args.start + len(queries) - 1} | answers {args.answer_format} | "
@@ -673,6 +689,7 @@ def main():
     summary = {
         "run_name": run_name, "dataset": dataset, "method": method_label, "base_method": args.method,
         "fixes": fixes, "tag": args.tag, "lang": lang, "llm": args.llm_name, "start": args.start,
+        "run_started": run_started, "thinking": thinking,
         "embedding": args.embedding_name, "num_questions": len(queries), "qids": args.qids or None,
         "qa_top_k": args.qa_top_k, "max_qa_steps": args.max_qa_steps,
         "answer_format": args.answer_format, "llm_cache": shared_cache,

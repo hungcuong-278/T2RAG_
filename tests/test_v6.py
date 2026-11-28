@@ -273,6 +273,19 @@ class TestRunColabV6(unittest.TestCase):
         self.assertIn("s4_rejected", recs[0])
         self.assertEqual(s["plus_totals"]["n_bindings"], sum(r["n_bindings"] for r in recs))
 
+    def test_summary_records_start_time_and_thinking_mode(self):
+        import re
+        os.environ["T2RAG_THINKING"] = "off"
+        try:
+            _, data = self.run_main(["--method", "trag_plus", "--fixes", "b", "--limit", "1", "--tag", "when"])
+        finally:
+            del os.environ["T2RAG_THINKING"]
+        s = data["summary"]
+        self.assertRegex(s["run_started"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+        self.assertEqual(s["thinking"], "off")
+        import run_colab
+        self.assertIsNone(run_colab.proxy_thinking("https://generativelanguage.googleapis.com/v1beta/openai/"))
+
     def test_batches_merge_to_the_full_run(self):
         import merge_results
         _, full = self.run_main(["--method", "trag_plus", "--fixes", "b,s1", "--limit", "2", "--tag", "full"])
