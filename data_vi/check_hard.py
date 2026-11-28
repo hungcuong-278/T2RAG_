@@ -231,7 +231,9 @@ def write_sheet(path, drafts, results, by_id):
                                   if s.get("bridge_alias") else "")
                                for i, s in enumerate(d["steps"], 1))
             passages = "\n\n".join(f"[{s['chunk']}] {by_id[s['chunk']]['title']} / {by_id[s['chunk']]['section']}\n"
-                                   + mark(by_id[s["chunk"]]["text"], s["answer"], s["question"]) for s in d["steps"])
+                                   + (mark_spans(by_id[s["chunk"]]["text"], s["evidence"]) if s.get("evidence")
+                                      else mark(by_id[s["chunk"]]["text"], s["answer"], s["question"]))
+                                   for s in d["steps"])
             w.writerow([d["draft_id"], d["hops"], ",".join(d["hard_types"]), d["question"], d["answer"],
                         "; ".join(d["answer_aliases"]), steps, passages, " ".join(errs), " ".join(warns),
                         d.get("note", ""), "", "", "", "", "", "", ""])
@@ -246,6 +248,14 @@ def sentences(text):
         else:
             out.append(p)
     return out
+
+
+def mark_spans(text, spans):
+    """Mark hand-picked evidence spans (exact substrings, given in a step's "evidence" list)."""
+    for sp in spans:
+        if sp in text:
+            text = text.replace(sp, f">>> {sp} <<<", 1)
+    return text
 
 
 def mark(text, answer, question=""):
