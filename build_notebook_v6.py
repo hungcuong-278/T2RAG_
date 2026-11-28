@@ -312,17 +312,21 @@ là "không rõ" / đoạn suy luận dài / hỏi năm mà không trả lời n
 Câu không bế tắc gửi đúng các prompt như khi không có G, nên **dùng chung cache với lượt không có G thì chỉ trả tiền
 cho các lượt gọi thêm của G**.
 
-**3.5a** (không tốn tiền) Chép cache LLM của các lượt đã chạy từ thư mục của Hưng (chỉ đọc) và xem gateway có model nào.
+**3.5a** (không tốn tiền) **Ghép** cache LLM trong thư mục của Hưng (chỉ đọc) vào cache trong Colab: thêm các dòng còn thiếu,
+không xoá hay ghi đè dòng nào đã có; in số dòng trước / sau. Không đọc được thư mục của Hưng thì dừng (không chạy tiếp với
+cache rỗng). Sau đó xem gateway có model nào.
 """)
 code("""
-import shutil
+import shutil, sys
+sys.path.insert(0, 'tools')
+from merge_cache import merge_cache
 SHARED = '/content/drive/MyDrive/Hung_shared/T2RAG_outputs'  #@param {type:"string"}
 G_CACHES = 'new2'  #@param {type:"string"}
 for t in [x.strip() for x in G_CACHES.split(',') if x.strip()]:
-    src = f'{SHARED}/vnhistory_llm_cache_{t}'
-    if os.path.isdir(src) and not os.path.isdir(f'outputs/vnhistory_llm_cache_{t}'):
-        subprocess.run(['rsync', '-a', src + '/', f'outputs/vnhistory_llm_cache_{t}/'])  # read-only copy
-    print(t, 'cache:', os.path.isdir(f'outputs/vnhistory_llm_cache_{t}'))
+    for r in merge_cache(f'{SHARED}/vnhistory_llm_cache_{t}', f'outputs/vnhistory_llm_cache_{t}'):
+        print(f"{t}: trong Colab trước {r['local_before']} | của Hưng {r['source']} | "
+              f"sau khi ghép {r['local_after']} | thêm {r['added']} dòng")
+backup()
 os.makedirs('outputs/results', exist_ok=True)
 for f in glob.glob(f'{SHARED}/results/vnhistory_trag*dev50*.json'):
     if not os.path.exists('outputs/results/' + os.path.basename(f)):
