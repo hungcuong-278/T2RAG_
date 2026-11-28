@@ -55,7 +55,9 @@ def queries_from_traces(spec):
         for it in trace.get("iterations", []):
             step2 = it.get("step_2_retrieval_and_expansion") or {}
             if "input_traceable_clues" in step2 and "graph_fallback" not in it:
-                out.append({"id": f"{trace.get('query_id', name)}#it{it.get('iteration')}",
+                # trace query_id restarts at query_0 in every batch folder: the folder makes the id unique
+                out.append({"id": f"{os.path.basename(os.path.dirname(path))}/{name[:-len('_results.json')]}"
+                                  f"#it{it.get('iteration')}",
                             "query": query, "clues": step2["input_traceable_clues"],
                             "recorded_ids": [str(p.get("passage_id")) for p in step2.get("retrieved_passages", [])]})
     return out
@@ -95,7 +97,10 @@ def environment(args):
     env = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "embedding": args.embedding_name, "fixes": args.fixes,
            "qa_top_k": args.qa_top_k}
     try:
-        env["commit"] = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+        # on Colab the team code is copied into a clone of the original repo: report the team commit
+        team = os.environ.get("TEAM_DIR", "/content/team")
+        repo = team if os.path.isdir(os.path.join(team, ".git")) else "."
+        env["commit"] = subprocess.check_output(["git", "-C", repo, "rev-parse", "--short", "HEAD"], text=True).strip()
     except Exception:
         env["commit"] = None
     try:
@@ -196,13 +201,18 @@ def check(args):
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print_compare(out["check"], f"trace ({args.traces})", f"replay on {out['env']['device']}")
+    print_compare(out["check"], "trace", "replay")
     print(f"embeddings {out['env'].get('emb_md5')} {out['env'].get('emb_shape')} ({out['env'].get('emb_source')})")
 
 
 # ------------------------------------------------------------------ compare
 def compare(a, b, show=10):
     """Count queries with identical id lists, same ids in another order, and different passages."""
+    for x in (a, b):
+        ids = [e["id"] for e in x["entries"]]
+        if len(ids) != len(set(ids)):
+            raise SystemExit(f"Duplicate query ids in a fingerprint ({len(ids) - len(set(ids))}): "
+                             "it was made by an older version, run it again")
     eb = {e["id"]: e for e in b["entries"]}
     same, order, diff, examples = 0, 0, 0, []
     common = [e for e in a["entries"] if e["id"] in eb]
