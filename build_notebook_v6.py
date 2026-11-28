@@ -76,9 +76,15 @@ code("""
 md("""
 **Bật gateway** (bỏ qua ô này nếu gọi thẳng Google). Bộ chuyển `gw_proxy.py` chạy nền ở `localhost:4000`.
 Nó được tách khỏi ô đang chạy (`start_new_session=True`), nên bấm dừng một ô khác không làm nó chết.
+Chạy lại ô này bất cứ lúc nào (ví dụ gateway lỗi một lúc rồi lên lại): proxy cũ bị tắt trước, log ghi mới,
+ô chờ đúng proxy mới (ô "Chọn model" ngay sau sẽ gọi thử).
 """)
 code("""
+import sys
 from google.colab import userdata
+subprocess.run(['pkill', '-f', 'data_vi/gw_proxy.py']); time.sleep(2)  # an old proxy would keep port 4000
+if os.system('curl -s localhost:4000/v1/models > /dev/null') == 0:
+    raise SystemExit('Cổng 4000 vẫn có proxy cũ: Runtime -> Restart session rồi chạy lại Phần 0.')
 env = dict(os.environ)
 for name in ['GWAI_API_KEY', 'GWAI_API_KEY_2', 'GWAI_API_KEY_3', 'GWAI_API_KEY_4']:
     try:
@@ -86,14 +92,15 @@ for name in ['GWAI_API_KEY', 'GWAI_API_KEY_2', 'GWAI_API_KEY_3', 'GWAI_API_KEY_4
     except Exception:
         pass
 os.environ['OPENAI_API_KEY'] = 'local-proxy'   # run_colab.py chỉ cần một giá trị bất kỳ; proxy gắn key thật
-proxy = subprocess.Popen(['python', 'data_vi/gw_proxy.py', '--port', '4000', '--timeout', '180', '--deadline', '300'],
+GW_LOG = '/content/gw_proxy.log'
+proxy = subprocess.Popen([sys.executable, 'data_vi/gw_proxy.py', '--port', '4000', '--timeout', '180', '--deadline', '300'],
                          cwd='/content/T2RAG', env=env, start_new_session=True,
-                         stdout=open('/content/gw_proxy.log', 'a'), stderr=subprocess.STDOUT)
+                         stdout=open(GW_LOG, 'w'), stderr=subprocess.STDOUT)
 for _ in range(30):
     time.sleep(1)
-    if os.system('curl -s localhost:4000/v1/models > /dev/null') == 0:
+    if 'listening' in open(GW_LOG).read() or proxy.poll() is not None:
         break
-print(open('/content/gw_proxy.log').read()[-400:])
+print(open(GW_LOG).read()[-600:])
 """)
 md("""
 **Chọn model và gọi thử.** Nhóm chốt `gemini-3.8-flash`. Mọi phương pháp, mọi người phải dùng **cùng một model**.
