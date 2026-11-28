@@ -395,7 +395,7 @@ def main():
                     help="popqa, 2wikimultihopqa, musique, hotpotqa, story, medical, sample")
     ap.add_argument("--method", default="trag", choices=["trag", "trag_plus", "standard", "hippo", "nor"])
     ap.add_argument("--fixes", default="b,s1,s2,s3,s4",
-                    help="trag_plus only: comma list of b,s1,s2,s3,s4,h2a (empty = same as trag)")
+                    help="trag_plus only: comma list of b,s1,s2,s3,s4,s5,g (empty = same as trag)")
     ap.add_argument("--start", type=int, default=0, help="Skip the first N questions")
     ap.add_argument("--limit", type=int, default=50, help="Number of questions (0 = all after --start)")
     ap.add_argument("--qids", default="",
@@ -479,7 +479,7 @@ def main():
 
     fixes = sorted(f.strip().lower() for f in args.fixes.split(",") if f.strip()) \
         if args.method == "trag_plus" else []
-    known = {"b", "s1", "s2", "s3", "s4", "s5", "h2a"}
+    known = {"b", "s1", "s2", "s3", "s4", "s5", "g", "h2a"}
     if set(fixes) - known:
         raise SystemExit(f"Unknown --fixes {sorted(set(fixes) - known)}; use {sorted(known)}")
     method_label = args.method + (("_fx-" + "-".join(fixes)) if args.method == "trag_plus" else "")
@@ -624,7 +624,10 @@ def main():
                     stats.update({"n_bindings": len(out.get("bindings") or {}),
                                   "bindings_applied": ps.get("bindings_applied"),
                                   "s4_rejected": ps.get("s4_rejected"), "s4_accepted": ps.get("s4_accepted"),
-                                  "s5_extracted": ps.get("s5_extracted"), "s5_reasked": ps.get("s5_reasked")})
+                                  "s5_extracted": ps.get("s5_extracted"), "s5_reasked": ps.get("s5_reasked"),
+                                  "g_round": ps.get("g_round"), "g_reanswer": ps.get("g_reanswer"),
+                                  "g_answer_changed": ps.get("g_answer_changed"), "g_passages": ps.get("g_passages"),
+                                  "g_resolved": ps.get("g_resolved")})
                 return out
             finally:
                 if counter:
@@ -718,7 +721,8 @@ def main():
         "total_llm": counter.total if counter else None,
         "plus_totals": ({k: sum(r.get(k) or 0 for r in records)
                          for k in ("n_bindings", "bindings_applied", "s4_rejected", "s4_accepted", "n_dropped_clues",
-                                   "s5_extracted", "s5_reasked")}
+                                   "s5_extracted", "s5_reasked", "g_round", "g_reanswer", "g_answer_changed",
+                                   "g_passages", "g_resolved")}
                         if args.method == "trag_plus" else None),
         "max_completion_tokens": counter.max_completion_tokens if counter else None,
         "n_long_calls": counter.long_calls if counter else None,
