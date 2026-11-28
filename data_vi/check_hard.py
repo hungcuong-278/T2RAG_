@@ -19,6 +19,8 @@ ERR (must be fixed before review):
 WARN (for the reviewer):
   K12    syllable overlap >= 0.6 with a released question or an old draft
   K13    other passages that also contain the final answer (possible second answer or shortcut)
+  K15    a 5-7 syllable window of the question puts the last passage first in BM25: the asked
+         relation alone may lead to the answer without the earlier steps
   K14    a phrase of the question that is rare in the corpus (<= 3 passages) occurs in passage 2 or 3:
          the question may lead straight to a later passage and skip a step
 """
@@ -36,6 +38,7 @@ import find_hard_chains as fh  # noqa: E402
 WORK = os.path.join("data_vi", "work")
 H4_MAX_OVERLAP = 0.8  # 25th percentile of question / gold passage overlap in vnhistory v1.1
 YEAR = re.compile(r"^\d{3,4}$")
+K15_MARGIN = 1.3  # the last passage must beat the next one clearly
 
 
 def syllables(text):
@@ -71,6 +74,33 @@ def rare_cues(question, passage, ctx, max_df=3):
         if df[g] <= max_df:
             out.append(g)
     return out
+
+
+def bm25_ranker(meta):
+    """BM25 over title + text of every passage; returns rank(query, short_id) (1 = best)."""
+    import math
+    from collections import Counter
+    docs = [syllables(m["title"] + " " + m["text"]) for m in meta]
+    n, avg = len(docs), sum(map(len, docs)) / max(1, len(docs))
+    df = Counter(w for d in docs for w in set(d))
+    tf = [Counter(d) for d in docs]
+    ids = [m["short_id"] for m in meta]
+
+    def rank(query, sid):
+        q = syllables(query)
+        scores = []
+        for d, L in zip(tf, map(len, docs)):
+            sc = 0.0
+            for w in q:
+                if w in d:
+                    idf = math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
+                    sc += idf * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * L / avg))
+            scores.append(sc)
+        target = scores[ids.index(sid)]
+        others = sorted((x for i, x in enumerate(scores) if ids[i] != sid), reverse=True)
+        margin = target / others[0] if others and others[0] > 0 else float("inf")
+        return 1 + sum(1 for x in scores if x > target), margin
+    return rank
 
 
 def same_entity(a, b, aliases):
@@ -148,6 +178,19 @@ def check(draft, ctx):
         cues = rare_cues(q, texts[i - 1], ctx)
         if cues:
             warns.append(f"K14-step{i}:" + "|".join(cues[:3]))
+    # K15: some 5-7 syllable window of the question puts the last passage first in BM25
+    rank = ctx.setdefault("_rank", bm25_ranker(ctx["meta"]))
+    w = syllables(q)
+    hits = []
+    for n in (5, 6, 7):
+        for i in range(max(1, len(w) - n + 1)):
+            g = " ".join(w[i:i + n])
+            r, margin = rank(g, chunks[-1])
+            if r == 1 and margin >= K15_MARGIN:
+                hits.append((margin, g))
+    if hits:
+        m, g = max(hits)
+        warns.append(f"K15:'{g}' puts the last passage first ({m:.1f}x the next passage)")
     # K13: other passages with the final answer
     others = [m["short_id"] for m in ctx["meta"] if m["short_id"] not in chunks
               and any(fh.contains(m["title"] + "\n" + m["text"], a) for a in [draft["answer"]] + draft["answer_aliases"])]
