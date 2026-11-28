@@ -365,3 +365,28 @@ class TestRescore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMergeSameFields(unittest.TestCase):
+    def test_new_fields_must_match_and_missing_ones_are_skipped(self):
+        import merge_results
+        base = {"dataset": "d", "method": "m", "llm": "x", "embedding": "e", "answer_format": "paper",
+                "llm_cache": "c", "tag": "t", "questions_md5": "q", "fixes": ["b"], "openie_md5": "o", "lang": "vi",
+                "base_method": "trag_plus", "qa_top_k": 5, "max_qa_steps": 3,
+                "settings": {"s1_max_steps": 2, "s2_max_k": 10}}
+        rec = {"qid": "1", "id": "1", "em": 1.0, "f1": 1.0}
+
+        def data(**kw):
+            s = dict(base, run_name="r", num_questions=1, **kw)
+            return {"summary": s, "records": [dict(rec)]}
+
+        self.assertEqual(merge_results.differing_fields(base, dict(base)), [])
+        # settings compared as a dict: key order does not matter
+        self.assertEqual(merge_results.differing_fields(base, dict(base, settings={"s2_max_k": 10, "s1_max_steps": 2})), [])
+        for k, v in [("openie_md5", "other"), ("lang", "en"), ("base_method", "trag"), ("qa_top_k", 10),
+                     ("max_qa_steps", 4), ("settings", {"s1_max_steps": 3, "s2_max_k": 10})]:
+            self.assertEqual(merge_results.differing_fields(base, dict(base, **{k: v})), [k])
+            with self.assertRaises(SystemExit):
+                merge_results.merge([data(), data(**{k: v})])
+        old = {k: v for k, v in base.items() if k not in ("openie_md5", "settings", "lang")}  # an old file
+        self.assertEqual(merge_results.differing_fields(base, old), [])
