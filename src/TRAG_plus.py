@@ -26,7 +26,8 @@ Flags
       passage nodes); when a question looks stuck, Personalized PageRank from the entities of the
       question and of the clues ranks passages that normal retrieval did not return.
       Triggers: (1) clues still unresolved after the loop, or a value rejected by S4 -> one extra
-      resolution round on the graph passages; (2) the final answer is an abstention / long text,
+      resolution round on the graph passages (they reach the final evidence only if that round
+      resolves a value); (2) the final answer is an abstention / long text,
       or the question asks for a year and the answer has none -> the graph passages are added to
       the evidence and the final answer is asked once more (best with s3). At most one graph
       search per question. h2a is accepted as an old name for g.
@@ -257,10 +258,11 @@ class TRAGPlus(TRAG):
         self._evidence: Dict[Tuple[str, str, str], str] = {}
         self._stats = {"n_dropped_clues": 0, "s4_rejected": 0, "s4_accepted": 0, "bindings_applied": 0,
                        "s5_extracted": 0, "s5_reasked": 0,
-                       "g_round": 0, "g_reanswer": 0, "g_answer_changed": 0, "g_passages": 0}
+                       "g_round": 0, "g_reanswer": 0, "g_answer_changed": 0, "g_passages": 0, "g_resolved": 0}
         self._last_prompt_passages: List[str] = []
         self._g_passages: List[str] = []
         self._g_done = False
+        self._g_evidence = False  # graph passages may enter the final evidence
 
     @contextlib.contextmanager
     def _rewrite_prompt(self, rewrite):
@@ -776,6 +778,8 @@ Object: {c['object']}
         scored, seen = [], set()
         order = 0
         for rr in reversed(all_retrieval_results or []):  # latest round first
+            if rr.get("graph") and not getattr(self, "_g_evidence", False):
+                continue
             for p in rr.get("retrieved_passages", []):
                 text = p.get("text", "")
                 if not text or text in seen:
@@ -787,7 +791,7 @@ Object: {c['object']}
                 order += 1
         scored.sort()
         out = [t[:max_chars] for _, _, t in scored[:limit]]
-        if getattr(self, "_g_passages", None):  # G: up to 2 graph passages, put first
+        if getattr(self, "_g_evidence", False) and getattr(self, "_g_passages", None):  # G: 2 graph passages first
             g = [t[:max_chars] for t in self._g_passages[:2]]
             out = g + [t for t in out if t not in g]
         return out
@@ -1069,6 +1073,7 @@ Object: {c['object']}
         if not self._g_passages:
             return answer
         self._stats["g_reanswer"] += 1
+        self._g_evidence = True  # trigger 2: the answer is asked again with the graph passages
         new = self.final_qa(query, clues, all_results)
         keep = new if self._answer_needs_graph(query, new) is None else answer
         if keep != answer:
@@ -1124,8 +1129,12 @@ Object: {c['object']}
                 if self.has_unresolved_clues(fuzzy, traceable):
                     iteration += 1
                     self._stats["g_round"] += 1
+                    n_before = len(resolved)
                     traceable, fuzzy, resolved, progress = self._round(query, query_id, iteration, traceable, fuzzy,
                                                                         resolved, retrieval, graph_reason=reason)
+                    # graph passages reach the final answer only if the graph round resolved a value
+                    self._g_evidence = len(resolved) > n_before
+                    self._stats["g_resolved"] += len(resolved) - n_before
                     if not self.has_unresolved_clues(fuzzy, traceable):
                         termination = "all_resolved_after_graph"
 

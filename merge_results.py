@@ -17,7 +17,8 @@ import sys
 import run_colab as rc
 
 PLUS_KEYS = ("n_bindings", "bindings_applied", "s4_rejected", "s4_accepted", "n_dropped_clues",
-             "s5_extracted", "s5_reasked", "g_round", "g_reanswer", "g_answer_changed", "g_passages")
+             "s5_extracted", "s5_reasked", "g_round", "g_reanswer", "g_answer_changed", "g_passages",
+             "g_resolved")
 SAME = ("dataset", "method", "llm", "embedding", "answer_format", "llm_cache", "tag", "questions_md5", "fixes")
 
 

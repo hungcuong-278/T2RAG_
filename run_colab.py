@@ -607,7 +607,8 @@ def main():
                                   "s4_rejected": ps.get("s4_rejected"), "s4_accepted": ps.get("s4_accepted"),
                                   "s5_extracted": ps.get("s5_extracted"), "s5_reasked": ps.get("s5_reasked"),
                                   "g_round": ps.get("g_round"), "g_reanswer": ps.get("g_reanswer"),
-                                  "g_answer_changed": ps.get("g_answer_changed"), "g_passages": ps.get("g_passages")})
+                                  "g_answer_changed": ps.get("g_answer_changed"), "g_passages": ps.get("g_passages"),
+                                  "g_resolved": ps.get("g_resolved")})
                 return out
             finally:
                 if counter:
@@ -701,7 +702,7 @@ def main():
         "plus_totals": ({k: sum(r.get(k) or 0 for r in records)
                          for k in ("n_bindings", "bindings_applied", "s4_rejected", "s4_accepted", "n_dropped_clues",
                                    "s5_extracted", "s5_reasked", "g_round", "g_reanswer", "g_answer_changed",
-                                   "g_passages")}
+                                   "g_passages", "g_resolved")}
                         if args.method == "trag_plus" else None),
         "max_completion_tokens": counter.max_completion_tokens if counter else None,
         "n_long_calls": counter.long_calls if counter else None,

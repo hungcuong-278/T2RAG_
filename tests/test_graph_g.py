@@ -101,6 +101,19 @@ class TestGraph(unittest.TestCase):
         self.assertEqual(out["answer"], "Thang Long")
         self.assertEqual(out["plus_stats"]["g_answer_changed"], 0)
 
+    def test_graph_passages_stay_out_of_the_answer_when_the_graph_round_resolves_nothing(self):
+        from src.TRAG_plus import TRAGPlus
+        rag, llm = build(TRAGPlus, stuck_rules(), fixes=["b", "s1", "s3", "g"], qa_top_k=1)
+        out = rag.trag_qa(fe.QUESTION, query_id="q4")
+        ps = out["plus_stats"]
+        self.assertEqual(ps["g_round"], 1)
+        self.assertEqual(ps["g_resolved"], 0)              # the stuck hop stays stuck
+        graph_texts = [p["text"] for r in out["all_retrieval_results"] if r.get("graph")
+                       for p in r["retrieved_passages"]]
+        final = [p for p in llm.prompts if "Based on the reasoning clues" in p][0]
+        self.assertTrue(graph_texts)
+        self.assertFalse(any(t[:200] in final for t in graph_texts))
+
     def test_answer_check(self):
         from src.TRAG_plus import TRAGPlus
         rag, _ = build(TRAGPlus, fe.chain_rules(), fixes=["b", "g"])
