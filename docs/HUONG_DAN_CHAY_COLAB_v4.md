@@ -1,3 +1,5 @@
+> **Outdated.** This guide is for code v4 and `T2RAG_Colab_v2.ipynb`. Use `docs/RUN_GUIDE_v6.md` and `notebooks/T2RAG_Colab_v6.ipynb`.
+
 # HƯỚNG DẪN CHẠY TRÊN COLAB: code v4 (GĐ0, GĐ2, GĐ3, GĐ4 đã xong)
 
 ## 0. Có gì mới so với v3
