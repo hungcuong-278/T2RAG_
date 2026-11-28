@@ -25,12 +25,13 @@ Flags
   g   graph fallback (Huong 2): an entity graph is built once from the OpenIE triples (entity and
       passage nodes); when a question looks stuck, Personalized PageRank from the entities of the
       question and of the clues ranks passages that normal retrieval did not return.
-      Triggers: (1) clues still unresolved after the loop, or a value rejected by S4 -> one extra
-      resolution round on the graph passages (they reach the final evidence only if that round
-      resolves a value); (2) the final answer is an abstention / long text,
-      or the question asks for a year and the answer has none -> the graph passages are added to
-      the evidence and the final answer is asked once more (best with s3). At most one graph
-      search per question. h2a is accepted as an old name for g.
+      Triggers: (1) clues still unresolved after the loop -> one extra resolution round on the
+      graph passages; they reach the final evidence only if that round resolves a value. An S4
+      rejection when every clue is already resolved runs no extra round: the graph passages are
+      kept aside and used only if trigger 2 fires. (2) the final answer is an abstention / long
+      text, or the question asks for a year and the answer has none -> the graph passages are
+      added to the evidence and the final answer is asked once more (best with s3). At most one
+      graph search per question. h2a is accepted as an old name for g.
 
 Vietnamese (T2RAG_LANG=vi, set by run_colab.py --lang vi / vnhistory datasets): with b, Vietnamese
 question words are removed too; BM25 (s2) also indexes pairs of adjacent syllables, since a
