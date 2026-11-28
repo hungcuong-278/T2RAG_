@@ -8,7 +8,8 @@ ERR (must be fixed before review):
   K3     a bridge answer (or its alias name) appears in the question
   K4     final answer longer than 6 syllables
   K5     a step answer does not appear verbatim in its passage (title included)
-  K5b    bridge_alias: "to" missing from the next passage, "from" present in it, or no valid source
+  K5b    bridge_alias: "to" missing from the next passage, "from" present in it, no valid source, or
+         "to" already written in the previous passage (the alias bridge is not real)
   K6     hops != number of steps, or two steps share a passage
   K9     the final answer or an alias appears in the question
   K10    a hard type in hard_types does not hold (H1 needs a bridge_alias; H2 a look-alike bridge
@@ -18,6 +19,8 @@ ERR (must be fixed before review):
 WARN (for the reviewer):
   K12    syllable overlap >= 0.6 with a released question or an old draft
   K13    other passages that also contain the final answer (possible second answer or shortcut)
+  K14    a phrase of the question that is rare in the corpus (<= 3 passages) occurs in passage 2 or 3:
+         the question may lead straight to a later passage and skip a step
 """
 import argparse
 import csv
@@ -50,6 +53,26 @@ def jaccard(a, b):
     return len(a & b) / max(1, len(a | b))
 
 
+def ngrams(words, n_min=2, n_max=4):
+    return {" ".join(words[i:i + n]) for n in range(n_min, n_max + 1) for i in range(len(words) - n + 1)}
+
+
+def rare_cues(question, passage, ctx, max_df=3):
+    """Phrases (2-4 syllables) of the question that occur in the passage and in at most max_df passages."""
+    df = ctx.setdefault("_df", {})
+    texts = ctx.setdefault("_texts", [" ".join(syllables(m["title"] + " " + m["text"])) for m in ctx["meta"]])
+    p = " " + " ".join(syllables(passage)) + " "
+    out = []
+    for g in sorted(ngrams(syllables(question)), key=len, reverse=True):
+        if " " + g + " " not in p or any(g in o for o in out):
+            continue
+        if g not in df:
+            df[g] = sum(1 for t in texts if " " + g + " " in " " + t + " ")
+        if df[g] <= max_df:
+            out.append(g)
+    return out
+
+
 def same_entity(a, b, aliases):
     """True when both names belong to one article of aliases.json (title, title without "(...)", aliases)."""
     norm = lambda x: fh.nfc(x).lower()
@@ -79,8 +102,11 @@ def check(draft, ctx):
             src = b.get("source", "")
             src_ok = (src == "aliases.json" and same_entity(b["from"], b["to"], aliases)) or (
                 src in by_id and fh.contains(by_id[src]["text"], b["from"]) and fh.contains(by_id[src]["text"], b["to"]))
+            prev = texts[i - 2] if i >= 2 else ""
             if not fh.contains(t, b["to"]) or fh.contains(t, b["from"]) or not src_ok:
                 errs.append(f"K5b-step{i}")
+            elif prev and fh.contains(prev, b["to"]):
+                errs.append(f"K5b-step{i}-prev")  # the previous passage already gives the new name
     for i, s in enumerate(steps[:-1], 1):
         names = [s["answer"]] + [x["bridge_alias"]["to"] for x in steps[i:i + 1] if x.get("bridge_alias")]
         if any(fh.contains(q, n) for n in names):
@@ -117,6 +143,11 @@ def check(draft, ctx):
     best = max(((jaccard(q, o), oid) for oid, o in ctx["old_questions"]), default=(0, ""))
     if best[0] >= 0.6:
         warns.append(f"K12~{best[1]}({best[0]:.2f})")
+    # K14: a phrase of the question that is rare in the corpus and sits in passage 2 or 3
+    for i, c in enumerate(chunks[1:], 2):
+        cues = rare_cues(q, texts[i - 1], ctx)
+        if cues:
+            warns.append(f"K14-step{i}:" + "|".join(cues[:3]))
     # K13: other passages with the final answer
     others = [m["short_id"] for m in ctx["meta"] if m["short_id"] not in chunks
               and any(fh.contains(m["title"] + "\n" + m["text"], a) for a in [draft["answer"]] + draft["answer_aliases"])]
@@ -157,18 +188,21 @@ def write_sheet(path, drafts, results, by_id):
                                   if s.get("bridge_alias") else "")
                                for i, s in enumerate(d["steps"], 1))
             passages = "\n\n".join(f"[{s['chunk']}] {by_id[s['chunk']]['title']} / {by_id[s['chunk']]['section']}\n"
-                                   + mark(by_id[s["chunk"]]["text"], s["answer"]) for s in d["steps"])
+                                   + mark(by_id[s["chunk"]]["text"], s["answer"], s["question"]) for s in d["steps"])
             w.writerow([d["draft_id"], d["hops"], ",".join(d["hard_types"]), d["question"], d["answer"],
                         "; ".join(d["answer_aliases"]), steps, passages, " ".join(errs), " ".join(warns),
                         d.get("note", ""), "", "", "", "", "", "", ""])
 
 
-def mark(text, answer):
-    """Put the sentence holding the step answer between >>> and <<<."""
-    for s in re.split(r"(?<=[.!?…])\s+", text):
-        if fh.contains(s, answer):
-            return text.replace(s, f">>> {s} <<<", 1)
-    return text
+def mark(text, answer, question=""):
+    """Put the sentence holding the step answer, and closest to the step question, between >>> and <<<."""
+    short = " ".join(answer.split()[-2:])  # a name is often written without its family name ("Đăng Dung")
+    sents = [x for x in re.split(r"(?<=[.!?…])\s+", text) if fh.contains(x, answer) or fh.contains(x, short)]
+    if not sents:
+        return text
+    q = set(syllables(question))
+    best = max(sents, key=lambda x: len(q & set(syllables(x))))
+    return text.replace(best, f">>> {best} <<<", 1)
 
 
 def main(argv=None):
@@ -177,6 +211,7 @@ def main(argv=None):
     ap.add_argument("--sheet", default="")
     args = ap.parse_args(argv)
     drafts = [json.loads(l) for l in open(args.drafts, encoding="utf-8") if l.strip()]
+    drafts = [d for d in drafts if d.get("status") != "loai"]  # rejected drafts stay in the file, unchecked
     ctx = load_ctx()
     results, n_err = {}, 0
     for d in drafts:

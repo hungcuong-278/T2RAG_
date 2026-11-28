@@ -98,7 +98,9 @@ def hop_types(a, b, bridge, names_of, aliases, look):
     types = set()
     b_text = b["title"] + "\n" + b["text"]
     real = [n for n in used if is_real_alias(n, bridge)]
-    if real and not any(contains(b_text, n) for n in used):
+    # H1 only when A does not also write a name of Y that B uses
+    b_names = [n for n in names_of[bridge] if contains(b_text, n)]
+    if real and not any(contains(b_text, n) for n in used) and not any(contains(a["text"], n) for n in b_names):
         types.add("H1")
     if len(look.get(bridge, [])) >= 1:
         types.add("H2")

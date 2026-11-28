@@ -46,6 +46,21 @@ class TestCheck(unittest.TestCase):
         ctx = dict(CTX, forbidden={"test_final": ["c2"], "chains": []})
         self.assertIn("K11-test_final", ch.check(draft(), ctx)[0])
 
+    def test_alias_already_in_previous_passage(self):
+        meta = [dict(META[0], text=META[0]["text"] + " Trần Khâm tức Trần Nhân Tông."), META[1]]
+        ctx = dict(CTX, meta=meta, by_id={m["short_id"]: m for m in meta})
+        self.assertIn("K5b-step2-prev", ch.check(draft(), ctx)[0])
+
+    def test_rare_cue_warning(self):
+        meta = META + [dict(META[1], short_id="c3", text="Không liên quan.")]
+        ctx = dict(CTX, meta=meta, by_id={m["short_id"]: m for m in meta})
+        _, warns, _ = ch.check(draft(question="Mẹ của vị vua thân chinh ở trận X, người có mẹ là Thiều là ai?"), ctx)
+        self.assertTrue(any(w.startswith("K14-step2") for w in warns))
+
+    def test_mark_picks_closest_sentence(self):
+        text = "Hưng Đạo Vương rút về Vạn Kiếp. Hưng Đạo Vương thảo bài hịch."
+        self.assertIn(">>> Hưng Đạo Vương thảo bài hịch. <<<", ch.mark(text, "Hưng Đạo Vương", "Ai thảo bài hịch?"))
+
     def test_same_entity(self):
         self.assertTrue(ch.same_entity("Trần Khâm", "Trần Nhân Tông", ALIASES))
         self.assertFalse(ch.same_entity("Trần Khâm", "Trận X", ALIASES))
