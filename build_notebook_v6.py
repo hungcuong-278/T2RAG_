@@ -306,6 +306,88 @@ for r in [x.strip() for x in S5_RUNS.split(',') if x.strip()]:
 """)
 
 md("""
+**3.5 G: tra cứu qua đồ thị thực thể** (cờ `g`, tắt mặc định). G chỉ chạy khi câu hỏi có dấu hiệu bế tắc:
+còn ẩn số chưa giải / S4 từ chối một giá trị (thêm 1 vòng giải trên đoạn văn tìm qua đồ thị), hoặc câu trả lời
+là "không rõ" / đoạn suy luận dài / hỏi năm mà không trả lời năm (hỏi lại 1 lần với đoạn văn đồ thị làm bằng chứng).
+Câu không bế tắc gửi đúng các prompt như khi không có G, nên **dùng chung cache với lượt không có G thì chỉ trả tiền
+cho các lượt gọi thêm của G**.
+
+**3.5a** (không tốn tiền) Chép cache LLM của các lượt đã chạy từ thư mục của Hưng (chỉ đọc) và xem gateway có model nào.
+""")
+code("""
+import shutil
+SHARED = '/content/drive/MyDrive/Hung_shared/T2RAG_outputs'  #@param {type:"string"}
+G_CACHES = 'new2'  #@param {type:"string"}
+for t in [x.strip() for x in G_CACHES.split(',') if x.strip()]:
+    src = f'{SHARED}/vnhistory_llm_cache_{t}'
+    if os.path.isdir(src) and not os.path.isdir(f'outputs/vnhistory_llm_cache_{t}'):
+        subprocess.run(['rsync', '-a', src + '/', f'outputs/vnhistory_llm_cache_{t}/'])  # read-only copy
+    print(t, 'cache:', os.path.isdir(f'outputs/vnhistory_llm_cache_{t}'))
+os.makedirs('outputs/results', exist_ok=True)
+for f in glob.glob(f'{SHARED}/results/vnhistory_trag*dev50*.json'):
+    if not os.path.exists('outputs/results/' + os.path.basename(f)):
+        shutil.copy(f, 'outputs/results/')
+!curl -s localhost:4000/v1/models | python -c "import sys, json; print([m['id'] for m in json.load(sys.stdin).get('data', [])])"
+""")
+md("**3.5b Chạy thử 5 câu** với G (gần như toàn bộ lấy từ cache). Xem số câu G được kích hoạt và lượt gọi thêm.")
+code("""
+G_PILOT_IDS = '2hop_001,2hop_002,2hop_003,3hop_001,3hop_002'  #@param {type:"string"}
+G_CACHE = 'new2'  #@param {type:"string"}
+usage()
+!python run_colab.py --dataset vnhistory --method trag_plus --fixes b,s1,s2,s3,s4,g --qids {G_PILOT_IDS} --tag pilot5_plus_g --cache_tag {G_CACHE} {COMMON}
+usage()
+backup()
+r = json.load(open(sorted(glob.glob('outputs/results/vnhistory_trag_plus_fx-b-g-s1-s2-s3-s4_*_ids5_pilot5_plus_g.json'))[-1]))
+s = r['summary']
+print({k: s[k] for k in ['ExactMatch', 'F1', 'avg_llm_calls', 'avg_cache_hits', 'plus_totals', 'errors']})
+for x in r['records']:
+    print(x['qid'], '| đáp:', x['prediction'], '| đúng:', x['gold_answers'][:2], '| G vòng:', x.get('g_round'),
+          '| G hỏi lại:', x.get('g_reanswer'), '| đổi đáp án:', x.get('g_answer_changed'))
+""")
+md("""
+**3.5c Dev 50 câu, có G**, dùng cùng cache với lượt T²RAG+ đầy đủ không có G (`G_CACHE`), rồi so từng câu.
+`BASE_G` là file lượt không có G cùng cache. Sau đó in tổng số lần G được kích hoạt.
+""")
+code("""
+G_CACHE = 'new2'  #@param {type:"string"}
+BASE_G = 'outputs/results/vnhistory_trag_plus_fx-b-s1-s2-s3-s4_gemini-3.8-flash_dev50_newmodel_plus_b_s1_s2_s3_s4_new2.json'  #@param {type:"string"}
+usage()
+G_DEV = run_batches('vnhistory', 'trag_plus', 0, 50, f'dev50_plus_b_s1_s2_s3_s4_g_{G_CACHE}',
+                    extra=f'--cache_tag {G_CACHE} --fixes b,s1,s2,s3,s4,g')
+usage()
+print(json.load(open(G_DEV))['summary']['plus_totals'])
+if os.path.exists(BASE_G):
+    subprocess.run(['python', 'compare_methods.py', BASE_G, G_DEV])
+else:
+    print('Không thấy BASE_G:', BASE_G)
+""")
+md("""
+**3.5d (tuỳ chọn) Cùng phép so sánh trên một model khác** (ví dụ model rẻ hơn mà gateway có): T²RAG+ đầy đủ
+không có G và có G, cùng một cache mới `G_MODEL_CACHE`, nên lượt có G chỉ trả thêm phần G. Báo cáo đủ mọi model đã chạy.
+""")
+code("""
+G_MODEL = ''  #@param {type:"string"}
+G_MODEL_CACHE = 'm2'  #@param {type:"string"}
+G_N = 50  #@param {type:"integer"}
+if G_MODEL:
+    _saved = (COMMON, LLM_LABEL)
+    COMMON = f'--llm_name {G_MODEL} --llm_base_url {BASE} --min_interval {MIN_INTERVAL}'
+    LLM_LABEL = G_MODEL.replace('/', '-').replace(':', '-')
+    try:
+        usage()
+        M_BASE = run_batches('vnhistory', 'trag_plus', 0, G_N, f'dev{G_N}_plus_b_s1_s2_s3_s4_{G_MODEL_CACHE}',
+                             extra=f'--cache_tag {G_MODEL_CACHE} --fixes b,s1,s2,s3,s4')
+        usage()
+        M_G = run_batches('vnhistory', 'trag_plus', 0, G_N, f'dev{G_N}_plus_b_s1_s2_s3_s4_g_{G_MODEL_CACHE}',
+                          extra=f'--cache_tag {G_MODEL_CACHE} --fixes b,s1,s2,s3,s4,g')
+        usage()
+        print(json.load(open(M_G))['summary']['plus_totals'])
+        subprocess.run(['python', 'compare_methods.py', M_BASE, M_G])
+    finally:
+        COMMON, LLM_LABEL = _saved
+""")
+
+md("""
 ## 4. Bảng và phân tích lỗi
 
 Khi `vnhistory.json` lên bản mới (chỉ đổi đáp án thay thế), chấm lại mà **không gọi model**:
