@@ -9,6 +9,8 @@ A question counts as correct when EM = 1 or F1 >= --f1_threshold (default 0.5).
 Each wrong question gets the FIRST label below that applies:
 
   sai_ten          (only with --aliases) the prediction is another name of the gold entity
+  loi_dinh_dang    format error: the prediction is a refusal / "NOT FOUND" / a reasoning text
+                   instead of an answer (checked before the retrieval labels)
   tra_loi_cuoi_sai the gold answer is already in the final clues / evidence, but the final answer is wrong
   thieu_doan_vang  at least one supporting (gold) passage was never retrieved in any round
   roi_mat_xich     the chain broke: clues were dropped, or unresolved clues remain at the end
@@ -34,10 +36,11 @@ import string
 import unicodedata
 from collections import Counter, OrderedDict
 
-LABELS = ["sai_ten", "tra_loi_cuoi_sai", "thieu_doan_vang", "roi_mat_xich", "dien_sai_buoc_giua", "khac"]
+LABELS = ["sai_ten", "loi_dinh_dang", "tra_loi_cuoi_sai", "thieu_doan_vang", "roi_mat_xich", "dien_sai_buoc_giua", "khac"]
 LABEL_VI = {
     "dung": "Đúng",
     "sai_ten": "Đúng người, sai tên",
+    "loi_dinh_dang": "Lỗi định dạng (từ chối / suy luận dài)",
     "tra_loi_cuoi_sai": "Trả lời cuối sai (bộ ba đã có đáp án)",
     "thieu_doan_vang": "Không tìm thấy đoạn vàng",
     "roi_mat_xich": "Rơi mắt xích (bộ ba bị bỏ / chưa giải)",
@@ -48,6 +51,24 @@ LABEL_VI = {
 
 # ---------------------------------------------------------------- text helpers
 LANG = {"value": "en"}  # set from the run (summary.lang, or vi for vnhistory*)
+
+
+# Refusals, "not found" and reasoning texts given instead of an answer (Vietnamese and English).
+FORMAT_ERROR = re.compile(
+    r"(not\s*found|not provided|no information|cannot be determined|unknown|n/a\b|"
+    r"không (rõ|có thông tin|tìm thấy|xác định được|được cung cấp|đề cập)|chưa (rõ|có thông tin)|"
+    r"^\W*(để trả lời|dựa (vào|trên)|theo (các )?(manh mối|thông tin|đoạn)|to answer|based on|"
+    r"the (question|context|passages?)|according to))",
+    re.IGNORECASE)
+
+
+def is_format_error(prediction, golds, max_words=15):
+    """A refusal / reasoning text instead of an answer; long answers count only if far longer than the gold."""
+    pred = str(prediction or "").strip()
+    if not pred or FORMAT_ERROR.search(pred):
+        return True
+    gold_words = max((len(str(g).split()) for g in golds), default=1)
+    return len(pred.split()) > max(max_words, 3 * gold_words)
 
 
 def norm(text):
@@ -156,6 +177,8 @@ def analyse(record, trace, gold, alias_groups, f1_threshold):
     label = "khac"
     if alias_groups and any(norm(pred) in g and any(norm(x) in g for x in golds) for g in alias_groups):
         label = "sai_ten"
+    elif is_format_error(pred, golds):
+        label = "loi_dinh_dang"
     elif any(contains(text, g) for g in golds):
         label = "tra_loi_cuoi_sai"
     elif gold_docs and found is not None and found < len(gold_docs):
