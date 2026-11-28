@@ -39,7 +39,7 @@ class TestCompare(unittest.TestCase):
                 json.dump(trace, f)
             q = fp.queries_from_traces(d)
             self.assertEqual(len(q), 1)
-            self.assertEqual(q[0]["id"], "2hop_001#it1")
+            self.assertTrue(q[0]["id"].endswith("/2hop_001#it1"))
             self.assertEqual(q[0]["clues"], [{"subject": "A"}])
 
     def test_check_against_the_recorded_passages(self):
@@ -65,6 +65,23 @@ class TestCompare(unittest.TestCase):
                     json.dump(trace, f)
             q = fp.queries_from_traces(os.path.join(d, "run_from*_10q_dev50"))
             self.assertEqual([x["recorded_ids"] for x in q], [["p0"], ["p1"]])
+
+    def test_ids_are_unique_across_batch_folders(self):
+        """Every batch restarts query_id at query_0: ids must still be unique (bug of 8dc3c66)."""
+        with tempfile.TemporaryDirectory() as d:
+            for k in range(2):
+                sub = os.path.join(d, f"run_from{k}_10q")
+                os.makedirs(sub)
+                trace = {"query_id": "query_0", "query": f"Q{k}", "iterations": [{"iteration": 1,
+                         "step_2_retrieval_and_expansion": {"input_traceable_clues": [],
+                                                            "retrieved_passages": [{"passage_id": f"p{k}"}]}}]}
+                with open(os.path.join(sub, "query_0_results.json"), "w", encoding="utf-8") as f:
+                    json.dump(trace, f)
+            q = fp.queries_from_traces(os.path.join(d, "run_from*_10q"))
+            self.assertEqual(len({x["id"] for x in q}), 2)
+        dup = {"entries": [{"id": "x", "ids": [], "scores": []}, {"id": "x", "ids": [], "scores": []}]}
+        with self.assertRaises(SystemExit):
+            fp.compare(dup, dup)
 
     def test_embedding_fingerprint(self):
         import numpy as np
