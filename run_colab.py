@@ -393,6 +393,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="hotpotqa",
                     help="popqa, 2wikimultihopqa, musique, hotpotqa, story, medical, sample")
+    ap.add_argument("--corpus_from", default="",
+                    help="Take the corpus, OpenIE triplets and embeddings of this dataset instead of "
+                         "--dataset's own (e.g. --dataset vnhistory_hard --corpus_from vnhistory: same "
+                         "896 passages, nothing is extracted or embedded again); empty = --dataset")
     ap.add_argument("--method", default="trag", choices=["trag", "trag_plus", "standard", "hippo", "nor"])
     ap.add_argument("--fixes", default="b,s1,s2,s3,s4",
                     help="trag_plus only: comma list of b,s1,s2,s3,s4,s5,g (empty = same as trag)")
@@ -449,7 +453,8 @@ def main():
     install_rate_limiter(args.min_interval)
 
     dataset = args.dataset
-    corpus = json.load(open(f"reproduce/dataset/{dataset}_corpus.json", encoding="utf-8"))
+    corpus_name = args.corpus_from or dataset  # owner of the corpus file and of outputs/<name>_univ
+    corpus = json.load(open(f"reproduce/dataset/{corpus_name}_corpus.json", encoding="utf-8"))
     questions_path = f"reproduce/dataset/{dataset}.json"
     samples = json.load(open(questions_path, encoding="utf-8"))
     if args.qids:
@@ -487,7 +492,7 @@ def main():
     run_name = f"{dataset}_{method_label}_{llm_label}" + (f"_from{args.start}" if args.start else "") \
                + (f"_ids{len(queries)}" if args.qids else f"_{len(queries)}q") + (f"_{args.tag}" if args.tag else "")
 
-    reusable_dir = f"outputs/{dataset}_univ"
+    reusable_dir = f"outputs/{corpus_name}_univ"
     method_dir = f"outputs/{dataset}_{args.method}"
     has_openie = os.path.exists(os.path.join(reusable_dir, "openie_results_ner.json"))
     shared_cache = os.path.join("outputs", f"{dataset}_llm_cache" + (f"_{args.cache_tag}" if args.cache_tag else ""))
@@ -514,7 +519,7 @@ def main():
         save_dir=method_dir,
         llm_base_url=args.llm_base_url,
         llm_name=args.llm_name,
-        dataset=f"{dataset}_univ",
+        dataset=f"{corpus_name}_univ",  # also picks the answer prompt template (rag_qa_<name>)
         embedding_model_name=args.embedding_name,
         force_index_from_scratch=False,
         force_openie_from_scratch=False,
@@ -542,7 +547,8 @@ def main():
     t0 = time.time()
     run_started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0))
     thinking = proxy_thinking(args.llm_base_url)
-    print(f"Dataset {dataset}: {len(queries)} questions, {len(docs)} passages in the corpus")
+    print(f"Dataset {dataset}: {len(queries)} questions, {len(docs)} passages in the corpus"
+          + (f" (corpus, triplets and embeddings of {corpus_name})" if corpus_name != dataset else ""))
     print(f"Method {method_label} | LLM {args.llm_name} | embedding {args.embedding_name} | lang {lang} | "
           f"questions {args.start}..{args.start + len(queries) - 1} | answers {args.answer_format} | "
           f"cache {shared_cache}")
@@ -693,7 +699,7 @@ def main():
         return round(float(np.mean(vals)), digits if digits is not None else (4 if key.endswith("lenient") else 2))
 
     summary = {
-        "run_name": run_name, "dataset": dataset, "method": method_label, "base_method": args.method,
+        "run_name": run_name, "dataset": dataset, "corpus": corpus_name, "method": method_label, "base_method": args.method,
         "fixes": fixes, "tag": args.tag, "lang": lang, "llm": args.llm_name, "start": args.start,
         "run_started": run_started, "thinking": thinking,
         "embedding": args.embedding_name, "num_questions": len(queries), "qids": args.qids or None,
