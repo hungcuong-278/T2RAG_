@@ -1,0 +1,2743 @@
+[
+ {
+  "id": "hard_h005",
+  "question": "Vị thượng hoàng nhà Lý bị Trần Thủ Độ ép phải tự tử trở thành Thái tử lúc mấy tuổi?",
+  "answer": "15 tuổi",
+  "answer_aliases": [
+   "mười lăm tuổi",
+   "15"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Thủ Độ",
+    "paragraph_text": "Sau khi Trần Thái Tông lên ngôi, họ Trần phế Thượng hoàng nhà Lý ra ở chùa Chân Giáo, gọi là Huệ Quang đại sư. Trước đây, thượng hoàng ra chơi ở chợ Đông, dân chúng tranh nhau tới xem, có người than khóc. Thủ Độ sợ lòng người nhớ vua cũ, sinh biến loạn, nên mới dời vua tới chùa Chân Giáo, nói để phụng nhưng thực ra để dễ bề giữ chặt. Có lần Thượng hoàng nhổ cỏ ở sân chùa, Thủ Độ đến chơi liền nói:\"Nhổ cỏ thì phải nhổ cả rễ sâu\". Thượng hoàng nói:\"Điều ngươi nói ta hiểu rồi\". Đến tháng 8, Thủ Độ sai người đưa hương hoa đến cho thượng hoàng Huệ Tông, nói:\"Thượng phụ sai thần đến mời\". Thượng hoàng nhà Lý nói: \"Ta tụng kinh xong sẽ tự tử\". Nói rồi vào buồng ngủ khấn rằng: \"Thiên hạ nhà ta đã vào tay ngươi, ngươi lại còn giết ta, ngày này ta chết, đến khi các con cháu ngươi cũng sẽ bị như thế\". Bèn thắt cổ tự tử ở vườn sau chùa.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Huệ Tông",
+    "paragraph_text": "Lý Sảm là đích trưởng tử của Lý Cao Tông, mẹ là hoàng hậu họ Đàm, sinh vào tháng 7 năm Giáp Dần (1194) tại kinh đô Thăng Long, Đại Việt. Năm Mậu Thìn (1208), ông được vua cha lập làm Thái tử khi 15 tuổi.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trần Thủ Độ ép thượng hoàng nào phải tự tử?",
+    "answer": "Huệ Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lý Huệ Tông được lập làm Thái tử khi bao nhiêu tuổi?",
+    "answer": "15 tuổi",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h005"
+ },
+ {
+  "id": "hard_h011",
+  "question": "Mẹ sinh của người con trưởng của vị Thái tử được lập năm 1433 thay cho Lê Tư Tề là ai?",
+  "answer": "Dương Thị Bí",
+  "answer_aliases": [
+   "Ái phi Dương Thị Bí"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Khôi",
+    "paragraph_text": "Năm 1430, Lê Khôi được triều đình sai trấn thủ Hóa châu, ông bỏ điếm canh, triệt giới nghiêm, chiêu tập dân phiêu lưu, khuyến khích làm ruộng, huấn luyện binh sĩ, chính lệnh nghiêm minh, nhân dân yêu kính, quân Chiêm Thành sợ oai. Năm 1430, Nông Đắc Thái, Bế Khắc Thiệu làm phản ở Thái Nguyên, triều đình triệu Lê Khôi trở về đánh dẹp, tháng 2 năm 1431, bắt được Nông Đắc Thái, Bế Khắc Thiệu. Năm 1433, vua Lê Thái Tổ vời ông về để bàn định việc lập Thái tử, tháng 8 cùng năm, con trưởng Lê Tư Tề bị phế, em là Lê Nguyên Long được lập Thái tử. Năm 1434, Lê Khôi lúc ấy giữ chức Nhập nội thiếu úy cùng với Hành khiển Tổng quản Lê Truất đốc suất các quân ở Tân Bình, Thuận Hóa cùng với nhập nội tư mã Lê Liệt tuần tra biên giới, đề phòng quân Chiêm Thành vào cướp phá. Năm 1437, Lê Khôi được phong làm Nhập nội tư mã, Tham trị chính sự, kiểm quản Tây Đạo. Tháng 12 cùng năm, ông làm Trấn phủ sứ lộ Nghệ An.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Nghi Dân",
+    "paragraph_text": "Lê Nghi Dân sinh vào tháng 10 năm Kỷ Mùi (1439) tại Đông Kinh, là con trưởng của Lê Thái Tông, mẹ sinh là Ái phi Dương Thị Bí, người Thanh Hoa (Thanh Hóa). Bấy giờ trong các phi tần, Dương phi đang rất được Lê Thái Tông sủng ái. Ngày 21 tháng 3, năm Canh Thân (1440), tức năm Đại Bảo thứ nhất, Lê Thái Tông lập Nghi Dân làm Hoàng thái tử. Có con trai là Thái tử, lại được Hoàng đế sủng ái, Dương phi dần có ý kiêu căng, Thái Tông biết được bèn giáng xuống làm Chiêu nghi, muốn cho Dương thị sửa bỏ lỗi lầm. Nhưng Dương thị lại càng hằn học trong lòng, không kiêng nể gì nữa. Lê Thái Tông cho là Dương thị đã cố tình như vậy, thì con bà đẻ ra chưa chắc đã là người khá, mới giáng bà xuống làm thứ nhân, rồi xuống chiếu công bố cho thiên hạ biết là ngôi Thái tử chưa định.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1433, ai được lập làm Thái tử thay Lê Tư Tề?",
+    "answer": "Lê Nguyên Long",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ sinh của con trưởng của Lê Thái Tông là ai?",
+    "answer": "Dương Thị Bí",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Lê Nguyên Long",
+     "to": "Lê Thái Tông"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h011"
+ },
+ {
+  "id": "hard_h014",
+  "question": "Xét theo thứ tự sinh, người con nối ngôi của vị vua mà Lý Thường Kiệt theo hầu khi còn ít tuổi là con trai thứ mấy?",
+  "answer": "thứ 3",
+  "answer_aliases": [
+   "con trai thứ 3",
+   "thứ ba",
+   "con trai thứ ba"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lý Thường Kiệt",
+    "paragraph_text": "Năm 1041, Thường Kiệt còn ít tuổi, vì vẻ mặt tươi đẹp được sung làm Hoàng môn Chi hậu (黄门祗候), một chức hoạn quan theo hầu Lý Thái Tông. Trong 12 năm làm nội thị trong triều, danh tiếng của Thường Kiệt ngày càng nổi. Năm 1053, ông được thăng dần đến chức Nội thị sảnh Đô tri (内侍省都知), khi năm 35 tuổi. Năm 1054, Thái tử Lý Nhật Tôn kế vị, sử gọi là Lý Thánh Tông. Dưới triều Thánh Tông, Thường Kiệt lên chức Bổng hành quân Hiệu úy, một chức quan võ cao cấp. Ông thường ngày ở cạnh vua, thường can gián. Vì có công lao, ông được thăng làm Kiểm hiệu Thái bảo.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Thái Tông",
+    "paragraph_text": "Lý Thái Tông có hai người con trai trước đó đều yểu mệnh, Nhật Tôn là con trai thứ 3.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Lý Thường Kiệt theo hầu vua nào từ khi còn ít tuổi?",
+    "answer": "Lý Thái Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Nhật Tôn là con trai thứ mấy của Lý Thái Tông?",
+    "answer": "thứ 3",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h014"
+ },
+ {
+  "id": "hard_h016",
+  "question": "Người anh cùng mẹ của vị vua đã truy phong mẹ Trần Duệ Tông làm Quang Hiến Thần phi có tên ngoại giao là gì?",
+  "answer": "Trần Nhật Phụ",
+  "answer_aliases": [
+   "Trần Đoan Ngọ",
+   "Trần Nhật Phụ, Trần Đoan Ngọ"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Duệ Tông",
+    "paragraph_text": "Thân phụ: Hoàng đế Trần Minh Tông. Thân mẫu: Đôn Từ Hoàng thái phi Lê thị (? - 1347). Khi còn là phi tần của Minh Tông được giữ hàng Sung viên (充媛). Nghệ Hoàng sau khi lên ngôi truy phong làm Quang Hiến Thần phi (光憲宸妃), sau Duệ Tông truy phong thành Đôn Từ Hoàng thái phi (敦慈皇太妃). Hậu cung: Gia Từ Hoàng hậu Lê thị, em gái họ hàng của Hồ Quý Ly. Chế Thắng phu nhân Nguyễn Thị Bích Châu, mẫn tiệp thông tuệ, tuyệt sắc giai nhân. Cung phi Trần Thị Ngọc Hòa, được biết tới trong dân gian là Hoàng hậu Bạch Ngọc, con gái ông Trần Công Thiệu, quê làng Tri Bản, xã Thổ Hoàng, phủ Đức Quang, lộ Nghệ An (nay thuộc huyện Hương Khê, tỉnh Hà Tĩnh). Từ khi được tuyển vào cung, bà sinh được Huy Chân Công chúa. Hậu duệ: Trần Vĩ (陳煒 1359-1373), truy phong Chương Vũ Đại vương (彰武大王). Trần Hiện (陳晛), tức Xương Phù Đế (昌符帝) hoặc Giản Hoàng (簡皇), sau bị Nghệ Hoàng giáng làm Linh Đức vương rồi bắt thắt cổ chết.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Hiến Tông",
+    "paragraph_text": "Trần Hiến Tông tên húy là Trần Vượng (陳旺),tên ngoại giao là Trần Nhật Phụ (陳日㷆), Trần Đoan Ngọ (陈端午), là con trưởng của Trần Minh Tông, mẹ là Minh Từ Quý phi họ Lê, người Giáp Sơn, là cô của Lê Quý Ly. Tuy là con đầu lòng của Minh Tông nhưng do mẹ là phi tần nên xét về chính danh ông vẫn chỉ là con thứ. Ông từ nhỏ có tên hiệu là Thiên Kiến (天建). Ngoài ông, Minh Từ Thái phi còn sinh ra Cung Định vương, tức Trần Nghệ Tông. Theo Đại Việt sử ký toàn thư đánh giá, Trần Vượng là một người \"tư trời tinh anh và sáng suốt\".",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai truy phong mẹ Trần Duệ Tông làm Quang Hiến Thần phi?",
+    "answer": "Nghệ Hoàng",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Tên ngoại giao của người anh cùng mẹ với Trần Nghệ Tông là gì?",
+    "answer": "Trần Nhật Phụ",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Nghệ Hoàng",
+     "to": "Trần Nghệ Tông"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h016"
+ },
+ {
+  "id": "hard_h017",
+  "question": "Vị tướng giúp tình hình tạm yên năm 1390 dưới triều người con út của Trần Nghệ Tông có cha làm nghề gì?",
+  "answer": "thầy thuốc",
+  "answer_aliases": [
+   "nghề thầy thuốc"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Thuận Tông",
+    "paragraph_text": "Thuận Tông nguyên là con út của Thượng hoàng Trần Nghệ Tông, có tước Chiêu Định vương. Năm 1388, Thượng hoàng nghe lời người họ ngoại là Thái sư Lê Quý Ly bức tử vua Trần Phế Đế (cháu gọi Nghệ Tông bằng bác), lập con mình là Chiêu Định vương lên ngôi. Thuận Tông ở ngôi 11 năm nhưng chỉ ngồi giữ ngôi, chưa bao giờ nắm thực quyền trị nước. Mọi việc trong ngoài đều do Nghệ Tông an bài. Tuy nhiên trên thực tế, những ý kiến sắp đặt đó đều chịu ảnh hưởng từ Lê Quý Ly. Quý Ly, nhờ sự chống lưng của Nghệ Tông, đã cứng rắn loại bỏ những người chống đối, trong đó có nhiều thân vương, sĩ phu. Bên ngoài, triều đình phải đối mặt với nhiều cuộc khởi nghĩa của dân chúng và sự xâm lược của Chiêm Thành, tình hình chỉ tạm yên năm 1390 khi tướng Trần Khát Chân đánh tan quân Chiêm ở Hải Triều. Vua Chiêm Chế Bồng Nga chết tại trận.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Khát Chân",
+    "paragraph_text": "Trần Khát Chân sinh ngày Tân Sửu, tháng Chạp, năm Thiệu Khánh thứ nhất (1370), người làng Hà Lãng, phủ Vĩnh Ninh, nay là xã Vĩnh Lộc, tỉnh Thanh Hóa. Ông là người thuộc dòng dõi Bảo Nghĩa vương Trần Bình Trọng, cha ông là Trần Vi Nhân làm nghề thầy thuốc, mẹ ông là Đặng Thị Thục. Năm 1388, Trần Khát Chân đỗ Thái học sinh.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Tướng nào giúp tình hình tạm yên năm 1390 dưới triều Thuận Tông?",
+    "answer": "Trần Khát Chân",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Cha của Trần Khát Chân làm nghề gì?",
+    "answer": "thầy thuốc",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h017"
+ },
+ {
+  "id": "hard_h018",
+  "question": "Vị Yên vương mà Liễu Thăng theo trong loạn Tĩnh Nan qua đời ở đâu?",
+  "answer": "Du Mộc Xuyên",
+  "answer_aliases": [
+   "Đa Luân"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Liễu Thăng",
+    "paragraph_text": "Theo Minh sử cuốn 154, Liễu Thăng là người huyện Hoài Ninh, phủ An Khánh, Kinh sư (nay là thành phố An Khánh, tỉnh An Huy). Cha Liễu Thăng là một võ tướng nhỏ, từng theo phò Minh Thái Tổ. Vì vậy, từ trẻ, Liễu Thăng được tập ấm cha, giữ chức Yên Sơn hộ vệ bách hộ qua đến đời Minh Huệ Đế. Trong loạn Tĩnh Nan, Liễu Thăng tham gia trong đội quân của Yên vương Chu Đệ, tham chiến hơn 20 trận lớn nhỏ. Khi Chu Đệ giành được ngôi đế, Liễu Thăng được xét công, thăng đến chức Tả quân Đô đốc thiêm sự.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Minh Thành Tổ",
+    "paragraph_text": "Năm Vĩnh Lạc thứ 22 (1424), tháng 7, Minh Thành Tổ khải hoàn trở về sau cuộc Bắc chinh. Ngày 15 tháng 7 (âm lịch) năm đó, ông đột ngột bệnh nặng. Ngày thứ 16, đưa đến Du Mộc Xuyên (榆木川; nay là Đa Luân, Nội Mông Cổ), trong trạng thái hôn mê bất tỉnh. Đến ngày 18 tháng ấy, tức 12 tháng 8 dương lịch, Minh Thành Tổ qua đời ngay tại Du Mộc Xuyên, thọ 64 tuổi. Tại vị 22 năm.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trong loạn Tĩnh Nan, Liễu Thăng theo đội quân của ai?",
+    "answer": "Chu Đệ",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Minh Thành Tổ qua đời ở đâu?",
+    "answer": "Du Mộc Xuyên",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Chu Đệ",
+     "to": "Minh Thành Tổ"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h018"
+ },
+ {
+  "id": "hard_h019",
+  "question": "Mẹ của người đã lập em ruột vua Lê Chiêu Tông lên ngôi với niên hiệu Thống Nguyên là ai?",
+  "answer": "Đặng Thị Hiếu",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Cung Hoàng",
+    "paragraph_text": "Cung Hoàng có tên húy là Lê Xuân (黎椿), sinh ngày 26 tháng 7 năm Đinh Mão niên hiệu Đoan Khánh thứ 3 triều vua Lê Uy Mục (1507). Ông là chắt của Lê Thánh Tông, cháu nội của Kiến vương Lê Tân, con thứ của Cẩm Giang vương Lê Sùng (黎漴), là em ruột với vua Lê Chiêu Tông. Nửa đêm ngày 22 tháng 7 năm 1522, Chiêu Tông do sự trợ giúp của Phạm Hiến, Phạm Thứ bỏ trốn sang Sơn Tây gọi quân Cần vương. Khi Chiêu Tông lẻn đi chỉ có một số cận thần kịp đi theo, Lê Xuân và mẹ không kịp biết. Mạc Đăng Dung sai thủ hạ Hoàng Duy Nhạc đuổi theo Chiêu Tông nhưng bị Chiêu Tông dùng quân huyện Thạch Thất đánh trả, bắt giết. Thiên tử vuột khỏi tay, Đăng Dung bị mất danh chính, bèn lập Lê Xuân lên ngôi, lấy niên hiệu là Thống Nguyên (統元). Bên ngoài, một loạt tướng cần vương kéo đến hưởng ứng Chiêu Tông. Từ lúc đó trong nước tồn tại hai vị hoàng đế, được gọi theo niên hiệu, là Thống Nguyên Đế (統元帝) và Quang Thiệu Đế (光紹帝).",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Mạc Thái Tổ",
+    "paragraph_text": "Ông sơ: Mạc Thúy (1346 – 1412), là một vị tướng nhà Hồ. Sau khi Thái Tổ đăng cơ truy tôn làm Triệu Phúc Hoằng Đạo Tích Đức Hoàng đế (兆福弘道积德皇帝), miếu hiệu là Dụ Tổ (裕祖). Ông cố: Mạc Tung (? –?). Ông nội: Mạc Bình (? –?), theo cuốn thế phả họ Mạc còn có tên là Mạc Đĩnh Quý (莫挺貴). Sau khi Thái Tổ đăng cơ truy tôn làm Thuần Hiến Túy Hưu Đốc Cung Hoàng đế (纯宪粹休笃恭皇帝), miếu hiệu là Hoằng Tổ (弘祖). Cha: Mạc Hịch (? –?), theo cuốn thế phả họ Mạc còn có tên là Mạc Đĩnh Phú (莫挺賦). Sau khi Thái Tổ đăng cơ truy tôn làm Quang Liệt Cơ Mệnh Hoàng đế (光烈基命皇帝), miếu hiệu là Chiêu Tổ (昭祖). Mẹ: Đặng Thị Hiếu (1458 – 20 tháng 5 năm 1539), con gái của Đặng Xuân, năm Nguyên Hòa thứ 7 qua đời. Tôn thụy là Chiêu Từ Sùng Hựu Hiến Thành Hoàng thái hậu (昭慈崇祐献成皇太后). Anh em: Tín vương Mạc Quyết (? –?). Từ vương Mạc Đốc Tín (? –?). Chị em: Trang Hòa Trưởng công chúa Mạc thị (? –?). Khánh Diễm Công chúa Mạc Thị Ngọc Thỏa (? –?), lần đầu gả cho Tiến Quận công Nguyễn Lĩnh, sau cải giá lấy Lâm quốc công Bùi Đổ. Tú Hoa Công chúa Mạc Thị Ngọc Anh (? –?), gả cho Tĩnh Quốc công Vũ Hộ.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai lập Lê Xuân lên ngôi, lấy niên hiệu Thống Nguyên?",
+    "answer": "Mạc Đăng Dung",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ của Mạc Thái Tổ là ai?",
+    "answer": "Đặng Thị Hiếu",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Mạc Đăng Dung",
+     "to": "Mạc Thái Tổ"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h019"
+ },
+ {
+  "id": "hard_h020",
+  "question": "Tên thật của vị vua có người con được Trần Tự Khánh lập làm vua mới khi không đón được Lý Huệ Tông về kinh là gì?",
+  "answer": "Lý Thiên Tộ",
+  "answer_aliases": [
+   "Thiên Tộ"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lý Huệ Tông",
+    "paragraph_text": "Không đón được Huệ Tông về kinh, Tự Khánh đón một người con của vua Lý Anh Tông là Huệ Văn vương lập làm vua mới, hiệu là Nguyên vương, cải nguyên là Càn Ninh. Các bộ tướng của Trần Tự Khánh là Đỗ Bị, Nguyễn Nộn phản lại Tự Khánh khiến tình hình thêm rối ren. Nguyễn Nộn ở Bắc Giang sau khi đánh bại một cuộc tấn công của họ Đoàn bèn phản lại Trần Tự Khánh, xây dựng một thế lực rất lớn. Tự Khánh lấy hết vàng bạc, của cải các kho và phóng hỏa đốt kinh đô rồi đón vua mới là Càn Ninh xuống hành cung Lý Nhân (Hà Nam). Nguyễn Nộn đem binh đến Thăng Long đánh nhau với Tự Khánh. Huệ Tông và thái hậu đang ở Nam Sách trở về Thăng Long, phong cho Nguyễn Nộn tước hầu để mượn tay Nộn chống họ Trần. Cục diện trong nước lúc này đại thể hình thành ba thế lực: Phía bắc là Nguyễn Nộn, phía đông là Đoàn Thượng, phía nam là Trần Tự Khánh.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Anh Tông",
+    "paragraph_text": "Ông tên thật là Lý Thiên Tộ (李天祚), sinh tháng 4 năm Bính Thìn (1136) tại kinh đô Thăng Long (Hà Nội), là con trai thứ hai của Lý Thần Tông, mẹ là Cảm Thánh Phu nhân Lê thị, xuất thân từ dòng họ Lê ở châu Chân Đăng. Năm 1138, tháng 9, Thần Tông Hoàng đế bệnh nặng. Cảm Thánh Phu nhân cùng hai vị phu nhân là Nhật Phụng Phu nhân và Phụng Thánh Phu nhân đút lót Tham tri chính sự Từ Văn Thông, và dặn rằng: \"Nếu có vâng mệnh vua thảo di chiếu thì chớ nên bỏ lời của ba phu nhân\". Văn Thông nhận lời. Khi Thần Tông ốm nặng, sai soạn di chiếu, Văn Thông chần chừ không viết. Ba phu nhân vào khóc lóc, nói rằng: \"Bọn thiếp nghe người xưa lập con nối thì lập con đích chứ không lập con thứ; Thiên Lộc là con nàng hầu yêu, nếu cho nối ngôi thì ả mẫu thân lại sinh lòng ghen ghét tất tiếm lấn, làm hại mẹ con thần thiếp. Như thế chúng thiếp làm thế nào được?\"",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trần Tự Khánh đón người con của vua nào lập làm vua mới?",
+    "answer": "Lý Anh Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Tên thật của Lý Anh Tông là gì?",
+    "answer": "Lý Thiên Tộ",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h020"
+ },
+ {
+  "id": "hard_h024",
+  "question": "Vị tướng cùng Lê Thụ, Lê Khắc Phục được sai đem đại quân chinh phạt Chiêm Thành năm 1446 quê ở làng nào?",
+  "answer": "Giang Đông",
+  "answer_aliases": [
+   "làng Giang Đông"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Nhân Tông",
+    "paragraph_text": "Lê Bang Cơ là con thứ ba của Lê Thái Tông, được Thái Tông lập làm thái tử chỉ 6 tháng sau khi sinh ra. Năm 1442, Lê Thái Tông đi tuần miền Đông, đột ngột qua đời. Các tể tướng theo di mệnh của Thái Tông lập Lê Nhân Tông Lê Bang Cơ lên ngôi Hoàng đế, lúc ấy mới 1 tuổi, nên mẹ là Tuyên Từ Hoàng thái hậu buông rèm nhiếp chính. Trong vòng 10 năm đầu giữ ngôi, nhà vua nhờ sự giúp sức của Thái hậu và các tể tướng, đại thần như Lê Khả, Lê Thụ, Lê Liệt,... đã giữ được sự yên ổn trong nước. Ở phía Nam, năm 1444-1445, Chiêm Thành hai lần đưa quân xâm lấn Hóa châu. Năm 1446, triều đình sai Lê Khả, Lê Thụ, Lê Khắc Phục đem đại quân chinh phạt đất Chiêm, hạ thành Đồ Bàn và bắt vua Chiêm là Bí Cai. Cũng vào thời Lê Nhân Tông, năm 1448 triều đình sáp nhập xứ Bồn Man vào Đại Việt.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trịnh Khả",
+    "paragraph_text": "Trịnh Khả người làng Giang Đông, xã Sóc Sơn (Vĩnh Hòa ngày nay), huyện Vĩnh Ninh, Thanh Hóa. Tổ tiên ông làm quan nhà Trần, đánh quân Nguyên có công. Cha ông là Trịnh Quyện làm chức chánh tổng, sinh được 4 người con trai, Trịnh Khả là con út, sinh năm Quý Mùi 1403. Trịnh Khả lớn lên là lúc nước Đại Việt bị nhà Minh đô hộ. Một hôm Trịnh Khả đi chăn trâu ngồi nghỉ ở cổng chùa trên núi, có viên tướng nhà Minh từ thành Tây Đô (Thanh Hoá) đi tới, trông thấy Trịnh Khả thì ưa, bèn dẫn về nuôi làm nô lệ. Ít lâu sau, viên tướng này xem tướng Trịnh Khả, nói rằng: Đứa bé này hình rồng mắt hổ, khỏe nhất ba quân, ngày sau tất cầm cờ mao tiết. Chợt lại bảo: Ngày sau đuổi chúng ta đi tất là mày. Phải giết ngay đi kẻo lo ngại về sau.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1446, ai cùng Lê Thụ, Lê Khắc Phục đem đại quân chinh phạt Chiêm Thành?",
+    "answer": "Lê Khả",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trịnh Khả quê ở làng nào?",
+    "answer": "Giang Đông",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Lê Khả",
+     "to": "Trịnh Khả"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h024"
+ },
+ {
+  "id": "hard_h026",
+  "question": "Vị Thái thượng hoàng hứa gả con gái cho Chế Mân sau chuyến du ngoạn Chiêm Thành năm 1301 đã học đạo với người thân nào trong hoàng tộc?",
+  "answer": "Tuệ Trung Thượng Sĩ",
+  "answer_aliases": [
+   "Trần Tung",
+   "Trần Quốc Tung"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Huyền Trân Công chúa",
+    "paragraph_text": "Công chúa không rõ tên thật, theo dã sử Đền thờ Huyền Trân công chúa tại Huế, bà được cho là hạ sinh vào năm 1289, mẹ công chúa có thể là Khâm Từ Bảo Thánh hoàng hậu - trưởng nữ của Hưng Đạo đại vương Trần Quốc Tuấn. Tuy nhiên, cũng có khả năng bà là con gái của Tuyên Từ hoàng hậu, em gái của Khâm Từ hoàng hậu. Năm 1301, Thái thượng hoàng Trần Nhân Tông nhận lời đi chơi, du ngoạn vào Chiêm Thành, được Quốc vương Chiêm Thành là Chế Mân tiếp đãi nồng hậu, có ở lại trong cung điện Chiêm Thành gần 9 tháng. Khi ra về, Thái thượng hoàng có hứa gả con gái cho Chế Mân, mặc dù khi đó Chế Mân đã có 2 người vợ là Vương Hậu Bhaskaradevi (nguyên phối) và Vương hậu Tapasi, người Java (Indonesia ngày nay). Sau đó nhiều lần, Chế Mân cử sứ sang hỏi về việc hôn lễ, nhưng nhiều quan lại nhà Trần phản đối, chỉ có Văn Túc vương Trần Đạo Tái và Nhập nội hành khiển Trần Khắc Chung chủ trương tán thành.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Thiền phái Trúc Lâm",
+    "paragraph_text": "Ông vốn là con trai trưởng của Vua Trần Thánh Tông và Nguyên Thánh Hoàng hậu, lên ngôi vua năm 1279 và từng hai lần lãnh đạo nhân dân Đại Việt đánh thắng quân Nguyên Mông, giúp giữ vững nền độc lập dân tộc. Ngoài giờ triều chính, ông còn nghiên cứu nội điển, ngoại điển, xem các kinh sách Phật Giáo và thường xuyên mời các vị cao tăng, Thiền sư vào cung để tham vấn hỏi đạo. Bên cạnh đó, ông cũng tham học với chú ruột là Tuệ Trung Thượng Sĩ và ngộ được yếu chỉ Thiền tông. Năm 1293, Trần Nhân Tông nhường ngôi cho con trai là Trần Anh Tông và sau đó xuất gia tu hành tại chùa Khai Phúc thuộc hành cung Vũ Lâm (Ninh Bình). Đến năm 1299, ông dời đến núi Yên Tử (Quảng Ninh) tu hành theo khổ hạnh và lập ra Thiền phái Trúc Lâm, lấy hiệu Hương Vân Đại Đầu Đà.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Thái thượng hoàng nào hứa gả con gái cho Chế Mân?",
+    "answer": "Trần Nhân Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trần Nhân Tông học đạo với người thân nào?",
+    "answer": "Tuệ Trung Thượng Sĩ",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h026"
+ },
+ {
+  "id": "hard_h027",
+  "question": "Mẹ của người học trò được thiền sư Vạn Hạnh hướng dẫn lên ngôi thay đổi triều đại là ai?",
+  "answer": "Phạm Thị Ngà",
+  "answer_aliases": [
+   "Minh Đức Hoàng thái hậu Phạm Thị Ngà",
+   "Minh Đức Hoàng thái hậu"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Vạn Hạnh",
+    "paragraph_text": "Vạn Hạnh (chữ Hán: 萬行) (938–1018) là một tăng sĩ Phật giáo Đại Cồ Việt, người châu Cổ Pháp (Bắc Ninh). Ông là một trong những Tăng sĩ làm cố vấn cho vua Lê Đại Hành, đồng thời là người thầy của Lý Công Uẩn, đã hướng dẫn cho vị này lên ngôi thay đổi triều đại và triều Lý thành lập.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Thái Tổ",
+    "paragraph_text": "Cha: Hiển Khánh vương. Mẹ: Minh Đức Hoàng thái hậu Phạm Thị Ngà (? – 977). Bà nội: Đến năm 1018, vua truy phong bà nội chức Thái hậu và đặt tên thụy. Sử thần Ngô Sĩ Liên trong Đại Việt sử ký toàn thư chê trách vua vì phải sau 9 năm lên ngôi thì mới truy tôn bà nội. Tuy nhiên, có ý kiến ngày nay cho rằng việc truy phong chậm trễ này của vua là có chủ đích, vì trước đó thì nhân dân đều tin rằng cha của vua là thần nhân, nên nếu khi lên ngôi mà vua liền truy phong tước cho bà ngay thì sẽ làm mất đi nguồn gốc \"thần nhân\" của mình. Anh em: Dực Thánh vương, có sách ghi là con trai.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Vạn Hạnh là thầy của ai?",
+    "answer": "Lý Công Uẩn",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ của Lý Thái Tổ là ai?",
+    "answer": "Phạm Thị Ngà",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Lý Công Uẩn",
+     "to": "Lý Thái Tổ"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h027"
+ },
+ {
+  "id": "hard_h029",
+  "question": "Khi mới theo nghề binh, viên tướng chỉ huy đại quân Tống phản công nhà Lý giai đoạn 1076–1077 phục vụ dưới quyền ai?",
+  "answer": "Phạm Trọng Yêm",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Chiến tranh Tống–Việt lần thứ hai",
+    "paragraph_text": "Chiến tranh Tống–Việt lần thứ hai diễn ra từ năm 1075 đến năm 1077 là cuộc chiến tranh giữa nhà Lý nước Đại Việt và nhà Tống của Trung Quốc. Giai đoạn đầu, trong các năm 1075-1076, tướng nhà Lý là Lý Thường Kiệt đã chủ động đánh phủ đầu sang đất Tống với 10 vạn quân, phá thành Ung Châu. Giai đoạn sau, trong các năm 1076-1077, quân Lý rút về phòng thủ chống lại cuộc phản công của đại quân Tống do Quách Quỳ chỉ huy với 300.000 người, gồm binh lính và dân phu. Cuộc chiến rơi vào bế tắc, cuối cùng hai bên đàm phán, quân Tống rút ra khỏi lãnh thổ Đại Việt.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Quách Quỳ",
+    "paragraph_text": "Những năm đầu theo binh nghiệp, Quách Quỳ trấn giữ biên giới phía tây bắc của nhà Tống trong khoảng 10 năm dưới trướng Phạm Trọng Yêm, lập được một số công lao, trong đó có việc kiềm chế các cuộc tấn công của nhà nước Tây Hạ (thời Cảnh Tông Lý Nguyên Hạo). Ông cũng là người có nhìn nhận sáng suốt về việc đánh chiếm Linh Vũ (nay là quận Linh Vũ, thành phố Ngân Xuyên) cũng như đánh giá đúng đắn về Cát Hoài Mẫn (?-1042) khi ông cho rằng Hoài Mẫn là người hữu dũng vô mưu, tất làm hỏng việc triều đình. Quả nhiên sau đó Cát Hoài Mẫn thua trận, toàn quân bị diệt. Nhờ đó, ông được giao làm binh mã giám áp Chân Định, có công dẹp loạn trong vụ nổi dậy của binh sĩ Bảo Châu (nay là 2 huyện Mãn Thành, Thanh Uyển thuộc địa cấp thị Bảo Định) và được gia thêm chức các môn chi hậu, binh mã đô giám Hoàn Khánh.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai chỉ huy đại quân Tống phản công trong giai đoạn 1076-1077?",
+    "answer": "Quách Quỳ",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Những năm đầu theo binh nghiệp, Quách Quỳ ở dưới trướng ai?",
+    "answer": "Phạm Trọng Yêm",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h029"
+ },
+ {
+  "id": "hard_h030",
+  "question": "Vị quan được vua Lý Anh Tông phong làm thái úy năm 1158 sinh ra ở hương nào?",
+  "answer": "Ô Diên",
+  "answer_aliases": [
+   "hương Ô Diên"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lý Anh Tông",
+    "paragraph_text": "Năm 1158, Đỗ Anh Vũ chết, vua Anh Tông phong Tô Hiến Thành làm thái úy. Tô Hiến Thành giúp Anh Tông rất đắc lực; tiến hành đem quân đi tuần nơi biên giới, đánh quân Chiêm Thành, Ngưu Hống, ngăn Ai Lao xâm nhập biên cương phía tây. Vua Anh Tông còn đích thân vi hành khắp các xứ, biết sự đau khổ của dân gian cũng như đường đi xa gần. Nhà vua đặt ra Xạ Đình, sai các quan võ hàng ngày luyện tập binh pháp. Cuối đời, vua Anh Tông lập hoàng tử thứ 6 là Lý Long Trát làm thái tử, vì con trưởng là Lý Long Xưởng ve vãn cung nữ của cha. Khi vua Anh Tông chết năm 1175, Long Trát lên ngôi khi mới 2 tuổi, tức vua Lý Cao Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Tô Hiến Thành",
+    "paragraph_text": "Theo Từ điển Bách khoa Toàn thư Việt Nam, Tô Hiến Thành sinh ngày 22 tháng 1 năm Nhâm Ngọ (11 tháng 2 năm 1102) và mất ngày 12 tháng 6 năm Kỷ Hợi (17 tháng 7 năm 1179). Ông sinh ra ở xóm Lẻ, hương Ô Diên, huyện Vĩnh Khang, thành Thăng Long, nay là xóm Lẻ, thôn Hạ Mỗ, xã Hạ Mỗ, huyện Đan Phượng, thủ đô Hà Nội). Có giả thuyết cho rằng ông có thể có quan hệ họ hàng với Tô thị, vợ của Đỗ Anh Vũ là nhân vật có quyền nhất trong triều đình đầu thời trị vì của vua Lý Anh Tông. Theo sách \"Từ Liêm huyện đăng khoa chí\" do Cử nhân Bùi Xuân Nghi biên tập thời Tự Đức thì ông từng đỗ khoa thi Minh kinh bác học (tiến sĩ) khoa Mậu Ngọ (1138) đời vua Lý Thần Tông. Thông tin này cũng được dẫn trong các tài liệu \"Bản phủ tiền triều chư danh khoa bi\" và bia Văn chỉ huyện Từ Liêm dựng năm Tự Đức thứ 25 (1872).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1158, vua Anh Tông phong ai làm thái úy?",
+    "answer": "Tô Hiến Thành",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Tô Hiến Thành sinh ra ở hương nào?",
+    "answer": "Ô Diên",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h030"
+ },
+ {
+  "id": "hard_h037",
+  "question": "Mẹ của vị hoàng đế đã cử Lý Đạo Thành cùng Thái hậu Thượng Dương làm nhiếp chính cho người kế vị là con gái của ai?",
+  "answer": "Mai Hựu",
+  "answer_aliases": [
+   "An Quốc thượng tướng Mai Hựu"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lý Đạo Thành",
+    "paragraph_text": "Trong Đại Việt sử ký toàn thư chỉ có ghi sơ lược về Lý Đạo Thành, nhưng theo một số truyện dân gian thì Lý Đạo Thành sinh năm 1053 trong một gia đình quý tộc ở Thái Cực, Thọ Xương (nay là khu phố cổ Hà Nội). Tương truyền Lý Đạo Thành là một thành viên của hoàng tộc nhà Lý và đã giữ chức Chưởng cơ (tiếng Việt: thái sư) khi hoàng đế Lý Thánh Tông băng hà vào năm 1072. Cùng với Thái hậu Thượng Dương, Chưởng cơ được Lý Thánh Tông bổ nhiệm làm nhiếp chính cho người kế vị Lý Nhân Tông lúc đó mới 7 tuổi. Theo sử gia Ngô Sĩ Liên, trong cuộc thanh trừng Thái hậu Thượng Dương của hoàng đế và mẹ ruột Ỷ Lan vào năm 1073, Lý Đạo Thành được chuyển làm thống đốc Nam châu Nghệ An, có thể vì ông đã khuyên chống lại hành động của Ỷ Lan và hoàng đế. Một năm sau, hoàng đế quyết định phục hồi chức vụ cũ cho Lý Đạo Thành. Trong cuốn Việt Nam sử lược, Trần Trọng Kim nhận xét rằng Lý Đạo Thành không chỉ là một vị quan có năng lực mà còn có tính cách mạnh mẽ và chính trực, do đó ông đã có những đóng góp quan trọng cho sự ổn định và thịnh vượng của Đại Việt trong những năm đầu trị vì của Lý Nhân Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Thánh Tông",
+    "paragraph_text": "Cha: Lý Thái Tông Lý Phật Mã. Mẹ: Kim Thiên Hoàng Thái Hậu họ Mai là con gái An Quốc thượng tướng Mai Hựu (梅佑), tên thuỵ Linh Cảm hoàng hậu (靈感皇后).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Hoàng đế nào bổ nhiệm Lý Đạo Thành cùng Thái hậu Thượng Dương làm nhiếp chính?",
+    "answer": "Lý Thánh Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ của Lý Thánh Tông là con gái của ai?",
+    "answer": "Mai Hựu",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h037"
+ },
+ {
+  "id": "hard_h039",
+  "question": "Hậu phi của người đã ép mẹ vua Hồ Hán Thương tái giá mất năm nào?",
+  "answer": "1370",
+  "answer_aliases": [
+   "năm 1370"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Hồ Hán Thương",
+    "paragraph_text": "Hồ Hán Thương, không rõ sinh năm nào, tên cũ là Hỏa (火), là con thứ của Hồ Quý Ly, mẹ là Huy Ninh công chúa Trần thị, con gái của Trần Minh Tông. Công chúa vốn lấy một người tông thất là Trần Nhân Vinh, nhưng Nhân Vinh qua đời sớm, anh của công chúa là Trần Nghệ Tông muốn thắt chặt quan hệ với Quý Ly nên bắt em gái gả cho Quý Ly, sinh ra Hán Thương và một con gái nữa là Hồ Thánh Ngâu. Những năm Hồ Quý Ly chuyên quyền nhà Trần, Hán Thương được nhậm chức Thái phó. Năm 1400, Hồ Quý Ly phế cháu ngoại là Trần Thiếu Đế để tự lập, sinh ra nhà Hồ. Do e ngại nhiều thế lực còn chống đối, vào năm sau (1401), Hán Thương được phụ hoàng chính thức truyền ngôi. Bản thân Quý Ly trở thành Thái thượng hoàng và vẫn nắm quyền quyết định mọi việc.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Nghệ Tông",
+    "paragraph_text": "Hậu phi: Huệ Ý Phu nhân (惠懿夫人?-1370), truy phong là Thục Đức Hoàng hậu (淑德皇后). Hậu duệ: Trang Định vương Trần Ngạc (莊定王陳𩖃?1357 - 1392, bị giáng làm Mẫn vương và bị Hồ Quý Ly sai Nguyễn Nhân Liệt giết. Sau khi Hồ Quý Ly lên ngôi, giáng Ngạc làm Liệt hiệu phán hầu. Con là Trùng Quang Đế nhà Hậu Trần. Ngự Câu vương Trần Húc (? - 1381), còn gọi là Quan phục hầu Đại vương Húc. Được cưới công chúa Tuyên Huy, sau cùng Duệ Tông đi đánh Chiêm Thành, bị thua rồi hàng. Bị Trần Phế Đế dụ hàng rồi giết. Trần Ngỗi (陳頠), tức Giản Định đế (簡定帝). Trần Ngung (陳顒), tức Thuận Tông Nguyên Quân Hoàng đế (順宗元君皇帝). Thiên Huy Công chúa Trần Thục Mỹ, hoàng hậu của Trần Phế Đế. Tháng 10 năm 1393, do thông dâm với phủ quân ty Trần Nguyên Uyên, Trần Nghệ Tông tức giận lại gả cho Thái bảo Trần Nguyên Hãng (con Cung Tín vương Trần Thiên Trạch, em trai (hoặc anh trai) của Trần Nguyên Uyên). Một con gái nữa là hoàng hậu của Trần Nhật Lễ.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai bắt mẹ của Hồ Hán Thương gả cho Hồ Quý Ly?",
+    "answer": "Trần Nghệ Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Hậu phi của Trần Nghệ Tông mất năm nào?",
+    "answer": "1370",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3"
+  ],
+  "draft_id": "h039"
+ },
+ {
+  "id": "hard_h044",
+  "question": "Ông nội của vị huân hựu đại thần mang chức Thái phó bình chương quân quốc trọng sự dưới thời Lê Nghi Dân tên là gì?",
+  "answer": "Nguyễn Hợp",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Nghi Dân",
+    "paragraph_text": "Tháng 4 năm 1460, các tể tướng đại thần là Đỗ Bí, Lê Ngang, Lê Thụ, Lê Ê bí mật bàn việc lật đổ. Việc bại lộ, tất cả đều bị bắt giết. Sau lần đó, Lê Nghi Dân tin dùng bọn quan thần nịnh nọt không được tích sự gì, thay đổi nhiều pháp chế của đời trước, mọi người oán hờn. Các huân hựu đại thần là Thái phó bình chương quân quốc trọng sự Á quận hầu Nguyễn Xí, Đinh Liệt, Nhập nội Kiểm hiệu Bình chương quân quốc trọng sự Á thượng hầu Lê Lăng, Tư mã tham dự triều chính Đình thượng hầu Lê Niệm, Tổng tri Ngự tiền hậu quân Á hầu Lê Nhân Thuận, Tổng tri Ngự tiền trung quân Quan nội hầu Lê Nhân Khoái, Tổng tri Ngự tiền thiện trạo doanh quân Quan phục hầu Trịnh Văn Sái, Thiêm tri Bắc đạo quân dân bạ tịch Trịnh Đạc, Điện tiền ty Đô chỉ huy Nguyễn Đức Trung, Thiết đột tả quân Đại đội trưởng Nguyễn Yên, Nhập nội Đại Hành khiển Lê Vĩnh Trường, Điện tiền ty Chỉ huy Lê Yên, Lê Giải, cùng bàn với nhau:",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Nguyễn Xí",
+    "paragraph_text": "Nguyễn Xí sinh năm 1397, xuất thân trong một gia đình gắn bó với nghề nông nghiệp và làm muối. Ông nội của Nguyễn Xí là Nguyễn Hợp. Vợ chồng Nguyễn Hợp có hai người con trai: con trưởng là Nguyễn Khai và con thứ là Nguyễn Hội. Vào khoảng những năm cuối thế kỷ 14, Nguyễn Hợp dời nhà đến sinh sống tại làng Thượng Xá, huyện Chân Phúc (nay là xã Đông Lộc), tỉnh Nghệ An. Tại đây, Nguyễn Hợp cùng con trai Nguyễn Hội khai khẩn đất đai, lập ấp và phát triển nghề làm muối. Nguyễn Hội sau đó sinh hai con trai là Nguyễn Biện và Nguyễn Xí. Cha con Nguyễn Hội và Nguyễn Biện thường chở muối đến bán tại vùng Lương Giang, huyện Thiệu Hoá, Thanh Hoá. Nhờ việc buôn bán này, họ trở nên quen biết và thân thiết với Lê Lợi, người lúc bấy giờ đang làm phụ đạo tại Lam Sơn.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Huân hựu đại thần nào mang chức Thái phó bình chương quân quốc trọng sự dưới thời Lê Nghi Dân?",
+    "answer": "Nguyễn Xí",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Ông nội của Nguyễn Xí là ai?",
+    "answer": "Nguyễn Hợp",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h044"
+ },
+ {
+  "id": "hard_h045",
+  "question": "Tác giả của bộ quốc sử đầu tiên chép lịch sử từ Triệu Vũ Đế đến Lý Chiêu Hoàng là người làng nào?",
+  "answer": "Phủ Lý",
+  "answer_aliases": [
+   "làng Phủ Lý",
+   "Kẻ Rị"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Đại Việt sử ký",
+    "paragraph_text": "Đại Việt sử ký (chữ Hán: 大越史記) là bộ quốc sử đầu tiên của nước Việt Nam do Lê Văn Hưu (đời Trần) soạn ra, gồm 30 quyển, chép lịch sử Việt Nam từ Triệu Vũ Đế đến Lý Chiêu Hoàng. Bộ sử nay không còn nữa và được các học giả cho rằng đã bị đem về Trung Quốc vào thời thuộc Minh, nhưng Ngô Sĩ Liên vào thời Lê đã tham khảo để soạn ra bộ Đại Việt sử ký toàn thư, đặc biệt là có trích một số lời bình của Lê Văn Hưu đối với các nhân vật. Sau khi hoàn thành bộ sử năm 1272, Lê Văn Hưu đem dâng vua Trần Thánh Tông, được ban thưởng rất hậu.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Văn Hưu",
+    "paragraph_text": "Lê Văn Hưu là người làng Phủ Lý (tên nôm là Kẻ Rị), huyện Đông Sơn (nay thuộc xã Thiệu Trung), tỉnh Thanh Hóa. Một giai thoại về Lê Văn Hưu thuở bé: Một hôm đi ngang qua lò rèn, thấy người ta đang làm những cái dùi sắt, Lê Văn Hưu muốn xin một cái để làm dùi đóng sách. Người thợ rèn thấy vậy, bèn ra một vế đối: - Than trong lò, sắt trong lò, lửa trong lò, thổi phì phò đúc nên dùi sắt. Lê Văn Hưu liền đối: - Nghiên ở túi, bút ở túi, giấy ở túi, viết lúi húi giành lấy khôi nguyên.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai soạn bộ quốc sử chép từ Triệu Vũ Đế đến Lý Chiêu Hoàng?",
+    "answer": "Lê Văn Hưu",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lê Văn Hưu là người làng nào?",
+    "answer": "Phủ Lý",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h045"
+ },
+ {
+  "id": "hard_h046",
+  "question": "Viên quan được vua Trần sai đến thu phục nhân tâm dân hai châu mà Chế Mân dâng làm hồi môn từng tá túc ở ngôi chùa nào?",
+  "answer": "Tư Phúc",
+  "answer_aliases": [
+   "chùa Tư Phúc"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Anh Tông",
+    "paragraph_text": "Khoảng tháng 3 âm lịch năm 1301, Điều ngự Trần Nhân Tông sang viếng thăm Chiêm Thành, được vua Chiêm là Chế Mân tiếp đãi nồng hậu và ở lại Chiêm Thành gần 9 tháng. Trong chuyến đi này, Điều ngự đã hứa gả con gái là Huyền Trân (em Trần Anh Tông) cho Chế Mân. Sau đó Chế Mân đã nhiều lần sai sứ sang hỏi về việc hôn lễ, nhưng các đại thần nhà Trần đều phản đối, chỉ có Văn Túc vương Trần Đạo Tái và Nhập nội Hành khiển Trần Khắc Chung chấp nhận. Tháng 6 âm lịch năm 1306, Trần Anh Tông đồng ý gả Huyền Trân cho Chế Mân. Huyền Trân về Chiêm Thành và được phong làm hoàng hậu. Chế Mân dâng hai châu Ô, Rý (còn gọi là Lý) cho Đại Việt làm hồi môn. Trần Anh Tông đã đổi tên châu Ô thành châu Thuận và châu Lý thành châu Hóa. Dân Chiêm ở hai châu này không chịu phục tùng, nên Anh Tông sai Đoàn Nhữ Hài đến thu phục nhân tâm. Thông qua các biện pháp như bổ nhiệm quan tước, phân phát ruộng đất và xá thuế nhiều năm cho người bản địa, Nhữ Hài đã duy trì được ổn định tại vùng đất địa đầu phía Nam.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Đoàn Nhữ Hài",
+    "paragraph_text": "Khi còn trẻ, Đoàn Nhữ Hài lên kinh thành Thăng Long du học, ở trọ tại chùa Tư Phúc. Trong một dịp tình cờ, ông được gặp gỡ vua Trần Anh Tông và giúp nhà vua thoát khỏi một cơn giận của Thượng hoàng Trần Nhân Tông nên bắt đầu được vua tin dùng. Chuyện xảy ra vào tháng 5 năm Kỷ Hợi (1299), sau khi vua Trần Anh Tông lên ngôi được khoảng sáu năm. Một hôm, Thượng hoàng Trần Nhân Tông, lúc này đã dời tới sống ở phủ Thiên Trường, đột xuất về Thăng Long để kiểm tra công việc của vua Anh Tông. Lúc đó, nhà vua đang cùng bề tôi uống rượu xương bồ tới say khướt.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Vua sai ai đến thu phục nhân tâm dân hai châu Ô, Lý?",
+    "answer": "Đoàn Nhữ Hài",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Khi lên kinh du học, Đoàn Nhữ Hài ở trọ tại chùa nào?",
+    "answer": "Tư Phúc",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h046"
+ },
+ {
+  "id": "hard_h047",
+  "question": "Vị sứ thần đi sứ nhà Nguyên năm 1308 mừng vua Nguyên Vũ Tông lên ngôi từng là học trò của vị hoàng tử nhà Trần nào?",
+  "answer": "Trần Ích Tắc",
+  "answer_aliases": [
+   "Ích Tắc",
+   "Chiêu Quốc vương",
+   "Chiêu Quốc vương Trần Ích Tắc"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Mạc Đĩnh Chi",
+    "paragraph_text": "Năm 1308 đời vua Trần Anh Tông, Mạc Đĩnh Chi đi sứ nhà Nguyên, mừng vua Nguyên Vũ Tông mới lên ngôi. Đó là lúc mới 20 năm sau chiến tranh chống quân Nguyên thứ 3 (1287-1288), sứ bộ bị nắn gân cốt rất mạnh. Tuy nhiên trong hoạt động bang giao ông đã tỏ rõ khí phách và tài năng của mình. Hoạt động và tài năng văn chương của ông đã để lại nhiều giai thoại nổi tiếng. Sau đó năm Nhâm Tuất (1322) ông đi sứ lần 2, nhưng chưa tìm được nguồn tin.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Ích Tắc",
+    "paragraph_text": "Theo Đại Việt sử ký toàn thư, Trần Ích Tắc thông minh hiếu học, thông hiểu lịch sử, lục nghệ, văn chương nhất đời, là Hoàng tử được Trần Thái Tông yêu mến nhất. Dù nghề vặt như đá cầu, đánh cờ, không nghề gì không thông thạo; từng mở học đường ở bên hữu phủ đệ, tập hợp văn sĩ bốn phương cho học tập, cấp cho ăn mặc, đào tạo thành tài như bọn Mạc Đĩnh Chi ở Bàng Hà, Bùi Phóng ở Hồng Châu,... gồm 20 người, đều được dùng cho đời. Đến 15 tuổi, thông minh hơn người, làu thông kinh sử và các thuật, vẫn còn có ý tranh đoạt ngôi trưởng đích. Ích Tắc đã từng gửi thư riêng cho khách buôn ở Vân Đồn xin quân Nguyên xuống phía Nam. Năm 1267, tháng 5, vào lúc 14 tuổi ông được anh là Thánh Tông phong làm Chiêu Quốc vương [昭國王].",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1308, ai đi sứ nhà Nguyên mừng vua Nguyên Vũ Tông lên ngôi?",
+    "answer": "Mạc Đĩnh Chi",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mạc Đĩnh Chi từng được hoàng tử nào đào tạo ở học đường?",
+    "answer": "Trần Ích Tắc",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3"
+  ],
+  "draft_id": "h047"
+ },
+ {
+  "id": "hard_h051",
+  "question": "Vị quan triều Trần mất đúng năm Phạm Sư Mạnh được cử làm Chưởng bạ thư kiêm khu mật tham chính có tên tự là gì?",
+  "answer": "Tiết Phu",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Phạm Sư Mạnh",
+    "paragraph_text": "Phạm Sư Mạnh là người làng Hiệp Thạch, huyện Hiệp Sơn (峽山), phủ Kinh Môn (nay là làng Hiệp Thạch, phường Phạm Sư Mạnh, thành phố Hải Phòng). Là học trò giỏi của nhà giáo Chu Văn An, ông đỗ thái học sinh (tiến sĩ) đời vua Trần Minh Tông, được vua đổi tên là Phạm Sư Mạnh để tránh phạm húy thái sư Trần Thủ Độ (theo Đại Việt Sử ký Toàn thư - Kỷ nhà Trần - Minh Tông Hoàng đế). Năm 1323, ông bắt đầu làm quan cho nhà Trần. Đến năm 1345 đời Trần Dụ Tông, có sứ nhà Nguyên (Trung Quốc) sang hỏi về việc \"đồng trụ\" (cột đồng) thời Hai Bà Trưng; ông được cử đi sứ sang đấy để biện luận, từ đó về sau, không thấy họ sang hỏi han gì nữa. Về nước, ông lần lượt được cử làm: Chưởng bạ thư kiêm khu mật tham chính (1346). Nhập nội hành khiển tri khu mật viện sự (1358), Hành khiển tả tư lang trung (1359), Tri khu mật viện sự (1362), rồi thăng lên chức Nhập nội nạp ngôn...",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Mạc Đĩnh Chi",
+    "paragraph_text": "Mạc Đĩnh Chi (chữ Hán: 莫挺之 1272 – 1346), tên tự là Tiết Phu (節夫), hiệu là Tích Am (僻庵) là một quan đại thần và nhà ngoại giao nổi tiếng triều Trần trong lịch sử Việt Nam. Năm 1304, đời vua Trần Anh Tông niên hiệu Hưng Long thứ 12, ông thi đỗ trạng nguyên. Nhờ thông minh, hiểu biết sâu rộng, ông nhiều lần được cử đi sứ sang Trung Quốc. Ngoài ra, ông còn được biết đến như là tổ tiên trực hệ của các đời Hoàng đế nhà Mạc, được Mạc Thái Tổ truy tôn thụy là Kiến Thủy Khâm Minh Văn Hoàng Đế (建始欽明文皇帝). Tên ông còn được đặt tên cho các công trình công cộng, như đường phố, trường học.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Phạm Sư Mạnh được cử làm Chưởng bạ thư kiêm khu mật tham chính năm nào?",
+    "answer": "1346",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Vị quan triều Trần nào mất năm 1346, tên tự là gì?",
+    "answer": "Tiết Phu",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H6"
+  ],
+  "draft_id": "h051"
+ },
+ {
+  "id": "hard_h057",
+  "question": "Người được táng ở Khôn Nguyên Lăng qua đời thọ bao nhiêu tuổi?",
+  "answer": "75 tuổi",
+  "answer_aliases": [
+   "thọ 75 tuổi",
+   "75",
+   "bảy mươi lăm tuổi"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lam Kinh",
+    "paragraph_text": "Lăng các Vua và Hoàng hậu khác trong khu sơn lăng của Triều Lê Sơ ở Lam Kinh gồm: Hựu Lăng: Lăng vua Lê Thái Tông. Khôn Nguyên Lăng: Lăng Hoàng Thái Hậu Ngô Thị Ngọc Dao (mẹ vua Lê Thánh Tông). Lăng này có điểm đặc biệt là tượng quan hầu là nữ quan. Chiêu Lăng: Lăng vua Lê Thánh Tông. Dụ Lăng: Lăng vua Lê Hiến Tông. Kính Lăng: Lăng vua Lê Túc Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Quang Thục Hoàng thái hậu",
+    "paragraph_text": "Năm Hồng Đức thứ 27 (1496), bà cùng vua về Lam Kinh rồi mắc bệnh lỵ, Lê Thánh Tông và Thái tử Lê Tranh ngày đêm chầu chực bên giường bệnh, thuốc thang cơm nước tự nếm trước. Trong thì cúng tổ tiên, ngoài thì nghe dân chúng cầu khấn các thần không thiếu nơi nào. Khi Thái hậu không cử động được nữa, không mong cầu được, Thánh Tông tự đặt hiệu mà gọi rồi kêu khóc, Hoàng thái hậu vì thế cố mở miệng muốn nói mà không ra tiếng. Ngày 26 tháng 2, Thái hậu qua đời, thọ 75 tuổi. Lê Thánh Tông đau buồn, truy tôn bà làm Quang Thục hoàng thái hậu. Việc khâm liệm, phạm hàm đều do Hoàng đế tự làm, viết điếu văn, đặt quan tài ở điện để viếng, định tháng 10 rước về Sơn Lăng, nhưng Thánh Tông cũng băng hà nên chưa làm lễ an táng được. Về sau, thụy hiệu của bà đầy đủ là Quang Thục Trinh Huệ Khiêm Tiết Hòa Xung Nhân Thánh hoàng thái hậu (光淑貞惠謙節和沖仁聖皇太后).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Khôn Nguyên Lăng ở Lam Kinh là lăng của ai?",
+    "answer": "Ngô Thị Ngọc Dao",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Quang Thục Hoàng thái hậu qua đời thọ bao nhiêu tuổi?",
+    "answer": "75 tuổi",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Ngô Thị Ngọc Dao",
+     "to": "Quang Thục"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h057"
+ },
+ {
+  "id": "hard_h058",
+  "question": "Người con gái của vị tông thất nhà Trần được Trần Triệu Cơ tôn lên làm vua tại Yên Mô năm 1407 là con của hoàng hậu nào?",
+  "answer": "Đỗ Thị Nguyệt",
+  "answer_aliases": [
+   "Hoàng hậu Đỗ Thị Nguyệt"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trận Bô Cô",
+    "paragraph_text": "Giữa năm 1407, nhà Hồ bị quân Minh đánh bại. Nước Đại Ngu bị diệt và bị quân Minh chiếm đóng. Tuy ban đầu dùng danh nghĩa giúp nhà Trần chống nhà Hồ nhưng khi chiếm được Đại Ngu, Minh Thành Tổ lại hạ lệnh lùng bắt con cháu họ Trần và biến Đại Ngu thành quận Giao Chỉ nội thuộc Trung Quốc. Sự đô hộ tàn bạo của nhà Minh đã dẫn đến việc nhân dân Đại Việt nổi dậy mong muốn giành lại độc lập, hàng loạt các cuộc khởi nghĩa lớn nhỏ nổi ra trên phạm vi cả nước. Tháng 11 năm 1407, Trần Triệu Cơ tôn tông thất nhà Trần cũ là Trần Ngỗi lên làm vua, lập lại nhà Trần tại Yên Mô (Ninh Bình), dấy binh chống lại quân Minh.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Giản Định Đế",
+    "paragraph_text": "Bối Mai Công chúa, con Hoàng hậu Đỗ Thị Nguyệt. Bà có công tổ chức việc khẩn hoang, khuyến khích việc nông trang, xây dựng xóm làng nên được người dân thờ dưới chân núi Cái Sơn.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1407, Trần Triệu Cơ tôn ai lên làm vua?",
+    "answer": "Trần Ngỗi",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Con gái của Giản Định Đế là con của hoàng hậu nào?",
+    "answer": "Đỗ Thị Nguyệt",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Trần Ngỗi",
+     "to": "Giản Định Đế"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3"
+  ],
+  "draft_id": "h058"
+ },
+ {
+  "id": "hard_h059",
+  "question": "Vị trạng nguyên sinh đúng năm vị Thái thượng hoàng đầu tiên của nhà Trần qua đời mất năm nào?",
+  "answer": "1256",
+  "answer_aliases": [
+   "năm 1256"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Thừa",
+    "paragraph_text": "Trần Thái Tổ (chữ Hán: 陳太祖, 1184 – 17 tháng 2, 1234), tên húy Trần Thừa (陳承), còn có miếu hiệu là Trần Huy Tông (陳徽宗), là Thái thượng hoàng đầu tiên của nhà Trần. Ông tại vị Thái thượng hoàng khi con ông, Trần Thái Tông trở thành hoàng đế khai sinh ra nhà Trần. Khi ấy, Trần Thái Tông còn nhỏ, ông cùng Thái sư Trần Thủ Độ làm nhiếp chính, nắm quyền từ khi lên ngôi 1225 đến khi qua đời, tổng cộng là 9 năm. Ông nổi tiếng là cha của Trần Thái Tông, và việc trở thành một trong hai Thái thượng hoàng chưa từng làm Hoàng đế trong lịch sử Việt Nam, người kia là Sùng Hiền hầu, cha của Lý Thần Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Nguyễn Hiền",
+    "paragraph_text": "Nguyễn Hiền (chữ Hán: 阮賢, 11 tháng 3 năm 1234 – 5 tháng 9 năm 1256) là trạng nguyên trẻ nhất trong lịch sử khoa cử Việt Nam, khi mới mười ba tuổi. Cuộc đời ông gắn với nhiều giai thoại dân gian Việt Nam còn lưu truyền đến nay.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Vị Thái thượng hoàng đầu tiên của nhà Trần mất năm nào?",
+    "answer": "1234",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Vị trạng nguyên nào sinh năm 1234, mất năm nào?",
+    "answer": "1256",
+    "paragraph_support_idx": 1
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H6"
+  ],
+  "draft_id": "h059"
+ },
+ {
+  "id": "hard_h002",
+  "question": "Người cùng chồng của Lý Chiêu Hoàng cho kiểm tra dân đinh tại Thanh Hóa năm 1228 qua đời thọ bao nhiêu tuổi?",
+  "answer": "71 tuổi",
+  "answer_aliases": [
+   "bảy mươi mốt tuổi"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Nhà Lý",
+    "paragraph_text": "Nhà Lý (chữ Nôm: 茹李, chữ Hán: 李朝, Hán Việt: Lý triều), đôi khi gọi là nhà Hậu Lý (để phân biệt với triều đại Tiền Lý do Lý Bí thành lập) là một triều đại trong nền quân chủ Việt Nam. Triều đại này bắt đầu khi Lý Công Uẩn lên ngôi vào tháng 10 âm lịch năm 1009 sau khi giành được quyền lực từ tay nhà Tiền Lê. Triều đại này trải qua 9 vị hoàng đế và chấm dứt khi Lý Chiêu Hoàng, lúc đó mới có 7 tuổi, bị ép thoái vị để nhường ngôi cho chồng là Trần Cảnh vào năm 1225 – tổng cộng là 216 năm. Trong thời đại này, lần đầu tiên nhà Lý đã giữ vững được chính quyền một cách lâu dài đến hơn 200 năm, khác với các vương triều cũ trước đó chỉ tồn tại hơn vài chục năm. Vào năm 1054, Lý Thánh Tông đã đổi quốc hiệu từ Đại Cồ Việt (大瞿越) thành Đại Việt (大越), mở ra kỷ nguyên Đại Việt rực rỡ nhất trong lịch sử Việt Nam.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Thái Tông",
+    "paragraph_text": "Tháng 8 âm lịch năm 1228, Trần Thủ Độ, Trần Thái Tông cho kiểm tra dân đinh tại Thanh Hóa. Hai ông duy trì chính sách của triều Lý, sai các quan địa phương lập sổ trường tịch để thống kê số lượng trai tráng, người già, người bệnh tật, người đi phiêu bạt, người đến định cư, người đã làm quan văn, quan võ, binh sĩ, thư lại ở mỗi làng. Trong sổ trường tịch, bình dân được chia thành các thể loại như tiểu hoàng nam (nam giới 18-20 tuổi), đại hoàng nam (nam giới trên 20 tuổi), lão (người già 60 tuổi), long lão (người hơn 60 tuổi). Chính sách này giúp triều đình nắm bắt dân số, tiện cho việc quản lý nhân khẩu, thuế má, tuyển mộ lính tráng và động viên cả nước chống ngoại xâm.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Thủ Độ",
+    "paragraph_text": "Năm 1264, mùa xuân, tháng Giêng, Thái sư Trần Thủ Độ qua đời, thọ 71 tuổi. Ông được Trần Thái Tông truy tặng thụy hiệu là Thượng phụ Thái sư Trung Vũ đại vương (尚父太師忠武大王).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Lý Chiêu Hoàng nhường ngôi cho chồng là ai?",
+    "answer": "Trần Cảnh",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Năm 1228, ai cùng Trần Thái Tông cho kiểm tra dân đinh tại Thanh Hóa?",
+    "answer": "Trần Thủ Độ",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Trần Cảnh",
+     "to": "Trần Thái Tông"
+    }
+   },
+   {
+    "question": "Trần Thủ Độ qua đời thọ bao nhiêu tuổi?",
+    "answer": "71 tuổi",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h002"
+ },
+ {
+  "id": "hard_h003",
+  "question": "Người em trai của mẹ vị hoàng tử được Lý Nhân Tông lập làm Hoàng thái tử khi mới lên 2 tuổi có biểu tự là gì?",
+  "answer": "Quán Thế",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lý Nhân Tông",
+    "paragraph_text": "Bấy giờ, Nhân Tông đã có tuổi mà vẫn không có con trai để nối dõi, dù trong cung nhà vua có đến hàng nghìn cung tần mỹ nữ và Hoàng hậu, Hoàng phi. Dân gian đồn đại rằng, do Thái hậu làm việc thất đức nên đây là quả báo. Thái hậu nhiều lần xây chùa chiền để tạo ơn đức, cầu siêu lỗi lầm và cũng cầu tự cho Nhân Tông có con trai nhưng mọi sự vẫn không như mong đợi. Đến tháng 10, năm 1117, Thái hậu từ trần rồi mà Nhân Tông vẫn không có hi vọng về huyết mạch duy trì, bèn viết chiếu ban ra trong hoàng tộc, nói rằng: Trẫm cai trị muôn dân mà lâu không có con nối, ngôi báu của thiên hạ biết truyền cho ai? Vậy nên trẫm nuôi con trai của các công hầu Sùng Hiền, Thành Khánh, Thành Quảng, Thành Chiêu, Thành Hưng, chọn người nào giỏi thì lập làm Thái tử. Bấy giờ con Sùng Hiền hầu là Lý Dương Hoán mới lên 2 tuổi mà thông minh lanh lợi, Nhân Tông rất yêu và bèn lập làm Hoàng thái tử.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Thần Tông",
+    "paragraph_text": "Cha: Sùng Hiền hầu, sau khi mất thụy phong Cung Hoàng đế (恭皇帝). Mẹ: Đỗ Phu nhân (杜夫人? - 1147) người Hồng châu, là chị của đại thần Đỗ Anh Vũ. Sau khi mất thụy phong Chiêu Hiếu Hoàng hậu (昭孝皇后).",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Đỗ Anh Vũ",
+    "paragraph_text": "Theo Từ điển bách khoa toàn thư Việt Nam, Đỗ Anh Vũ sinh năm 1113 ở Hồng châu (nay thuộc Hải Phòng). Theo văn bia trên bia mộ của Đỗ Anh Vũ tại làng Yên Lạc (nay thuộc xã Khoái Châu, tỉnh Hưng Yên), Đỗ Anh Vũ có biểu tự là Quán Thế (冠世), tổ tiên bên ngoại là họ Quách ở Lũng Tây, Trung Quốc. Cha của Đỗ Anh Vũ là Đỗ Tướng (杜相), gọi Thái úy Lý Thường Kiệt là cậu ruột. Đỗ Anh Vũ có một người chị (hoặc em) gái ruột tên là Quỳnh Anh, về sau được gả cho quan Thị trung họ Phạm; rất có thể đó chính là Chiêu Hiến Hoàng hậu Đỗ thị, chính thất của Sùng Hiền hầu và là mẹ của Hoàng đế Lý Thần Tông. Ông có người anh họ làm Quan Thị trung, có hai người con gái đều được hầu Lý Anh Tông. Người chị không rõ tên, người em tên là Đỗ Thụy Châu, về sau sinh Hoàng tử Thiên Bảo (1154) và các hoàng tử, trong đó có Hoàng lục tử Lý Long Cán, về sau lên ngôi là Lý Cao Tông. Ông có người vợ họ Tô, không rõ tên, là họ hàng với Tô Hiến Thành.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Lý Nhân Tông lập ai làm Hoàng thái tử khi mới lên 2 tuổi?",
+    "answer": "Lý Dương Hoán",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ của Lý Thần Tông là chị của đại thần nào?",
+    "answer": "Đỗ Anh Vũ",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Lý Dương Hoán",
+     "to": "Lý Thần Tông"
+    }
+   },
+   {
+    "question": "Đỗ Anh Vũ có biểu tự là gì?",
+    "answer": "Quán Thế",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h003"
+ },
+ {
+  "id": "hard_h007",
+  "question": "Mẹ nuôi của người anh được con trai thứ ba của Lê Hiến Tông chỉ định nối ngôi là ai?",
+  "answer": "Kính phi Nguyễn thị",
+  "answer_aliases": [
+   "Kính phi"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Hiến Tông",
+    "paragraph_text": "Thân phụ: Lê Thánh Tông Lê Tư Thành. Thân mẫu: Huy Gia Hoàng thái hậu Nguyễn Hằng (徽嘉皇太后阮晅; 1441 - 1505). Hậu duệ: Theo Lê triều ngọc phả: Vua Lê Hiến Tông có 5 trai, 10 gái. 5 con trai: Trưởng tử An vương Cẩm (Lê Tuân), thứ 2: Uy Mục đế (Lê Tuấn), thứ 3 Túc Tông đế (Lê Thuần), thứ 4 Minh Vương Tuyền, thứ 5 Thông vương (Lê Dung). Trong đó 10 con gái không chép tên.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Túc Tông",
+    "paragraph_text": "Tháng 12 năm 1504, Lê Túc Tông đột ngột bệnh nặng. Do không có con nối dõi, ông chỉ định người anh thứ hai của mình là Lê Tuấn lên nối ngôi, tức vua Lê Uy Mục. Ngày 12 tháng 1 năm 1505, Túc Tông băng hà chỉ sau 6 tháng trị vì. Lê Túc Tông là vị vua cuối cùng trong giai đoạn thịnh trị của triều Lê sơ, vì sau khi ông qua đời, nước Đại Việt bắt đầu suy yếu do sự sa đoạ và tàn ác của người anh Lê Uy Mục.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lê Uy Mục",
+    "paragraph_text": "Cha: Lê Hiến Tông Lê Tranh. Mẹ: Mẹ đẻ: Chiêu Nhân Duệ Hoàng hậu Nguyễn thị (昭仁睿皇后阮氏), người phường Phù Chẩn, thành phố Từ Sơn tỉnh Bắc Ninh. Vừa sinh ra Uy Mục thì qua đời. Mẹ nuôi: Kính phi Nguyễn thị (敬妃阮氏), người làng Hoa Lăng, huyện Thủy Đường. Nuôi nấng Uy Mục đến khi trưởng thành và giúp ông đoạt được hoàng vị, sau dòng họ của bà làm loạn triều đình.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Con trai thứ 3 của Lê Hiến Tông là ai?",
+    "answer": "Lê Thuần",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lê Túc Tông chỉ định ai nối ngôi?",
+    "answer": "Lê Uy Mục",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Mẹ nuôi của Lê Uy Mục là ai?",
+    "answer": "Kính phi Nguyễn thị",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h007"
+ },
+ {
+  "id": "hard_h009",
+  "question": "Vị thái phi làm nhiếp chính ở Đại Việt trước cuộc chiến tranh có trận đánh quyết định trên sông Như Nguyệt qua đời thọ bao nhiêu tuổi?",
+  "answer": "73 tuổi",
+  "answer_aliases": [
+   "bảy mươi ba tuổi"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trận Như Nguyệt",
+    "paragraph_text": "Trận Như Nguyệt là một trận đánh lớn diễn ra ở một khúc sông Như Nguyệt (hay sông Cầu) vào năm 1077, là trận đánh có tính quyết định của cuộc Chiến tranh Tống-Việt, 1075-1077, và là trận đánh cuối cùng của nhà Tống trên đất Đại Việt. Trận chiến diễn ra trong nhiều tháng, kết thúc bằng chiến thắng của quân đội Đại Việt và thiệt hại nhân mạng lớn của quân Tống, đánh bại hoàn toàn ý chí xâm lược Đại Việt của họ, buộc họ phải thừa nhận Đại Việt là một quốc gia.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Chiến tranh Tống–Việt lần thứ hai",
+    "paragraph_text": "Năm 1072, vua Lý Thánh Tông qua đời, thái tử Càn Đức mới 7 tuổi lên thay, tức là vua Lý Nhân Tông. Thái phi Ỷ Lan làm nhiếp chính, được sự phò tá của các đại thần Lý Thường Kiệt, Lý Đạo Thành nên tình hình quốc gia vẫn khá ổn định. Tuy Tống cố gắng giữ bí mật, nhưng Đại Việt đã \"bắt bài\" được ý đồ của nhà Tống. Đặc biệt, năm 1073, một tiến sĩ người nước Tống là Từ Bá Tường đã thông báo âm,mưu của nhà Tống với nhà Lý. Bá Tường tuy học giỏi, đỗ đạt nhưng do không có tiền đút lót nên không được trọng dụng đã nảy sinh tâm lí bất mãn với nhà Tống. Trong thư Bá Tường thông báo cho nhà Lý có đoạn: Hiện nay Trung Quốc muốn cử binh diệt Giao Chỉ. Theo binh pháp dạy: \"Trước khi người có bụng cướp mình thì chi bằng mình đánh trước\" Lúc nào quân Đại vương vào đánh, Bá Tường xin làm nội ứng.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Ỷ Lan",
+    "paragraph_text": "Năm 1117, Thái hậu qua đời, thọ 73 tuổi, thụy hiệu là Phù Thánh Linh Nhân Hoàng thái hậu (扶聖靈仁皇太后). Sau đó, triều đình làm lễ hỏa táng, chôn theo ba người hầu gái. Mùa thu, tháng 8, cùng năm ấy, chôn Linh Nhân Hoàng thái hậu ở Thọ lăng, thuộc phủ Thiên Đức (nay là phường Đình Bảng, Từ Sơn, Bắc Ninh).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trận Như Nguyệt là trận quyết định của cuộc chiến tranh nào?",
+    "answer": "Chiến tranh Tống-Việt, 1075-1077",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trong Chiến tranh Tống–Việt lần thứ hai, ai làm nhiếp chính?",
+    "answer": "Ỷ Lan",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Chiến tranh Tống-Việt, 1075-1077",
+     "to": "Chiến tranh Tống–Việt lần thứ hai"
+    }
+   },
+   {
+    "question": "Ỷ Lan qua đời thọ bao nhiêu tuổi?",
+    "answer": "73 tuổi",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h009"
+ },
+ {
+  "id": "hard_h010",
+  "question": "Người vợ nguyên phối của cha vị tướng đã thảo bài Dụ chư tì tướng hịch văn ở Vạn Kiếp có pháp hiệu là gì?",
+  "answer": "Diệu Hương",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Hịch tướng sĩ",
+    "paragraph_text": "Tháng 12 năm Giáp Thân 1284, hiệu Thiệu Bảo năm thứ 6, đời Trần Nhân Tông, đại binh Thoát Hoan tiến đánh Chi Lăng, Hưng Đạo Vương Trần Quốc Tuấn thất thế đưa quân chạy về Vạn Kiếp. Vua Trần Nhân Tông thấy thế giặc mạnh, cho mời Hưng Đạo Vương về Hải Dương mà phán rằng: \"Thế giặc to như vậy, mà chống với chúng thì dân chúng bị tàn sát, nhà cửa bị phá hại, hay là trẫm sẽ chịu hàng để cứu muôn dân?\". Hưng Đạo Vương mới tâu: \"Bệ hạ nói câu ấy là lời nhân đức, nhưng tông miếu xã tắc thì sao? Nếu Bệ hạ muốn hàng, xin trước hết hãy chém đầu thần đi đã, rồi sau hãy hàng!\". Vua nghe vậy liền yên lòng. Hưng Đạo Vương trở về Vạn Kiếp hiệu triệu 30 vạn quân Nam, thảo bài Dụ chư tì tướng hịch văn để khuyên răn tướng sĩ, đại ý khuyên binh sĩ học tập và rèn luyện võ nghệ, khuyên các tướng học tập trận pháp theo sách Binh thư yếu lược, chuẩn bị cho cuộc chiến tranh Mông Nguyên–Đại Việt lần 2.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Hưng Đạo",
+    "paragraph_text": "Năm Đinh Dậu (1237), Thái sư Trần Thủ Độ ép Trần Liễu (cha Trần Hưng Đạo) phải nhường vợ là Thuận Thiên Công chúa (chị của Lý Chiêu Hoàng) cho em ruột là vua Trần Thái Tông (Trần Cảnh) dù bà này đã có thai với Trần Liễu được ba tháng, đồng giáng Lý Chiêu Hoàng (đang là Hoàng hậu) xuống làm Công chúa. Phẫn uất, Trần Liễu họp quân làm loạn. Trần Thái Tông chán nản bỏ đi lên Yên Tử. Sau Trần Liễu biết không làm gì được phải đóng giả làm người đánh cá trốn lên thuyền vua Trần Thái Tông xin tha tội. Trần Thủ Độ biết được, cầm gươm đến định giết Trần Liễu nhưng Thái Tông lấy thân mình che cho Trần Liễu. Trần Liễu được tha tội nhưng quân lính theo ông đều bị giết. Mang lòng hậm hực, Trần Liễu tìm khắp những người tài nghệ để dạy Trần Quốc Tuấn (tức Trần Hưng Đạo). Lúc sắp mất, ông cầm tay Quốc Tuấn, trăn trối rằng: \"Con không vì cha lấy được thiên hạ, thì cha chết dưới suối vàng cũng không nhắm mắt được\".",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Liễu",
+    "paragraph_text": "Thê thiếp: Sử không ghi rõ ông có bao nhiêu bà vợ cả lẫn vợ lẽ, chỉ xác định có 2 người. Thuận Thiên Công chúa, Lý thị, tên húy là \"Oanh\" (莹), công chúa lớn nhất của Lý Huệ Tông Lý Hạo Sảm và Linh Từ quốc mẫu. Sau sự kiện năm Đinh Dậu thì trở thành Hoàng hậu của Trần Thái Tông. Là mẹ sinh Trần Thánh Tông. Thiện Đạo Quốc mẫu (善道國母), Trần thị,tên húy là \"Nguyệt\" (月).Bà là nguyên phối của Trần Liễu,khi chồng được ban hôn với Thuận Thiên Công chúa thì giáng làm thiếp. Thuận Thiên trở thành Hoàng hậu thì Thiện Đạo trở lại làm chính thất. Sau khi chồng mất thì bà xuất gia với pháp hiệu Diệu Hương (丟香). Hậu duệ: Ông có ít nhất 5 người con đã được xác định danh tính. Trần Tung (陳嵩), hiệu Tuệ Trung Thượng sĩ (慧中上士). Mẹ không rõ, thường được cho là Thiện Đạo Quốc mẫu.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai thảo bài Dụ chư tì tướng hịch văn ở Vạn Kiếp?",
+    "answer": "Hưng Đạo Vương",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Cha của Trần Hưng Đạo là ai?",
+    "answer": "Trần Liễu",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Vợ nguyên phối của Trần Liễu có pháp hiệu là gì?",
+    "answer": "Diệu Hương",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h010"
+ },
+ {
+  "id": "hard_h012",
+  "question": "Vị tướng nhà Lý chỉ huy quân Đại Việt trong giai đoạn đầu của cuộc chiến tranh có trận quyết định trên sông Như Nguyệt có quê ở phường nào?",
+  "answer": "Thái Hòa",
+  "answer_aliases": [
+   "phường Thái Hòa"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trận Như Nguyệt",
+    "paragraph_text": "Trận Như Nguyệt là một trận đánh lớn diễn ra ở một khúc sông Như Nguyệt (hay sông Cầu) vào năm 1077, là trận đánh có tính quyết định của cuộc Chiến tranh Tống-Việt, 1075-1077, và là trận đánh cuối cùng của nhà Tống trên đất Đại Việt. Trận chiến diễn ra trong nhiều tháng, kết thúc bằng chiến thắng của quân đội Đại Việt và thiệt hại nhân mạng lớn của quân Tống, đánh bại hoàn toàn ý chí xâm lược Đại Việt của họ, buộc họ phải thừa nhận Đại Việt là một quốc gia.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Chiến tranh Tống–Việt lần thứ hai",
+    "paragraph_text": "Chiến tranh Tống–Việt lần thứ hai diễn ra từ năm 1075 đến năm 1077 là cuộc chiến tranh giữa nhà Lý nước Đại Việt và nhà Tống của Trung Quốc. Giai đoạn đầu, trong các năm 1075-1076, tướng nhà Lý là Lý Thường Kiệt đã chủ động đánh phủ đầu sang đất Tống với 10 vạn quân, phá thành Ung Châu. Giai đoạn sau, trong các năm 1076-1077, quân Lý rút về phòng thủ chống lại cuộc phản công của đại quân Tống do Quách Quỳ chỉ huy với 300.000 người, gồm binh lính và dân phu. Cuộc chiến rơi vào bế tắc, cuối cùng hai bên đàm phán, quân Tống rút ra khỏi lãnh thổ Đại Việt.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lý Thường Kiệt",
+    "paragraph_text": "Ông vốn là người phường Thái Hòa (太和坊) của thành Thăng Long, theo Hoàng Xuân Hãn thì Thái Hòa cũng là tên một núi nhỏ ở phía Tây trong thành Thăng Long, bây giờ, ở phía nam đê Bách Thảo, gần chỗ rẽ xuống trường đua ngựa. Họ gốc của Lý Thường Kiệt vốn không phải họ Lý, vì ông được ban quốc tính mới được mang họ Lý.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trận Như Nguyệt là trận quyết định của cuộc chiến tranh nào?",
+    "answer": "Chiến tranh Tống-Việt, 1075-1077",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Tướng nhà Lý nào chỉ huy giai đoạn đầu của cuộc chiến?",
+    "answer": "Lý Thường Kiệt",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Lý Thường Kiệt là người phường nào của thành Thăng Long?",
+    "answer": "Thái Hòa",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h012"
+ },
+ {
+  "id": "hard_h013",
+  "question": "Viên quận công đã giết người từng lật đổ anh họ mình là Lê Uy Mục quê ở làng nào?",
+  "answer": "Thủy Chú",
+  "answer_aliases": [
+   "làng Thủy Chú"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Uy Mục",
+    "paragraph_text": "Năm 1509, em họ Lê Uy Mục là Giản Tu công Lê Oanh liên kết với đại thần Nghĩa quận công Nguyễn Văn Lang phất cờ nổi dậy ở Tây Đô (Thanh Hóa), dẫn binh tới Đông Kinh, đánh bại tất cả các đạo quân do Lê Uy Mục gửi đến. Lê Oanh vào kinh thành, phế truất và bắt giam Uy Mục. Cuối cùng, Uy Mục phải uống thuốc độc tự sát, xác của ông bị đem nhét vào súng thần công để bắn cho tan nát.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Tương Dực",
+    "paragraph_text": "Năm 1516, Nguyên quận công Trịnh Duy Sản bàn mưu Thái sư Lê Quảng Độ và Thượng thư Trình Chí Sâm, đang đêm đem quân vào kinh sư giết chết Hồng Thuận đế. Trịnh Duy Sản giáng Hồng Thuận làm Linh Ẩn vương (靈隱王) rồi lập tông thất Lê Y (黎椅) lên thay, tức Lê Chiêu Tông. Ít lâu sau, Trịnh Duy Sản đi đánh Trần Cảo thì tử trận, Chiêu Tông mới xuống chiếu truy tôn Linh Ẩn vương là Tương Dực đế (襄翼帝).",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trịnh Duy Sản",
+    "paragraph_text": "Trịnh Duy Sản người làng Thủy Chú, xã Xuân Thắng, huyện Thọ Xuân, Thanh Hóa, Việt Nam. Ông là cháu nội Dương Vũ công thần Ngọc quận công Trịnh Khắc Phục, công thần khai quốc nhà Hậu Lê và là ngoại thích của Lê Tương Dực. Ông Trịnh Khắc Phục sinh 8 người con trai là Trịnh Bá Nhai, Trịnh Trọng Ngạn, Trịnh Trọng Phong, Trịnh Thúc Thông, Trịnh Thúc Tùng, Trịnh Đại Hưng, Trịnh Như Sơn và Trịnh Quý Nham. Trong đó ông Trịnh Trọng Ngạn sinh ba con trai là Trịnh Duy Thuân, Trịnh Duy Đại và Trịnh Duy Sản. Trịnh Trọng Phong là cha của Trịnh Thị Tuyên, chính thất của Kiến vương Lê Tân và là mẹ ruột của Tương Dực Đế, đã bị Lê Uy Mục giết hại vào năm 1509. Xét về vai vế, Trịnh Duy Sản là anh họ của Trịnh phu nhân và là cậu của Tương Dực Đế.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Người em họ nào lật đổ Lê Uy Mục năm 1509?",
+    "answer": "Lê Oanh",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Ai giết chết Hồng Thuận đế?",
+    "answer": "Trịnh Duy Sản",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Lê Oanh",
+     "to": "Lê Tương Dực"
+    }
+   },
+   {
+    "question": "Trịnh Duy Sản quê ở làng nào?",
+    "answer": "Thủy Chú",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h013"
+ },
+ {
+  "id": "hard_h015",
+  "question": "Cha của người có cô ruột là mẹ của vị vua đã truy phong Chu Văn An tước Văn Trinh công tên là gì?",
+  "answer": "Lê Quốc Mạo",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Chu Văn An",
+    "paragraph_text": "Chu Văn An (chữ Hán: 朱文安) (6 tháng 10, 1292 – 14 tháng 12, 1370), tên thật là Chu An, hiệu là Tiều Ẩn, tự là Linh Triệt, là một nhà giáo, thầy thuốc, viên quan Đại Việt cuối thời Trần. Ông nổi tiếng là nhân cách thanh cao và những cống hiến to lớn cho sự nghiệp giáo dục và trở thành một mẫu mực về nghề giáo của Việt Nam và được hậu thế tôn vinh là \"Vạn thế sư biểu\" (萬世師表) – Người thầy của muôn đời. Khi mất, ông được vua Trần Nghệ Tông truy phong tước Văn Trinh công (do đó ông còn được gọi với cái tên Chu Văn An hoặc Chu Văn Trinh). Năm 2019, UNESCO đã thông qua thống nhất biểu quyết vinh danh Chu Văn An là Danh nhân văn hoá thế giới – Nhà giáo người Việt Nam và tổ chức lễ kỷ niệm 650 năm ngày mất của ông vào năm 2020. Chu Văn An trở thành Danh nhân văn hoá thế giới thứ tư của Việt Nam được UNESCO vinh danh.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Nghệ Tông",
+    "paragraph_text": "Trần Nghệ Tông có tên thật là Trần Phủ (陳暊) hoặc Trần Thúc Minh (陳叔明), sinh tháng 12, mùa đông năm Tân Dậu (1321), là con trai thứ ba của Trần Minh Tông, mẹ là Minh Từ Hoàng thái phi Lê thị, là em gái cùng mẹ với Hiến Từ Tuyên Thánh Hoàng hậu Trần thị và là cô ruột của Lê Quý Ly. Ông là em của Trần Hiến Tông và là anh của Trần Dụ Tông, Trần Duệ Tông. Năm 1329, vua Trần Minh Tông nhường ngôi cho Thái tử Trần Vượng, tức vua Trần Hiến Tông. Hiến Tông tôn vua cha làm Thái thượng hoàng. Sử chép năm 1332, Hoàng tử Phủ 11 tuổi theo hầu Thượng hoàng tại cung Trùng Quang, phủ Thiên Trường. Hôm ấy trời mưa rất to, Trần Phủ chế tác một bài thơ: \"An đắc tráng sĩ lực cái thế,. Khả ngự đại ốc chi đồi phong.\" Dịch nghĩa là: \"Sao được tráng sĩ sức hơn đời,. \"Chống đỡ nhà to khi gió mạnh.\" Nghe xong, Thượng hoàng ban thưởng Phủ 10 lạng vàng.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Hồ Quý Ly",
+    "paragraph_text": "Cha: Lê Quốc Mạo (黎國耄). Mẹ: Phạm Phu nhân, con gái Danh y Phạm Công Bân. Anh em: Lê Quý Tì (黎季貔). Thê thiếp: Chính thất: Huy Ninh Công chúa (徽寧公主), con gái Trần Minh Tông. Trước lấy Trần Nhân Vinh (? - 12/1370), sau Trần Nghệ Tông gả em gái cho Quý Ly tháng 5 âm lịch năm 1371. Bà được Hán Thương truy tôn làm Thái Từ Hoàng hậu (太慈皇后). Thị thiếp Nguyễn thị. Thứ phi Nguyễn Thị Dầm, được triều sau tôn làm Bảo Long Thánh mẫu, xuất thân thôn nữ, sau được Quý Ly yêu rồi cho võng kiệu đón về làm vợ, sinh được hai người con gái. Hiện còn ngôi đền thờ ở xã Thanh Thủy (huyện Thanh Liêm, Hà Nam). Hậu duệ: Hồ Nguyên Trừng, mẹ là thị thiếp Nguyễn thị. Hồ Hán Thương, mẹ là Huy Ninh Công chúa. Lương vương Hồ Độn (梁王胡潡). Tân Hưng quận vương Hồ Chú (新興郡王胡注). Khâm Thánh Hoàng hậu, mẹ là Huy Ninh Công chúa, hoàng hậu của Trần Thuận Tông, sinh ra Trần Thiếu Đế. Hồ Đỗ (胡杜), nguyên họ Trần, là hậu duệ Thượng vị hầu Tông, mẹ cải giá lấy Hồ Quý Ly.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Vua nào truy phong Chu Văn An tước Văn Trinh công?",
+    "answer": "Trần Nghệ Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ của Trần Nghệ Tông là cô ruột của ai?",
+    "answer": "Lê Quý Ly",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Cha của Hồ Quý Ly là ai?",
+    "answer": "Lê Quốc Mạo",
+    "paragraph_support_idx": 2,
+    "bridge_alias": {
+     "from": "Lê Quý Ly",
+     "to": "Hồ Quý Ly"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h015"
+ },
+ {
+  "id": "hard_h032",
+  "question": "Người em trai út của vị vua trị vì khi Đại Việt đánh Chiêm Thành các năm 1444–1446 có bao nhiêu hoàng tử?",
+  "answer": "14 hoàng tử",
+  "answer_aliases": [
+   "14",
+   "mười bốn hoàng tử",
+   "mười bốn"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Chiến tranh Việt – Chiêm (1471)",
+    "paragraph_text": "Từ thời Lê Thái Tông, nhà Hậu Lê đã rất quan tâm tới vùng Hóa châu - biên cương phía nam. Sang thời Lê Nhân Tông, do có sự xâm lấn của Chiêm Thành, triều đình nhiều lần phát binh đánh nước này vào các năm 1444, 1445, 1446. Cuộc tiến công năm 1446 giành thắng lợi lớn, đánh vào kinh thành Chà Bàn (Vijaya), bắt chúa Chiêm Thành là Bí Cai (Maha Vijaya). Tướng Chiêm là Ma Ha Quý Lai đầu hàng trước, được lập làm quốc vương Chiêm mới (gọi là Maha Kali).",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Nhân Tông",
+    "paragraph_text": "Lê Nhân Tông có tên thật là Lê Bang Cơ (黎邦基), tên dùng trong các văn kiện ngoại giao với nhà Minh là Lê Tuấn (黎濬). Lê Bang Cơ sinh vào giờ Tỵ ngày 9 tháng 6 âm lịch năm Tân Dậu (1441), là con trai thứ ba của Lê Thái Tông, mẹ là Tuyên Từ Văn Hoàng hậu Nguyễn Thị Anh, người làng Bố Vệ huyện Đông Sơn, Thanh Hóa, khi đó đang là Thần phi. Ngoài ông, Thần phi Nguyễn thị còn sinh hạ An Quốc Công chúa, Hoàng nữ thứ hai của Thái Tông. Trước khi Bang Cơ ra đời, Lê Thái Tông đã có hai người con trai: Dương Chiêu nghi sinh ra Lê Nghi Dân và Bùi Quý nhân sinh ra Lê Khắc Xương. Không lâu sau, vào năm 1442, Ngô Tiệp dư sinh ra Lê Tư Thành, là con trai út trong tổng số 4 người con trai của Lê Thái Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lê Thánh Tông",
+    "paragraph_text": "Lê Thánh Tông còn có 14 hoàng tử và 20 công chúa. Trong đó một số hoàng nữ chưa kịp thụ phong thì đã qua đời quá sớm.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Đại Việt đánh Chiêm Thành các năm 1444, 1445, 1446 dưới thời vua nào?",
+    "answer": "Lê Nhân Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Con trai út của Lê Thái Tông, em của Lê Nhân Tông, là ai?",
+    "answer": "Lê Tư Thành",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Lê Thánh Tông có bao nhiêu hoàng tử?",
+    "answer": "14 hoàng tử",
+    "paragraph_support_idx": 2,
+    "bridge_alias": {
+     "from": "Lê Tư Thành",
+     "to": "Lê Thánh Tông"
+    }
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h032"
+ },
+ {
+  "id": "hard_h033",
+  "question": "Ông ngoại của vị vua đã mời Chu Văn An về dạy học ở Quốc Tử Giám mất khi bao nhiêu tuổi?",
+  "answer": "26 tuổi",
+  "answer_aliases": [
+   "hai mươi sáu tuổi",
+   "26"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Chu Văn An",
+    "paragraph_text": "Danh tiếng tốt đẹp của ông vang đến kinh đô Thăng Long, vua Trần Minh Tông mời ông ra kinh thành dạy học (tư nghiệp – tương đương chức Phó Hiệu trưởng) tại Quốc Tử Giám, dạy cho Thái tử Trần Vượng (tức là vua Trần Hiến Tông tương lai). Việc ông nhận lời thể hiện mong muốn của ông trong việc đem những kiến thức và tư tưởng tốt đẹp để xây dựng đất nước. Ông được Trần Nguyên Đán (ông ngoại danh nhân Nguyễn Trãi) quý mến tài đức và hết lòng giúp đỡ. Tại đây, ông cũng đã tự biên soạn giáo trình dạy học của mình và cũng là một thành tựu lớn trong cuộc đời dạy học của ông chính là bộ Tứ thư thuyết ước.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Minh Tông",
+    "paragraph_text": "Cha: Anh Tông Hoàng đế Trần Thuyên. Mẹ đích: Thuận Thánh Bảo Từ Hoàng hậu Trần thị (順聖保慈皇后陳氏;? - 1330), là cháu nội của Trần Quốc Tuấn, con gái của Trần Quốc Tảng. Nguyên là Thuận Thánh Hoàng hậu (順聖皇后) của vua Trần Anh Tông, được tôn Thuận Thánh Bảo Từ Hoàng thái hậu (順聖保慈皇太后) dưới thời Minh Tông. Mẹ đẻ: Chiêu Từ Hoàng thái hậu Trần thị (昭慈皇太后 陳氏? - 1359), con gái Bảo Nghĩa vương Trần Bình Trọng và Thụy Bảo Công chúa, từ nhỏ thụ phong Chiêu Hiến Quận chúa (昭憲郡主). Nhập cung được phong làm Huy Tư Hoàng phi (徽資皇妃). Hoàng phi được Anh Tông và Bảo Từ Hoàng hậu yêu mến, được phong ngôi cao nơi cung cấm dù không xuất thân từ dòng dõi Hoàng tộc nhà Trần. Minh Tông tôn làm Huy Tư Hoàng thái phi (徽姿皇太妃), sau khi mất truy tặng Chiêu Từ Hoàng thái hậu (昭慈皇太后).",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Bình Trọng",
+    "paragraph_text": "Sau khi bắt được Trần Bình Trọng, tướng Nguyên tìm mọi cách để khai thác thông tin, dọa nạt, dụ dỗ ông. Tuy nhiên, Trần Bình Trọng kiên quyết không khuất phục. Khi được hỏi có muốn làm vương đất Bắc hay không, Trần Bình Trọng khẳng khái trả lời: Không thể khuất phục được Trần Bình Trọng, quân Nguyên buộc phải giết ông vào ngày 21 tháng Giêng năm Ất Dậu (26-2-1285)?, còn Đại Việt Sử ký Toàn thư và Khâm định Việt sử thông giám Cương mục đều chép là tháng 2 (âm lịch) năm 1285. Năm đó, Trần Bình Trọng 26 tuổi.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Vua nào mời Chu Văn An về dạy ở Quốc Tử Giám?",
+    "answer": "Trần Minh Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Mẹ đẻ của Trần Minh Tông là con gái của ai?",
+    "answer": "Trần Bình Trọng",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Trần Bình Trọng mất năm bao nhiêu tuổi?",
+    "answer": "26 tuổi",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h033"
+ },
+ {
+  "id": "hard_h034",
+  "question": "Người con trai thứ hai của chồng vị Thái hậu đã sai bắt giết Trịnh Khả cùng con trai năm 1451 mất năm nào?",
+  "answer": "1476",
+  "answer_aliases": [
+   "năm 1476"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trịnh Khả",
+    "paragraph_text": "Mùa thu, tháng 7 ngày 26 năm Tân Mùi niên hiệu Thái Hòa 19 (năm 1451), Thái hậu Nguyễn Thị Anh sai bắt giết ông cùng con là Trịnh Bá Quát do có người gièm pha rằng cha con Trịnh Khả kết đảng. Mọi người đều cho rằng ông bị oan.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Tuyên Từ Hoàng thái hậu",
+    "paragraph_text": "Tuyên Từ thái hậu họ Nguyễn, húy Anh (英), người xã Bố Vệ huyện Đông Sơn (nay là phường Hạc Thành), Thanh Hóa. Sách Đại Việt thông sử miêu tả bà là người hiền dịu, sáng suốt, nhưng không rõ gia thế về cha mẹ và xuất thân. Khi bà vào cung, liền được phong làm Thần phi (宸妃), lúc này do Nguyên phi Lê Ngọc Dao và Huệ phi Lê Nhật Lệ đều đã bị phế truất, nên Thần phi trở thành người đứng đầu trong hậu cung của Thái Tông Hoàng đế. Bấy giờ, Hoàng đế trẻ tuổi Lê Thái Tông đã lập con của Dương phi là Lê Nghi Dân làm Hoàng thái tử. Dương phi cậy thế, càng kiêu căng. Lê Thái Tông nín nhịn, giáng làm Chiêu nghi, muốn cho Dương thị sửa chữa. Nhưng Dương thị lại càng hằn học, không kiêng nể gì nữa.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lê Thái Tông",
+    "paragraph_text": "Theo Lê triều ngọc phả, vua Lê Thái Tông có 4 con trai và 4 con gái bao gồm: Con trai: Lệ Đức hầu Lê Nghi Dân (tháng 10 năm 1439 – 6 tháng 6 năm 1460) từng được lập làm Thái tử nhưng bị phế truất làm phiên vương sau khi mẹ là Dương thị bị phế làm thứ dân. Về sau Nghi Dân làm binh biến, lật đổ em trai là Nhân Tông Lê Bang Cơ, tự lập lên ngôi. Chưa đầy 1 năm sau, Nghi Dân bị lật đổ. Cung vương Lê Khắc Xương (1440 – 24 tháng 8 năm 1476), mẹ là Bùi Quý nhân. Nhân Tông Lê Bang Cơ (28 tháng 5 năm 1441 – 25 tháng 10 năm 1459), mẹ là Tuyên Từ Hoàng hậu, được lập làm thái tử khi chỉ mới 6 tháng và nối ngôi khi mới hơn 1 tuổi. Tại vị được 17 năm thì ông bị Lê Nghi Dân ám sát vào mùa đông năm 1459. Thánh Tông Lê Tư Thành (25 tháng 8 năm 1442 – 3 tháng 3 năm 1497), mẹ là Quang Thục Hoàng hậu, kế vị vua anh vào năm 1460.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Thái hậu nào sai bắt giết Trịnh Khả năm 1451?",
+    "answer": "Nguyễn Thị Anh",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Tuyên Từ thái hậu là Thần phi của vua nào?",
+    "answer": "Lê Thái Tông",
+    "paragraph_support_idx": 1,
+    "bridge_alias": {
+     "from": "Nguyễn Thị Anh",
+     "to": "Tuyên Từ"
+    }
+   },
+   {
+    "question": "Con trai thứ hai của Lê Thái Tông mất năm nào?",
+    "answer": "1476",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H1",
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h034"
+ },
+ {
+  "id": "hard_h035",
+  "question": "Mẹ của vị vua đã phục chức cho viên tướng có quân tấn công đoàn tàu chở lương của quân Nguyên trong lần xâm lược thứ ba có tên húy là gì?",
+  "answer": "Thiều",
+  "answer_aliases": [
+   "Trần Thị Thiều"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Chiến tranh Nguyên Mông – Đại Việt",
+    "paragraph_text": "Ngay sau khi bại trận về nước năm 1285, quân Nguyên chỉnh đốn quân ngũ, bổ sung lực lượng, đóng tàu chiến, huy động lương thực để trở lại đánh Đại Việt lần thứ ba. Cuộc chiến lần này kéo dài khoảng gần 4 tháng, từ cuối tháng 12 năm 1287 đến cuối tháng 4 năm 1288. Quân Nguyên chia làm 3 cánh vào Đại Việt từ Vân Nam, từ Quảng Tây và từ Quảng Đông (theo đường biển) vào Đại Việt. Giống như 2 lần trước, quân Nguyên mau chóng đánh tan quân Đại Việt cả trên bộ lẫn trên biển, nhưng lại chịu một tổn thất quan trọng, đó là lương thực chuyên chở bằng tàu biển bị mất hết vì bị các đơn vị của Trần Khánh Dư tấn công ở Vân Đồn, vì bão biển, vì đi lạc. Quân Nguyên tập trung ở Vạn Kiếp và đánh rộng ra xung quanh, chiếm được Thăng Long, nhưng lại bị đói giống như hai lần trước.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Khánh Dư",
+    "paragraph_text": "Năm 1283, ông được Trần Nhân Tông phục chức và được phong làm Phó đô tướng quân trấn giữ Vân Đồn. Lúc đó, thuyền vua đỗ ở bến Bình Than, nước triều rút, gió thổi mạnh, có chiếc thuyền lớn chở than củi, người lái thuyền đội nón lá, mặc áo ngắn. Vua chỉ và bảo quan thị thần: \"Người kia chẳng phải là Nhân Huệ vương đó sao?\". Lập tức sai người chèo thuyền nhỏ đuổi theo. Đến cửa Đại Than thì kịp. Quân hiệu gọi: \"Ông lái ơi, có lệnh vua triệu\". Khánh Dư trả lời: \"Lão là người buôn bán, có việc gì mà phải triệu\". Quân hiệu trở về tâu thực như thế. Vua bảo: \"Đúng là Nhân Huệ đấy, ta biết người thường tất không dám nói thế\".",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Nhân Tông",
+    "paragraph_text": "Cha: Trần Thánh Tông (Trần Hoảng). Mẹ: Nguyên Thánh Thiên Cảm Hoàng hậu Trần thị (元聖天感皇后陳氏? – 1287), húy là Thiều (韶), con gái của Khâm Minh Đại vương Trần Liễu. Hậu phi: Khâm Từ Hoàng hậu Trần thị (欽慈皇后;? – 1293), con gái trưởng của Hưng Đạo Đại vương Trần Quốc Tuấn và Nguyên Từ Quốc mẫu. Nguyên là Bảo Thánh Hoàng hậu (保聖皇太后) của Nhân Tông, được tôn Khâm Từ Bảo Thánh Hoàng thái hậu (欽慈保聖皇太后) dưới thời Trần Anh Tông. Tuyên Từ Hoàng hậu Trần thị (宣慈皇后;? – 1318), em gái của Khâm Từ Hoàng hậu, con gái thứ của Hưng Đạo Đại vương. Không rõ nhập cung khi nào, sau khi Khâm Từ Hoàng hậu mất được tôn làm Tuyên Từ Hoàng thái hậu (宣慈皇太后). Đức phi Đặng Thị Loan, người con gái thôn quê vùng Kinh Bắc. Con: Trần Thuyên (陳烇), sau trở thành Trần Anh Tông (陳英宗), con của Khâm Từ Hoàng hậu. Huệ Vũ Đại vương Trần Quốc Chẩn (惠武大王陳國瑱), không rõ mẹ, có thể là Tuyên Từ Hoàng hậu. Thượng Trân Công chúa (上珍公主) Trần Thị Thục Tư, lấy Văn Huệ công Trần Quang Triều, cháu nội Trần Hưng Đạo. Thiên Trân Công chúa (天珍公主;? – 1309), lấy Uy Túc công Trần Văn Bích, con Văn Túc vương Trần Đạo Tái, cháu nội Trần Quang Khải. Huyền Trân Công chúa (玄珍公主), lấy Chế Mân, Quốc vương Chiêm Thành.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Đơn vị của ai tấn công tàu lương quân Nguyên ở Vân Đồn?",
+    "answer": "Trần Khánh Dư",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Vua nào phục chức cho Trần Khánh Dư?",
+    "answer": "Trần Nhân Tông",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Mẹ của Trần Nhân Tông có tên húy là gì?",
+    "answer": "Thiều",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h035"
+ },
+ {
+  "id": "hard_h036",
+  "question": "Mẹ của vị hoàng đế nhà Lý trị vì vào thời niên thiếu của người anh cả của Linh Từ quốc mẫu là ai?",
+  "answer": "Đỗ Thuỵ Châu",
+  "answer_aliases": [
+   "Đỗ Thụy Châu",
+   "Linh Đạo Hoàng hậu Đỗ Thuỵ Châu",
+   "Linh Đạo Hoàng hậu"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Linh Từ quốc mẫu",
+    "paragraph_text": "Năm Quý Mùi, Kiến Gia năm thứ 13 (1223), tháng chạp, anh trai thứ của Trần hậu là Thái úy phụ chính Trần Tự Khánh qua đời ở nhà riêng tại Phù Liệt, được truy phong làm Kiến Quốc Đại vương (建國大王). Lý Huệ Tông và Đàm Thái hậu đích thân đến dự tang lễ. Sau khi Tự Khánh qua đời, anh cả là Trần Thừa tiếp nhận chức vụ Thái úy, lại được ban danh xưng \"Phụ quốc Thái úy\" (輔國太尉) khác với \"Thái úy phụ chính\" của Tự Khánh, trở thành người lãnh đạo của họ Trần.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Thừa",
+    "paragraph_text": "Trần Thừa lớn lên khi cơ nghiệp nhà Lý đã suy yếu. Hoàng đế khi ấy của nhà Lý là Lý Cao Tông bỏ bê chính sự khiến nền chính trị của Đại Việt lũng đoạn, nhiều nơi nổi dậy khởi nghĩa để lại những hậu quả nặng nề về kinh tế và chính trị. Các tướng lĩnh địa phương cũng nhân lúc loạn lạc nuôi ý định xây dựng lực lượng riêng, trong đó có cha Trần Thừa là Trần Lý ở Hải Ấp (vùng ven biển Hưng Yên - Ninh Bình). Thái tử Sảm chạy loạn Quách Bốc ở Kinh thành về vùng Hải Ấp và được nhà Trần cưu mang. Sự nghiệp nhà Trần cũng đi lên hưng nghiệp từ đây.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lý Cao Tông",
+    "paragraph_text": "Thân Phụ: Lý Anh Tông. Thân Mẫu: Linh Đạo Hoàng hậu Đỗ Thuỵ Châu, ban đầu được phong Thục phi.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Anh cả của Linh Từ quốc mẫu là ai?",
+    "answer": "Trần Thừa",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Khi Trần Thừa lớn lên, hoàng đế nhà Lý là ai?",
+    "answer": "Lý Cao Tông",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Mẹ của Lý Cao Tông là ai?",
+    "answer": "Đỗ Thuỵ Châu",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h036"
+ },
+ {
+  "id": "hard_h038",
+  "question": "Chính thất của vị thái tử được thầy học của Phạm Sư Mạnh dạy là con gái của ai?",
+  "answer": "Trần Đại Niên",
+  "answer_aliases": [
+   "Huệ Túc vương Trần Đại Niên"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Phạm Sư Mạnh",
+    "paragraph_text": "Sau đó, sử không nhắc đến ông, chỉ biết về sau ông có nhận lệnh đi kén duyệt quân ở năm lộ để chấn chỉnh biên phòng vào năm 1368, và viết giúp văn bia cho chùa Sùng Hưng ở núi Vân Lỗi (Thanh Hóa) vào năm 1372. Ông làm quan trải ba triều vua Trần là: Minh Tông, Hiến Tông và Dụ Tông. Về văn học, Phạm Sư Mạnh nổi tiếng ngang với Lê Quát, là bạn thân đồng môn (cùng theo học thầy Chu Văn An) và đồng triều. Cả hai đều được người đương thời khen tặng. Sau khi lui về ở ẩn, Phạm Sư Mạnh mất năm 1384.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Chu Văn An",
+    "paragraph_text": "Danh tiếng tốt đẹp của ông vang đến kinh đô Thăng Long, vua Trần Minh Tông mời ông ra kinh thành dạy học (tư nghiệp – tương đương chức Phó Hiệu trưởng) tại Quốc Tử Giám, dạy cho Thái tử Trần Vượng (tức là vua Trần Hiến Tông tương lai). Việc ông nhận lời thể hiện mong muốn của ông trong việc đem những kiến thức và tư tưởng tốt đẹp để xây dựng đất nước. Ông được Trần Nguyên Đán (ông ngoại danh nhân Nguyễn Trãi) quý mến tài đức và hết lòng giúp đỡ. Tại đây, ông cũng đã tự biên soạn giáo trình dạy học của mình và cũng là một thành tựu lớn trong cuộc đời dạy học của ông chính là bộ Tứ thư thuyết ước.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Hiến Tông",
+    "paragraph_text": "Cha: Trần Minh Tông. Mẹ sinh: Minh Từ Hoàng thái phi Lê thị (明慈皇太妃黎氏? - 1365), người Giáp Sơn, Hải Dương. Mẹ đích: Hiến Từ Tuyên Thánh Hoàng hậu Trần thị (憲慈宣聖皇后陳氏? - 1370), chính cung của Minh Tông Hoàng đế, con gái Huệ Vũ Đại vương Trần Quốc Chẩn. Hiến Tông tôn làm đích mẫu, một mực tôn kính. Chính thất: Hiển Trinh Công chúa (顯貞公主), con gái trưởng của Bình chương Huệ Túc vương Trần Đại Niên (1306 - 1360). Năm Khai Hựu thứ 9 (1337) lập làm Thần phi, sinh hạ được 1 công chúa.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Phạm Sư Mạnh theo học thầy nào?",
+    "answer": "Chu Văn An",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Chu Văn An dạy Thái tử nào?",
+    "answer": "Trần Vượng",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Chính thất của Trần Hiến Tông là con gái của ai?",
+    "answer": "Trần Đại Niên",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h038"
+ },
+ {
+  "id": "hard_h040",
+  "question": "Vị hoàng tử mà cha của viên tướng nhà Minh treo bảng tìm con cháu nhà Trần từng phò tá là con trai thứ mấy của vua cha?",
+  "answer": "con trai thứ tư",
+  "answer_aliases": [
+   "thứ tư",
+   "thứ 4",
+   "con trai thứ 4"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Giản Định Đế",
+    "paragraph_text": "Năm 1407, quân Minh xâm lược nước Việt, nhà Hồ sụp đổ, Trương Phụ treo bảng tìm con cháu nhà Trần để giúp nhưng thực ra là để giết hại nên không ai dám ra. Trần Ngỗi lẩn trốn về Mô Độ (Ninh Bình), gặp thổ hào đất này là Trần Triệu Cơ đang tụ tập lực lượng chống quân Minh nên lập ông làm chủ. Ngày 2 tháng 10 năm Đinh Hợi (1407) Trần Ngỗi xưng làm hoàng đế, đặt niên hiệu là Hưng Khánh, kể từ đó sử bắt đầu gọi ông là Giản Định Đế. Đại Việt sử ký toàn thư chép rằng:",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trương Phụ",
+    "paragraph_text": "Trương Phụ là con trưởng của Trương Ngọc, một tướng lĩnh lập được nhiều công lao thời Minh Thái Tổ và Minh Thành Tổ. Trương Ngọc là tướng tâm phúc của Chu Đệ khi còn là Yên vương. Sau khi Trương Ngọc mất, Phụ kế nghiệp cha và lập được nhiều chiến công. Đến khi Chu Đệ lên ngôi, phong cho Trương Phụ làm Tín An bá, bổng lộc nghìn thạch. Năm 1405, Minh Thành Tổ sai Thành quốc công Chu Năng cùng Tân Thành hầu Trương Phụ đem 20 vạn quân sang đánh nhà Hồ, giữa lúc đó Chu Năng chết (tháng 1 năm 1406) nên Trương Phụ được phong làm Chinh Di tướng quân thay thế. Tại Đại Ngu, trong giai đoạn từ 1406 - 1417, Trương Phụ nhiều lần cầm quân đánh bại lực lượng nhà Hồ và nhà Hậu Trần. Tháng 8 năm 1407, sau khi đánh bại nhà Hồ, Trương Phụ cùng Mộc Thạnh đem quân về, được phong làm Anh quốc công (英國公), bổng lộc 3.000 thạch.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Minh Thành Tổ",
+    "paragraph_text": "Minh Thành Tổ tên thật là Chu Đệ (朱棣), sinh ngày 2/5/1360 tại phủ Ứng Thiên, là con trai thứ tư của Minh Thái Tổ Chu Nguyên Chương, mẹ là Hiếu Từ Cao hoàng hậu Mã thị (có thuyết ghi là Cống phi người Triều Tiên). Chu Đệ trở thành hoàng tử nhà Minh khi cha ông xưng đế vào năm 1368. Năm 1370, ông được phong tước Yên vương, cai quản Bắc Bình. Sau khi lên ngôi, Thái Tổ giao vùng biên ải cho các hoàng tử, trở thành các phiên vương, có quân đội riêng, nhưng không được tùy ý xây dựng. Các vương phía nam có địa thế và tài nguyên thuận lợi, dễ sinh ý phản, nên quân đội không được quá 2 vạn người. Nhưng các vương phía bắc, bao gồm cả Chu Đệ, vì phải thường xuyên đối đầu với người Mông Cổ, nên được phép xây dựng quân đội càng hùng hậu càng tốt. Đây chính là điều kiện thuận lợi để Chu Đệ xây dựng thế lực của riêng mình.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1407, ai treo bảng tìm con cháu nhà Trần?",
+    "answer": "Trương Phụ",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Cha của Trương Phụ từng phò tá ai?",
+    "answer": "Chu Đệ",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Chu Đệ là con trai thứ mấy của cha mình?",
+    "answer": "con trai thứ tư",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h040"
+ },
+ {
+  "id": "hard_h041",
+  "question": "Mẹ của vị vua là em trai của người đã giết cha vua Lê Chiêu Tông có tên là gì?",
+  "answer": "Nguyễn Ngọc Hoàn",
+  "answer_aliases": [
+   "Trang Thuận Hoàng hậu Nguyễn Ngọc Hoàn"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lê Chiêu Tông",
+    "paragraph_text": "Tổ phụ: Kiến vương Lê Tân, được tôn phong Đức Tông Kiến Hoàng đế (德宗建皇帝). Tổ mẫu: Trịnh Thị Tuyên (鄭氏瑄 1471 - 1509), tôn phong Huy Từ Kiến Hoàng hậu (徽慈建皇后). Cha: Cẩm Giang vương Lê Sùng (錦江王黎漴 1486 - 1509), bị Lê Uy Mục giết hại. Về sau được truy phong Minh Tông Triết Hoàng đế (明宗哲皇帝). Mẹ: Trịnh Thị Loan (鄭氏鸞 1488 - 1527), được tôn làm Hoàng thái hậu vào năm 1517. Bà chết cùng ngày với Lê Cung Hoàng. Về sau tôn phong làm Đoan Mục Triết Hoàng hậu (端穆慈哲皇后). Hậu phi: Gia Khánh Hoàng hậu Phạm thị (嘉慶皇后范氏), húy là Ngọc Quỳnh (玉瓊), người sách Cao Trĩ, huyện Thụy Nguyên. Vào hầu Chiêu Tông, sinh ra Lê Trang Tông. Không rõ năm sinh năm mất. Năm Nguyên Hòa (1533), truy tôn làm Hoàng thái hậu. Hậu duệ: Lê Ninh (黎維寧), tức Lê Trang Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Uy Mục",
+    "paragraph_text": "Lê Uy Mục có tên húy là Lê Tuấn (黎濬), còn có tên là Lê Huyên (黎諠) hay Lê Nghị (黎誼), là con trai thứ hai của Lê Hiến Tông, mẹ là Chiêu Nhân Duệ Hoàng hậu Nguyễn Thị Cận, người làng Phù Chẩn, huyện Đông Ngàn, Bắc Giang. Ông cũng là anh thứ của vua Lê Túc Tông. Lê Hiến Tông có sáu người con trai: con cả là An vương Lê Tuân (安王黎洵) do Mai Quý phi sinh; con thứ 2 là Uy Mục đế Lê Tuấn; con thứ 3 là Túc Tông hoàng đế Lê Thuần do Trang Thuận Duệ Hoàng hậu sinh; con thứ 4 là Thông vương Lê Dung (通王黎溶) do Bùi Quý phi sinh ra; con thứ 5 là Minh vương Lê Trị (明王黎治) và cuối cùng là Tư vương Lê Dưỡng (思王黎瀁).",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lê Túc Tông",
+    "paragraph_text": "Lê Túc Tông tên là Lê Thuần (黎㵮) sinh ngày 1 tháng 8 âm lịch (6 tháng 9 dương lịch) năm Mậu Thân (1488), là con trai thứ ba nhưng là đích tử của Lê Hiến Tông (Lê Tranh), mẹ là Trang Thuận Hoàng hậu Nguyễn Ngọc Hoàn, quê ở Bình Lăng, Thiên Thi, Hưng Yên. Lúc Lê Thuần được sinh ra thì vua cha Hiến Tông vẫn còn là thái tử, còn ông nội Lê Thuần là Lê Thánh Tông đang giữ ngôi Hoàng đế.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai giết cha của Lê Chiêu Tông?",
+    "answer": "Lê Uy Mục",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lê Uy Mục là anh thứ của vua nào?",
+    "answer": "Lê Túc Tông",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Mẹ của Lê Túc Tông là ai?",
+    "answer": "Nguyễn Ngọc Hoàn",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h041"
+ },
+ {
+  "id": "hard_h042",
+  "question": "Người con gái của bác của cha vua Lý Anh Tông là vợ của ai?",
+  "answer": "Dương Tự Minh",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Lý Anh Tông",
+    "paragraph_text": "Lý Anh Tông (chữ Hán: 李英宗 tháng 4 năm 1136 - 14 tháng 8 năm 1175) là vị hoàng đế thứ sáu của nhà Lý trong lịch sử Việt Nam, trị vì từ năm 1138 tới năm 1175, tổng cộng 37 năm. Vua Anh Tông tên thật là Lý Thiên Tộ, con thứ của vua Lý Thần Tông. Năm 1138, vua Thần Tông mất sớm, nên thái tử Thiên Tộ mới 3 tuổi đã lên ngôi. Mẹ ông là Thái hậu họ Lê được tôn làm nhiếp chính. Nhưng bản thân thái hậu lại dựa vào Thái úy Đỗ Anh Vũ, một đại thần chuyên quyền, khiến nhiều quan lại căm ghét. Năm 1150, một số tôn thất và quan viên làm binh biến bắt Đỗ Anh Vũ, nhưng thái hậu gây sức ép buộc nhà vua phục chức cho ông ta. Ngay sau đó, Đỗ Anh Vũ mở đường tổ chức các cuộc thanh trừng đẫm máu đối với những người chống đối. Kể cả khi vua Anh Tông đã trưởng thành, Đỗ Anh Vũ vẫn nắm đại quyền trong triều.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lý Thần Tông",
+    "paragraph_text": "Lý Thần Tông tên thật là Lý Dương Hoán (李陽煥), sinh vào tháng 6 âm lịch năm 1116 tại kinh đô Thăng Long (Hà Nội), là con trai của Sùng Hiền hầu (em trai của Lý Nhân Tông), tức là cháu gọi Nhân Tông bằng bác. Mẹ ông là Đỗ Phu nhân, là chị của Đỗ Anh Vũ. Có ý kiến cho rằng, Lý Thần Tông là hậu thân của Thiền sư Từ Đạo Hạnh. Sách Đại Việt Sử ký Toàn thư, quyển III ghi lại việc Từ Đạo Hạnh thoát xác tại chùa Thầy núi Sài Sơn năm 1116, ngay trước khi Lý Dương Hoán ra đời. Người xưa cho rằng vì Lý Nhân Tông không có con nên Từ Đạo Hạnh đầu thai làm con trai Sùng Hiền hầu để duy trì sự nghiệp của nhà Lý.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lý Nhân Tông",
+    "paragraph_text": "Cha: Lý Thánh Tông Lý Nhật Tôn. Mẹ: Linh Nhân Hoàng hậu Lê thị (靈仁皇后 黎氏 1044 - 1117), Nguyên phi (元妃) của Thánh Tông. Sau khi Dương Thái hậu (楊太后) qua đời, bà trở thành Hoàng thái hậu nhiếp chính. Lý do vua Lý Nhân Tông không có con trai và có hai người cháu làm con nuôi. Vua Lý Nhân Tông chỉ có một người con gái ruột và coi như bảo bối được gả cho Dương Tự Minh.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Cha của Lý Anh Tông là ai?",
+    "answer": "Lý Thần Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lý Thần Tông gọi ai bằng bác?",
+    "answer": "Lý Nhân Tông",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Con gái của Lý Nhân Tông là vợ của ai?",
+    "answer": "Dương Tự Minh",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h042"
+ },
+ {
+  "id": "hard_h043",
+  "question": "Trong hai người con lần lượt được vị vua nhận ngôi từ Trần Anh Tông năm 1314 đưa lên ngôi, người lên sau được an táng ở lăng nào?",
+  "answer": "Phụ Lăng",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Anh Tông",
+    "paragraph_text": "Ông còn ngăn chặn sự lấn chiếm của người Nguyên ở biên giới phía Bắc, và mở rộng lãnh thổ Đại Việt về phương Nam thông qua cuộc hôn nhân giữa Huyền Trân công chúa (em gái ông) với vua Chiêm Thành. Sau khi nhường ngôi cho con là Trần Mạnh (tức vua Trần Minh Tông) vào năm 1314, Thượng hoàng Anh Tông tiếp tục hỗ trợ Minh Tông cai quản nước Việt. Giống như các tiên đế, Trần Anh Tông là một Phật tử mộ đạo. Năm 1299, Thượng hoàng Trần Nhân Tông xuất gia và sáng lập Thiền phái Trúc Lâm – giáo hội thống nhất đầu tiên của Phật giáo Việt Nam. Trần Anh Tông đã có nhiều đóng góp cho sự phát triển của giáo hội này, qua việc khuyến khích các thiền sư phái Trúc Lâm thuyết pháp ở nhiều nơi, cúng dường tiền của, vật liệu cho việc xây chùa, tháp và vận động các thành viên hoàng gia làm thế. Ông cũng hay sáng tác thơ ca, nhưng ngày nay chỉ còn 12 bài chép trong Việt âm thi tập.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Minh Tông",
+    "paragraph_text": "Năm 1329, Trần Minh Tông nhường ngôi cho Thái tử Trần Vượng (tức Trần Hiến Tông), được tôn làm Chương Nghiêu Văn Triết Thái Thượng Hoàng Đế (章堯文哲太上皇帝). Đến năm 1341, Hiến Tông mất; Thượng hoàng lập con áp út là Trần Hạo (Trần Dụ Tông) lên ngôi. Trong 12 năm tại vị của Hiến Tông và 16 năm đầu thời Dụ Tông, Thượng hoàng Minh Tông vẫn quyết định mọi việc triều chính. Tình hình Đại Việt vẫn tương đối ổn định, mặc dù khu vực phía Tây thường bị Ai Lao và Ngưu Hống xâm lấn. Thượng hoàng phải mất nhiều công sức mới dẹp yên được. Sau khi Thượng hoàng mất, Dụ Tông bỏ bê chính sự, ăn chơi sa đọa và thực lực Đại Việt xuống dốc.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Dụ Tông",
+    "paragraph_text": "Năm Kỷ Dậu (1369), vua Trần Dụ Tông băng hà ở Quang Triều cung, thọ 34 tuổi. Ông trị vì 28 năm, được an táng tại Phụ Lăng (阜陵). Thụy hiệu là Thống Thiên Thể Đạo Nhân Minh Quang Hiếu Hoàng Đế (統天體道仁明光孝皇帝). Dụ Tông không có con kế vị. Trước khi mất, ông để lại di chiếu lập con của người anh Cung Túc vương Trần Nguyên Dục là Trần Nhật Lễ lên kế vị, Cung Túc Vương vốn đã qua đời trước Dụ Tông 5 năm (1364). Sử thần Ngô Sĩ Liên có lời bàn về chiếu trao ngôi đại thống cho Nhật Lễ của Dụ Tông như sau: Trong triều, hoàng tộc muốn lập người anh khác của Dụ Tông là Cung Định vương Trần Phủ lên kế vị nhưng Hiến Từ hoàng thái hậu nhất định đòi lập người con của Cung Túc vương Trần Nguyên Dục là Trần Nhật Lễ lên ngôi, vì bà cho rằng Nhật Lễ là con của người con trai lớn, cháu đích tôn của bà, nên lên kế vị là hợp lý.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1314, Trần Anh Tông nhường ngôi cho ai?",
+    "answer": "Trần Mạnh",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Sau Trần Hiến Tông, Thượng hoàng Minh Tông lập người con nào lên ngôi?",
+    "answer": "Trần Hạo",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Trần Dụ Tông được an táng ở đâu?",
+    "answer": "Phụ Lăng",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h043"
+ },
+ {
+  "id": "hard_h048",
+  "question": "Vị hoàng thái hậu nhà Trần qua đời đúng năm sinh của sử gia đã dâng bộ sử 30 quyển lên vua Trần Thánh Tông năm 1272 được truy tôn hiệu gì?",
+  "answer": "Thuận Từ Hoàng thái hậu",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Đại Việt sử ký",
+    "paragraph_text": "Lê Văn Hưu là một học giả nổi tiếng thời Trần, dưới thời Trần Thái Tông và Trần Thánh Tông từng giữ các chức vụ Kiểm pháp quan, Binh bộ thượng thư, rồi thăng lên Hàn lâm viện học sĩ, Quốc sử viện giám tu. Lê Văn Hưu theo lệnh vua Trần Thái Tông biên soạn bộ chính sử đầu tiên của nhà Trần mang tên Đại Việt sử ký. Bộ sách này bao gồm 30 quyển được hoàn thành và dâng lên vua Trần Thánh Tông vào tháng 1 năm 1272 và được vua Thánh Tông hết sức khen ngợi. Lê Tắc trong An Nam chí lược cho rằng Đại Việt sử ký của Lê Văn Hưu được biên soạn dựa trên cơ sở bộ Việt chí (越志) của Trần Phổ được viết dưới thời Trần Thái Tông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Văn Hưu",
+    "paragraph_text": "Lê Văn Hưu (chữ Hán: 黎文休; 1230-1322) là một nhà sử học đời nhà Trần, tác giả bộ Đại Việt sử ký, bộ quốc sử đầu tiên của Việt Nam. Bộ sách này không còn nhưng nhờ nó mà sử gia Ngô Sĩ Liên đã dựa vào để soạn bộ Đại Việt sử ký toàn thư. Ông được cho là Bảng nhãn đầu tiên của Đại Việt, đỗ khi 17 tuổi, cùng khoa thi với trạng nguyên Nguyễn Hiền và thám hoa Đặng Ma La.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Thừa",
+    "paragraph_text": "Vợ: Thuận Từ Hoàng hậu Lê Thị Diệu (顺慈国圣皇后黎妙;? - 1230), tháng 10 năm Bính Tuất (1226) được tôn làm Quốc Thánh Hoàng thái hậu (国圣皇太后). Tháng 9 năm Canh Dần (1230) băng, truy tôn làm Thuận Từ Hoàng thái hậu (顺慈皇太后). Các con trai ông là: Khâm Minh đại vương Trần Liễu, không rõ mẹ, thường được cho là con bà chính thất. Cha của Hưng Đạo đại vương Trần Quốc Tuấn và Nguyên Thánh Thiên Cảm hoàng hậu Trần Thị Thiều mẹ vua Trần Nhân Tông. Trần Cảnh, tức Thái Tông Nguyên Hiếu hoàng đế [太宗元孝皇帝]. Khâm Thiên đại vương Trần Nhật Hiệu, mẹ là bà chính thất, được cho là cha của Phụng Dương công chúa - phu nhân của Chiêu Minh Đại vương Trần Quang Khải. Hoài Đức vương Trần Bà Liệt, con ngoài giá thú. Nhân Hòa Vương Trần Di Ái, không rõ mẹ, đầu hàng quân Nguyên nên bị phế truất hàng làm lính canh. Các con gái là: Thụy Bà công chúa (瑞婆公主), chị ruột Trần Thái Tông, cô Trần Quốc Tuấn, nuôi Trần Quốc Tuấn làm con.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai dâng bộ sử 30 quyển lên vua Trần Thánh Tông năm 1272?",
+    "answer": "Lê Văn Hưu",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lê Văn Hưu sinh năm nào?",
+    "answer": "1230",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Hoàng thái hậu nào qua đời năm 1230 và được truy tôn hiệu gì?",
+    "answer": "Thuận Từ Hoàng thái hậu",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h048"
+ },
+ {
+  "id": "hard_h049",
+  "question": "Vào năm qua đời của viên tổng binh nhà Minh đã sai quân mở đồn điền ở Tuyên Quang, Thái Nguyên, Tam Giang năm 1410, Vương Thông đảm nhận chức gì?",
+  "answer": "Đô đốc Thiêm sự",
+  "answer_aliases": [
+   "Đô đốc Thiêm sự, trấn giữ kinh thành"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trùng Quang Đế",
+    "paragraph_text": "Đế quốc Minh muốn đánh chiếm Đại Việt lâu dài nên năm 1410, Tổng binh Trương Phụ sai quân mở đồn điền ở địa bàn Tuyên Quang, Thái Nguyên, Tam Giang tạo lương thực cho quân, lại cấp ruộng đất cho các thổ quan đầu hàng để họ thu tô thay cho bổng lộc, cấp ruộng đất cho quân đội để cày cấy lấy lương thực. Ngoài ra, Trương Phụ thực hiện chính sách đàn áp rất tàn bạo để khủng bố tinh thần người Việt, như Đại Việt Sử ký Toàn thư thuật lại: \"Phụ đi đến đâu, giết chóc rất nhiều, có nơi thây chất thành núi, có chỗ moi ruột quấn vào cây, hoặc rán thịt lấy mỡ, hoặc nướng đốt làm trò, thậm chí có đứa mổ bụng lấy thai, cắt lấy hai cái tai để nộp theo lệnh. Kinh lộ các nơi lần lượt đầu hàng. Những dân còn sót lại bắt hết làm nô tỳ và bị đem bán, tan tác khắp bốn phương cả\".",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trương Phụ",
+    "paragraph_text": "Trương Phụ (tiếng Trung: 張輔, 1375 – 1449), tự Văn Bật (文弼), là một tướng lĩnh, đại thần của nhà Minh từ đời Minh Thành Tổ Chu Đệ đến đời Minh Anh Tông Chu Kì Trấn.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Vương Thông (tướng nhà Minh)",
+    "paragraph_text": "Ngày 4 tháng 12 năm 1427, Vương Thông rút quân về nước. Về đến kinh đô nhà Minh, Vương Thông bị triều thần luận vào tội chết, bị tống vào ngục và bị tịch thu hết gia sản. Năm Chính Thống thứ 4 (1439), Thông được phóng thích làm dân thường. Đến khi Minh Đại Tông lên ngôi (1449), Vương Thông được làm Đô đốc Thiêm sự, trấn giữ kinh thành. Năm Cảnh Thái thứ 3 (1452), Vương Thông qua đời.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1410, tổng binh nào sai quân mở đồn điền ở Tuyên Quang, Thái Nguyên, Tam Giang?",
+    "answer": "Trương Phụ",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trương Phụ mất năm nào?",
+    "answer": "1449",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Năm 1449, Vương Thông đảm nhận chức gì?",
+    "answer": "Đô đốc Thiêm sự",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h049"
+ },
+ {
+  "id": "hard_h050",
+  "question": "Vị công thần nhà Lê sơ mất cùng năm với người con của Hồ Quý Ly do thị thiếp họ Nguyễn sinh ra có thụy hiệu là gì?",
+  "answer": "Vũ Mục",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Hồ Quý Ly",
+    "paragraph_text": "Cha: Lê Quốc Mạo (黎國耄). Mẹ: Phạm Phu nhân, con gái Danh y Phạm Công Bân. Anh em: Lê Quý Tì (黎季貔). Thê thiếp: Chính thất: Huy Ninh Công chúa (徽寧公主), con gái Trần Minh Tông. Trước lấy Trần Nhân Vinh (? - 12/1370), sau Trần Nghệ Tông gả em gái cho Quý Ly tháng 5 âm lịch năm 1371. Bà được Hán Thương truy tôn làm Thái Từ Hoàng hậu (太慈皇后). Thị thiếp Nguyễn thị. Thứ phi Nguyễn Thị Dầm, được triều sau tôn làm Bảo Long Thánh mẫu, xuất thân thôn nữ, sau được Quý Ly yêu rồi cho võng kiệu đón về làm vợ, sinh được hai người con gái. Hiện còn ngôi đền thờ ở xã Thanh Thủy (huyện Thanh Liêm, Hà Nam). Hậu duệ: Hồ Nguyên Trừng, mẹ là thị thiếp Nguyễn thị. Hồ Hán Thương, mẹ là Huy Ninh Công chúa. Lương vương Hồ Độn (梁王胡潡). Tân Hưng quận vương Hồ Chú (新興郡王胡注). Khâm Thánh Hoàng hậu, mẹ là Huy Ninh Công chúa, hoàng hậu của Trần Thuận Tông, sinh ra Trần Thiếu Đế. Hồ Đỗ (胡杜), nguyên họ Trần, là hậu duệ Thượng vị hầu Tông, mẹ cải giá lấy Hồ Quý Ly.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Hồ Nguyên Trừng",
+    "paragraph_text": "Hồ Nguyên Trừng (chữ Hán: 胡元澄 1374–1446) biểu tự Mạnh Nguyên (孟源), hiệu Nam Ông (南翁), sau đổi tên thành Lê Trừng (黎澄) là một nhà chính trị, quân sự, tôn thất hoàng gia Đại Ngu, con trưởng của vua Hồ Quý Ly và là hoàng huynh vua Hồ Hán Thương. Ông làm tể tướng triều Hồ, có nhiều đóng góp về khoa học quân sự và là chỉ huy chính của quân đội Việt trong kháng chiến chống Minh (1406–1407).",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lê Khôi",
+    "paragraph_text": "Lê Khôi (chữ Hán: 黎魁;? - 1446), tên thụy là Vũ Mục, công thần khai quốc nhà Lê sơ. Ông là con trai của Lê Trừ- anh thứ hai của Lê Lợi, tham gia khởi nghĩa Lam Sơn, lập nhiều công lao. Lê Thái Tổ lên ngôi phong cho là Kì Lân Hổ Vệ tướng quân, hàm Nhập nội thiếu úy, tước Đình Thượng hầu. Lê Khôi được điều làm trấn thủ Hóa châu, nhiều lần tham gia đánh Chiêm thành, lập nhiều chiến tích.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Con nào của Hồ Quý Ly do thị thiếp Nguyễn thị sinh ra?",
+    "answer": "Hồ Nguyên Trừng",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Hồ Nguyên Trừng mất năm nào?",
+    "answer": "1446",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Công thần nhà Lê sơ nào mất năm 1446, thụy hiệu là gì?",
+    "answer": "Vũ Mục",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h050"
+ },
+ {
+  "id": "hard_h052",
+  "question": "Vị hậu phi của Trần Anh Tông mất cùng năm với vị vương nhà Trần mà bà ngoại của Quang Thục Hoàng thái hậu là hậu duệ có tôn hiệu là gì?",
+  "answer": "Thuận Thánh Bảo Từ Hoàng hậu",
+  "answer_aliases": [
+   "Thuận Thánh Hoàng hậu",
+   "Bảo Từ Hoàng hậu",
+   "Thuận Thánh Bảo Từ Hoàng thái hậu",
+   "Thuận Thánh Bảo Từ Thái thượng hoàng hậu",
+   "Bảo Từ Thuận Thánh Hoàng hậu"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Quang Thục Hoàng thái hậu",
+    "paragraph_text": "Cha bà là Ngô Từ, là gia thần của Lê Lợi, giữ vai trò cung cấp quân lương trong những ngày đầu khởi nghĩa Lam Sơn, khai quốc công thần nhà Hậu Lê. Sau được tặng Tuyên phủ sứ Thái từ Thiếu bảo Quan nội hầu, được tặng Chương Khánh công, gia tặng Ý Quốc công; mẹ bà họ Đinh, húy là Ngọc Kế, được tặng Ý Quốc thái phu nhân. Bà ngoại họ Trần, húy là Ngọc Huy, là hậu duệ của Chiêu Văn vương Trần Nhật Duật. Bà từ nhỏ mồ côi mẹ, được bà ngoại nuôi. Có lần gặp một người lạ nói rằng: \"Cô bé này sẽ đáng làm mẫu nghi thiên hạ\". Nói xong người ấy biến mất. Đó là điềm tốt. Chị ruột của Hoàng thái hậu là Ngọc Xuân được vào hầu Lê Thái Tổ là nơi vinh hiển, tiếng thơm lây sang từ đó.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Nhật Duật",
+    "paragraph_text": "Trần Nhật Duật (chữ Hán: 陳日燏, 1255 – 1330), được biết qua tước hiệu Chiêu Văn vương (昭文王) hay Chiêu Văn đại vương (昭文大王), là một nhà chính trị, quân sự Đại Việt thời Trần. Ông là con trai thứ sáu của Trần Thái Tông và là một danh tướng của vương triều nhà Trần trong lịch sử Việt Nam. Ông là người có công trong cuộc kháng chiến chống quân Nguyên Mông lần thứ hai và thứ ba, đặc biệt là trận Hàm Tử. Sau khi ông qua đời, nhiều nơi đã lập đền thờ để tưởng nhớ ông. Cuộc đời ông được biết đến qua các bộ chính sử Việt Nam, sớm nhất là Đại Việt Sử ký Toàn thư - Kỷ nhà Trần.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Anh Tông",
+    "paragraph_text": "Văn Đức Phu nhân Trần thị (文德夫人), nguyên phối, cháu nội Hưng Đạo Đại vương Trần Quốc Tuấn, con gái trưởng của Hưng Nhượng Đại vương Trần Quốc Tảng. Lập làm Thái tử phi năm 1292. Khi Anh Tông kế vị lại lập làm Văn Đức Phu nhân (文德夫人) rồi lại phế đi. Không rõ kết cục. Thuận Thánh Bảo Từ Hoàng hậu Trần thị (陳氏) (保慈皇后;? - 1330), con gái Hưng Nhượng Đại vương Trần Quốc Tảng, em gái Văn Đức Phu nhân. Anh Tông kế vị phong làm Thánh Tư Phu nhân (聖婆夫人) rồi Thuận Thánh Hoàng hậu (順聖皇后). Minh Tông kế vị tấn tôn làm Thuận Thánh Bảo Từ Thái thượng hoàng hậu (順聖保慈太上皇后) rồi Thuận Thánh Bảo Từ Hoàng thái hậu (順聖保慈皇太后).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Bà ngoại của Quang Thục Hoàng thái hậu là hậu duệ của ai?",
+    "answer": "Trần Nhật Duật",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trần Nhật Duật mất năm nào?",
+    "answer": "1330",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Hậu phi nào của Trần Anh Tông mất năm 1330?",
+    "answer": "Thuận Thánh Bảo Từ Hoàng hậu",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h052"
+ },
+ {
+  "id": "hard_h053",
+  "question": "Phi tần của Minh Thành Tổ sinh đúng năm cha của viên tướng nhà Minh bị đánh bại ở trận Bô Cô qua đời là con gái của ai?",
+  "answer": "Lý Văn Mệnh",
+  "answer_aliases": [
+   "Cung An phủ Phán quan Lý Văn Mệnh"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trận Bô Cô",
+    "paragraph_text": "Trận Bô Cô hay Bồ Cô diễn ra vào ngày 30 tháng 12 năm 1408 (tức 14 tháng 12 năm Mậu Tý) tại bến Bô Cô bên sông Đáy, thuộc tỉnh Nam Định ngày nay. Đây có lẽ là trận đánh lớn nhất trong cuộc chiến giữa nhà Minh (Trung Quốc) với quân khởi nghĩa người Việt do nhà Hậu Trần lãnh đạo. Quân Minh do Chinh Di tướng quân Mộc Thạnh chỉ huy đã bị quân nhà Hậu Trần do Giản Định đế chỉ huy đánh bại.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Mộc Thạnh",
+    "paragraph_text": "Mộc Thạnh là con trai thứ hai của Kiềm Ninh vương Mộc Anh (沐英) (1345-1392), người Hồi, công thần khai quốc nhà Minh nguyên gốc là người huyện Định Viễn, tỉnh An Huy. Mộc Thạnh tính cách giống cha, thích đọc sách và thận trọng trong lời ăn tiếng nói, nên rất được Chu Nguyên Chương (Minh Thái Tổ sau này) quý mến. Mộc Thạnh tham gia vào quân đội của Chu Nguyên Chương, thăng dần lên hậu quân đô đốc phủ thiêm sự, rồi tả đô đốc, tước Tây Bình hầu (năm 1399), trấn giữ Vân Nam.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Minh Thành Tổ",
+    "paragraph_text": "Chiêu nghi Lý thị (昭儀李氏, 1392 - 1421), người Triều Tiên, con gái của Cung An phủ Phán quan Lý Văn Mệnh (李文命), năm Vĩnh Lạc thứ 7 (1409) phong Chiêu nghi (昭仪). Năm Vĩnh Lạc thứ 19 (1421) xảy ra \"Ngư Lã chi loạn\", bị vu oan liên quan đến vụ án này đến đã thắt cổ tự sát. Tiệp dư Lữ thị (婕妤呂氏, 1393 - 1413), người Triều Tiên, con gái của Hộ quân Lữ Quý Chân (吕贵真), năm Vĩnh Lạc thứ 7 (1409) phong Tiệp dư (婕妤), cha bà cũng thăng chức Tứ phẩm Quang lộc tứ khanh. Bị vu oan hạ độc Cung Hiến Hiền phi Quyền thị bằng thạch tín, Lữ Tiệp dư bị tra tấn rồi lăng trì xử tử kéo theo hàng nghìn cung nhân phi tần Triều Tiên cũng bị giết, sử sách còn gọi là \"Ngư Lã chi loạn\".",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Viên tướng nào chỉ huy quân Minh bị đánh bại ở trận Bô Cô?",
+    "answer": "Mộc Thạnh",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Cha của Mộc Thạnh mất năm nào?",
+    "answer": "1392",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Phi tần nào của Minh Thành Tổ sinh năm 1392, là con gái của ai?",
+    "answer": "Lý Văn Mệnh",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h053"
+ },
+ {
+  "id": "hard_h054",
+  "question": "Người con trai của Thoát Hoan mất cùng năm với sử gia đã soạn bộ quốc sử theo hình thức Tư trị thông giám tên là gì?",
+  "answer": "Thoát Bất Hoa",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Đại Việt sử ký",
+    "paragraph_text": "Được xem là bộ quốc sử đầy đủ đầu tiên của Việt Nam, Đại Việt sử ký được Lê Văn Hưu biên soạn theo hình thức của Tư trị thông giám (資治通鑑) của Tư Mã Quang. Trong thời gian biên soạn, Lê Văn Hưu đã có cơ hội chứng kiến một trong những sự kiện chủ yếu trong thời Trần là cuộc kháng chiến của Đại Việt chống quân Nguyên lần thứ nhất năm 1258 cũng như các mối đe dọa liên tục từ nhà Nguyên sau đó. Vua Trần Thái Tông và Trần Thánh Tông đã ra lệnh cho Lê Văn Hưu biên soạn quốc sử để nhà Trần có thể học hỏi kinh nghiệm từ quá khứ của Đại Việt trong việc cai trị và củng cố nền độc lập của đất nước trước các triều đại Trung Quốc.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Văn Hưu",
+    "paragraph_text": "Lê Văn Hưu (chữ Hán: 黎文休; 1230-1322) là một nhà sử học đời nhà Trần, tác giả bộ Đại Việt sử ký, bộ quốc sử đầu tiên của Việt Nam. Bộ sách này không còn nhưng nhờ nó mà sử gia Ngô Sĩ Liên đã dựa vào để soạn bộ Đại Việt sử ký toàn thư. Ông được cho là Bảng nhãn đầu tiên của Đại Việt, đỗ khi 17 tuổi, cùng khoa thi với trạng nguyên Nguyễn Hiền và thám hoa Đặng Ma La.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Thoát Hoan",
+    "paragraph_text": "Theo ghi chép của Nguyên sử, Thoát Hoan có sáu người con trai và các cháu là: Lão Chương (老章;?– 1310), được tập phong Trấn Nam vương của ông. Tháng 12 năm 1310, bị phát giác là cho chế đồ nghi vệ như của hoàng đế, bị triệu vào kinh đô để thẩm vấn, không rõ bị chết khi nào. Thoát Bất Hoa (脱不花;?– 1322), khi Lão Chương chết được tập phong Trấn Nam vương. Bột La Bất Hoa (孛罗不花;?– 1356): khi Thoát Bất Hoa chết, còn nhỏ tuổi nên tới tận năm 1329 mới được tập phong tước này. Đại Thánh Nô (大圣奴;?–1359), khi Bột La Bất Hoa chết, được tập phong Trấn Nam vương. Khoan Triệt Phổ Hóa (宽彻普化;? – 1365), năm 1323 phong Uy Thận vương (威顺王). Biệt Thiếp Mộc Nhi. Đáp Thiếp Mộc Nhi. Báo Ân Nô. Tiếp Đãi Nô. Phật Gia Nô. Hòa thượng (和尚), sau được Nguyên Huệ Tông phong là Nghĩa vương (义王) và cùng vua Nguyên chạy lên Mạc Bắc vào năm 1368 khi nhà Minh nổi lên.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Ai biên soạn Đại Việt sử ký theo hình thức Tư trị thông giám?",
+    "answer": "Lê Văn Hưu",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Lê Văn Hưu mất năm nào?",
+    "answer": "1322",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Con trai nào của Thoát Hoan mất năm 1322?",
+    "answer": "Thoát Bất Hoa",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h054"
+ },
+ {
+  "id": "hard_h055",
+  "question": "Vị tướng nhà Trần mất cùng năm với vị vua đã sai Trần Khắc Chung sang Chiêm Thành tìm cách cứu Huyền Trân sinh năm nào?",
+  "answer": "1255",
+  "answer_aliases": [
+   "năm 1255"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Chế Mân",
+    "paragraph_text": "Năm 1301, Thái thượng hoàng Trần Nhân Tông của Đại Việt nhận lời mời du ngoạn vào Chiêm Thành, được Chế Mân tiếp đãi nồng hậu, có ở lại trong cung điện Chiêm Thành gần 9 tháng. Khi ra về, Trần Nhân Tông có hứa gả con gái là Huyền Trân cho Chế Mân, mặc dù khi đó Chế Mân đã có chính thất là hoàng hậu Tapasi, người Java (Nam Dương ngày nay). Năm 1306, Jaya Sinhavarman III dâng hai châu Ô và châu Lý (khu vực từ Quảng Bình đến Quảng Nam) cho nhà Trần của Đại Việt làm sính lễ để được kết hôn với Huyền Trân Công Chúa. Huyền Trân về Chiêm Thành, được phong làm hoàng hậu Paramecvari. Một năm sau đó, khi hoàng hậu người Đại Việt vừa sinh xong hoàng tử, thì tháng 5 năm 1307, quốc vương Chế Mân qua đời. Vua Trần Anh Tông biết tin, sai Trần Khắc Chung vờ sang viếng tang, tìm cách cứu Huyền Trân đem về. Chiêm Thành coi sự việc này là quốc nhục và các vị vua Chiêm kế tiếp đã từng dùng vũ lực, vào các năm 1311, 1312,1317 - 1318, 1326 và 1353, nhằm yêu cầu Đại Việt trao trả cho vương quốc này hai châu Ô, Lý nhưng không thành công.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Anh Tông",
+    "paragraph_text": "Trần Anh Tông (chữ Hán: 陳英宗; 25 tháng 10 năm 1276 – 21 tháng 4 năm 1320) tên khai sinh là Trần Thuyên (陳烇), là vị hoàng đế thứ tư của nhà Trần nước Đại Việt. Ông ở ngôi từ tháng 4 năm 1293 đến tháng 4 năm 1314, rồi làm Thái thượng hoàng từ năm 1314 đến khi qua đời. Được đánh giá là một vị hoàng đế anh minh, chăm lo quốc sự, triều đại của Anh Tông chứng kiến một giai đoạn phát triển hưng thịnh của Đại Việt sau 3 lần kháng chiến chống quân xâm lược Nguyên Mông. Thời kỳ của ông và con ông đánh dấu sự hưng thịnh của vương triều nhà Trần.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Phạm Ngũ Lão",
+    "paragraph_text": "Phạm Ngũ Lão (chữ Hán: 范五老; 1255 – 1320) là danh tướng nhà Trần trong lịch sử Việt Nam. Ông là người góp công rất lớn trong cả hai cuộc kháng chiến chống Mông-Nguyên lần thứ hai năm 1285 và lần thứ ba năm 1288. Đương thời, danh tiếng của ông chỉ xếp sau Hưng Đạo Vương Trần Quốc Tuấn – người được xem như vị tướng vĩ đại nhất trong lịch sử quân sự phong kiến Việt Nam.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Vua nào sai Trần Khắc Chung vờ sang viếng tang để cứu Huyền Trân?",
+    "answer": "Trần Anh Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trần Anh Tông mất năm nào?",
+    "answer": "1320",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Danh tướng nhà Trần nào mất năm 1320, sinh năm nào?",
+    "answer": "1255",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h055"
+ },
+ {
+  "id": "hard_h056",
+  "question": "Ông nội của vị quan nhà Trần sinh đúng năm mất của vị vua là cháu ngoại Trần Bình Trọng là ai?",
+  "answer": "Đặng Bá Tĩnh",
+  "answer_aliases": [
+   "Bá Tĩnh"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Bình Trọng",
+    "paragraph_text": "Bảo Nghĩa vương Trần Bình Trọng thuộc dòng dõi Đại Hành Hoàng Đế Lê Hoàn, sinh ở xã Bảo Thái, nay thuộc xã Liêm Hà, tỉnh Ninh Bình. Vợ Trần Bình Trọng là công chúa Thụy Bảo, con gái của Trần Thái Tông. Công chúa đã có một đời chồng trước là Uy Văn vương Trần Toại, sau khi Toại mất thì công chúa được gả cho Bình Trọng. Sau này, con gái của Trần Bình Trọng, Chiêu Từ Hoàng hậu, là mẹ của Trần Minh Tông. Sử sách không ghi chép cha mẹ ông là ai. Tuy nhiên, PGS Trần Bá Chí căn cứ vào Lê triều miêu duệ và Cổ Mai bi ký cho rằng cha ông là danh tướng Lê Phụ Trần, mẹ ông là nữ đế Lý Chiêu Hoàng. Lê Phụ Trần là người lập công lớn trong cuộc chiến chống Nguyên Mông lần thứ nhất 1258, nên được Trần Thái Tông gả Chiêu Thánh công chúa.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Minh Tông",
+    "paragraph_text": "Trần Minh Tông (chữ Hán: 陳明宗 4 tháng 10 năm 1300 – 10 tháng 3 năm 1357) tên thật là Trần Mạnh (陳奣), là vị hoàng đế thứ năm của Hoàng triều Trần nước Đại Việt. Ông giữ ngôi từ ngày 3 tháng 4 năm 1314 đến ngày 15 tháng 3 năm 1329, sau đó làm Thái thượng hoàng đến khi qua đời. Thời kỳ của ông và cha ông được mệnh danh là thời kỳ hưng thịnh của vương triều nhà Trần. Tuy nhiên, các mâu thuẫn kế vị thời Minh Tông tạo tiền đề cho các khủng hoảng tranh đoạt sau này, bắt đầu làm suy yếu nhà Trần.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Đặng Tất",
+    "paragraph_text": "Theo Đặng tộc Đại tông phả, ông tổ 4 đời của Đặng Tất là Đặng Bá Kiển vốn cư ngụ ở vùng kinh kỳ Thăng Long, sau đó di dời vào Nghệ An châu. Con trưởng của Bá Kiển là Đặng Bá Tĩnh đỗ Thám hoa đời nhà Trần. Bá Tĩnh chính là ông nội của Đặng Tất. Con trưởng của Bá Tĩnh là Đặng Đình Dực chính là cha Đặng Tất. Theo Khâm định Việt sử Thông giám cương mục: Đặng Tất (1357-1409) người làng Tả Thiên Lộc, huyện Thiên Lộc, Nghệ An châu nay là xã Tùng Lộc, huyện Can Lộc, tỉnh Hà Tĩnh; có thuyết lại nói rằng ông người Hóa Châu. Ông thi đậu Thái học sinh thời nhà Trần và được bổ làm Tri phủ Hóa Châu nay là vùng Hải Lăng, Quảng Trị. Sau đó lại chuyển đến huyện Thăng Bình, Quảng Nam.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Con gái của Trần Bình Trọng là mẹ của vua nào?",
+    "answer": "Trần Minh Tông",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trần Minh Tông mất năm nào?",
+    "answer": "1357",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Ông nội của Đặng Tất (sinh năm 1357) là ai?",
+    "answer": "Đặng Bá Tĩnh",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h056"
+ },
+ {
+  "id": "hard_h060",
+  "question": "Người con trai của Trần Duệ Tông mất đúng năm sinh của vị tướng được Trùng Quang Đế lệnh giữ cửa Hàm Tử tên là gì?",
+  "answer": "Trần Vĩ",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trương Phụ",
+    "paragraph_text": "Năm 1408, tôn thất nhà Trần là Trần Ngỗi khởi binh ở Mô Độ (Ninh Bình), xưng là Giản Định đế. Giản Định đế phong Đại tri châu Hoá Châu Đặng Tất làm Quốc công, cùng tiến quân ra Bắc, đánh bại 10 vạn quân Minh do Chinh Di tướng quân Mộc Thạnh chỉ huy trong trận Bô Cô. Mộc Thạnh phải chạy về thành Đông Quan. Tháng 7 năm 1409, Trương Phụ lại đem quân sang cứu viện, thế quân Minh lại lên. Biết quân Nam mạnh về thủy chiến, Trương Phụ cho đóng nhiều thuyền chiến để nghênh địch. Tháng 8, Trùng Quang Đế cầm cự với Trương Phụ ở Bình Than. Vua lệnh cho Đặng Dung giữ cửa Hàm Tử. Bấy giờ lương thực rất thiếu thốn, Dung chia quân đi gặt lúa sớm để cấp cho quân. Quân Minh dò biết, dùng thủy quân đánh cửa Hàm Tử, quân Dung tan vỡ. Minh sử ghi lại Trương Phụ đánh với 20.000 quân Hậu Trần có 600 thuyền chiến, giết hơn 3.000 người, số bị chết đuối \"vô số\", và bắt được hơn 400 thuyền chiến.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Đặng Dung",
+    "paragraph_text": "Đặng Dung (chữ Hán: 鄧容 1373 – 1414) là tướng lĩnh nhà Hậu Trần trong lịch sử Việt Nam. Ông là con trai của Đặng Tất, người theo phò vua Giản Định đế của nhà Hậu Trần, sau bị Giản Định đế giết chết cùng với tướng Nguyễn Cảnh Chân. Giận vì cha mình chết oan, Đặng Dung cùng Nguyễn Cảnh Dị (con của Nguyễn Cảnh Chân) rời đi, lập Trần Quý Khoáng tức vua Trùng Quang tiếp tục khởi nghĩa.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Duệ Tông",
+    "paragraph_text": "Thân phụ: Hoàng đế Trần Minh Tông. Thân mẫu: Đôn Từ Hoàng thái phi Lê thị (? - 1347). Khi còn là phi tần của Minh Tông được giữ hàng Sung viên (充媛). Nghệ Hoàng sau khi lên ngôi truy phong làm Quang Hiến Thần phi (光憲宸妃), sau Duệ Tông truy phong thành Đôn Từ Hoàng thái phi (敦慈皇太妃). Hậu cung: Gia Từ Hoàng hậu Lê thị, em gái họ hàng của Hồ Quý Ly. Chế Thắng phu nhân Nguyễn Thị Bích Châu, mẫn tiệp thông tuệ, tuyệt sắc giai nhân. Cung phi Trần Thị Ngọc Hòa, được biết tới trong dân gian là Hoàng hậu Bạch Ngọc, con gái ông Trần Công Thiệu, quê làng Tri Bản, xã Thổ Hoàng, phủ Đức Quang, lộ Nghệ An (nay thuộc huyện Hương Khê, tỉnh Hà Tĩnh). Từ khi được tuyển vào cung, bà sinh được Huy Chân Công chúa. Hậu duệ: Trần Vĩ (陳煒 1359-1373), truy phong Chương Vũ Đại vương (彰武大王). Trần Hiện (陳晛), tức Xương Phù Đế (昌符帝) hoặc Giản Hoàng (簡皇), sau bị Nghệ Hoàng giáng làm Linh Đức vương rồi bắt thắt cổ chết.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trùng Quang Đế lệnh cho ai giữ cửa Hàm Tử?",
+    "answer": "Đặng Dung",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Đặng Dung sinh năm nào?",
+    "answer": "1373",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Con trai nào của Trần Duệ Tông mất năm 1373?",
+    "answer": "Trần Vĩ",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h060"
+ },
+ {
+  "id": "hard_h061",
+  "question": "Viên quan nhà Trần chết đúng năm sinh của người đã hiến kế tấn công vào Nghệ An được Lê Lợi chấp thuận cuối năm 1424 được tặng chức gì sau khi mất?",
+  "answer": "Thiếu bảo",
+  "answer_aliases": [],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Khởi nghĩa Lam Sơn",
+    "paragraph_text": "Căn cứ Chí Linh – Lam Sơn nằm ở vị trí lưỡng đầu thọ địch, dễ bị quân Minh từ Đông Quan và Tây Đô đánh kẹp lại. Trước tình hình bố trí lực lượng của đối phương, Lê Lợi và các tướng lĩnh quyết định theo đuổi phương châm \"tránh mạnh đánh yếu, bỏ chỗ vững đánh chỗ núng, tránh chỗ thực đánh chỗ hư\". Trong một cuộc họp quan trọng vào cuối năm 1424, Lê Lợi chấp thuận kế sách của Nguyễn Chích là tấn công vào Nghệ An – một quyết định quan trọng làm thay đổi hoàn toàn cục diện của cuộc chiến. Theo phân tích của Nguyễn Chích, khu vực phía Nam phủ Thanh Hóa, từ Diễn Châu vào Thuận Hóa, là những nơi quân Minh bố trí lực lượng tương đối mỏng, do những vùng đất này nằm xa các căn cứ chính ở Đông Quan và Tây Đô. Ngoài ra, cũng theo Nguyễn Chích – người từng có nhiều năm hoạt động tại Nghệ An – thì vùng đất này đất rộng người đông, có thể xây dựng thành hậu phương vững chắc làm bàn đạp đánh ra những nơi khác.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Nguyễn Chích",
+    "paragraph_text": "Nguyễn Chích (chữ Hán: 阮隻 1382–1448) hay Lê Chích (黎隻) là công thần khai quốc nhà Lê sơ, người tham gia khởi nghĩa Lam Sơn. Ông quê ở xã Đông Ninh, huyện Đông Sơn (nay là phường Đông Sơn) thuộc tỉnh Thanh Hóa, Việt Nam. Ông là đệ nhất mưu sĩ của Bình Định Vương Lê Lợi trong thời kỳ chống quân Minh.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Nghệ Tông",
+    "paragraph_text": "Đỗ Tử Bình là gian thần gây ra cái chết của Duệ Tông hoàng đế. Khi trước Chế Bồng Nga đã dâng vàng xin tạ tội nhà Trần, Bình giấu đi làm của riêng, lại tâu bậy rằng chúa Chiêm kiêu ngạo khiến Duệ Tông phải thân chinh. Khi Duệ Tông bị hãm ở thành Đồ Bàn, Bình đi hậu quân không đến cứu ứng, Lê Quý Ly cũng bỏ chạy luôn. Duệ Tông tử trận, Thượng hoàng Nghệ Tông không hề trách cứ Quý Ly, chỉ sai mang xe tù nhốt Tử Bình mang về, đồ làm lính. Tuy nhiên chỉ 1 năm sau lại phục chức cho Bình làm Hành khiển, sai cùng Quý Ly đi chống Chiêm. Rồi sau đó Bình còn được cất nhắc làm Nhập nội Hành khiển Tả Tham tri chính sự, lĩnh chức Kinh lược sứ Lạng Giang. Năm 1382, Bình chết, lại được truy tặng là Thiếu bảo và được tòng tự ở Văn Miếu.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Cuối năm 1424, Lê Lợi chấp thuận kế sách tấn công vào Nghệ An của ai?",
+    "answer": "Nguyễn Chích",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Nguyễn Chích sinh năm nào?",
+    "answer": "1382",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Năm 1382, Đỗ Tử Bình chết, được truy tặng chức gì?",
+    "answer": "Thiếu bảo",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h061"
+ },
+ {
+  "id": "hard_h062",
+  "question": "Vị hoàng hậu qua đời đúng năm sinh của vị tướng năm 1285 được Trần Hưng Đạo xin vua cho giữ Thiên Trường là vợ của vị hoàng đế nào?",
+  "answer": "Lý Huệ Tông",
+  "answer_aliases": [
+   "Huệ Tông",
+   "Lý Sảm",
+   "Lý Hạo Sảm"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trần Quang Khải",
+    "paragraph_text": "Đầu năm 1285, quân Nguyên tràn sang tấn công Đại Việt với sức công kích rất mạnh. Thái sư Trần Quang Khải suýt tử thương khi thuyền của ông đang ngủ bị bốc cháy, may nhờ có vợ là Phụng Dương công chúa đánh thức, thoát được. Tuy nhiên, dưới sự điều động tài tình của Hưng Đạo Vương, quân Đại Việt đã thực hiện các cuộc nghi binh, đưa quân Nguyên vào thế bị động. Năm Ất Dậu (1285), Toa Đô từ Chiêm Thành theo đường bộ kéo ra Nghệ An tấn công quân Nam, có Ô Mã Nhi dẫn quân đi đường biển tiếp ứng. Được tin, Trần Hưng Đạo tâu vua Trần Nhân Tông xin cho Thượng tướng Trần Quang Khải đưa binh vào đóng mặt Nghệ An, và cho Trần Bình Trọng giữ Thiên Trường, rồi rước xa giá ra Hải Dương.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Bình Trọng",
+    "paragraph_text": "Trần Bình Trọng (chữ Hán: 陳平仲, 1259 – 26 tháng 2 năm 1285) là một danh tướng nhà Trần, có công lớn hộ giá bảo vệ cho Trần Thánh Tông và Trần Nhân Tông trong cuộc chiến với quân Nguyên-Mông vào năm 1285. Ông hy sinh khi chặn quân Nguyên ở bãi Đà Mạc, được truy phong làm Bảo Nghĩa vương (保義王).",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Linh Từ quốc mẫu",
+    "paragraph_text": "Linh Từ Quốc mẫu (chữ Hán: 靈慈國母,? - 1259), hay còn gọi là Kiến Gia Hoàng hậu (建嘉皇后), Thuận Trinh Hoàng hậu (順貞皇后) hay Huệ hậu (惠后), là Hoàng hậu cuối cùng của nhà Lý với tư cách là vợ của Hoàng đế Lý Huệ Tông. Bà là mẹ ruột của Lý Chiêu Hoàng và Hiển Từ Thuận Thiên Hoàng hậu, cả hai đều là hoàng hậu của người cháu gọi bà bằng cô, Trần Thái Tông Trần Cảnh.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Năm 1285, Trần Hưng Đạo xin vua cho ai giữ Thiên Trường?",
+    "answer": "Trần Bình Trọng",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trần Bình Trọng sinh năm nào?",
+    "answer": "1259",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Người qua đời năm 1259 là vợ của hoàng đế nào?",
+    "answer": "Lý Huệ Tông",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h062"
+ },
+ {
+  "id": "hard_h063",
+  "question": "Người cùng vị vương mà triều thần muốn lập khi Trần Dụ Tông bệnh nặng tập hợp lực lượng lật đổ Dương Nhật Lễ có tên dùng khi ngoại giao với nhà Minh là gì?",
+  "answer": "Trần Thoan",
+  "answer_aliases": [
+   "Trần Nhật Thoan"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Nhà Trần",
+    "paragraph_text": "Trần Nhật Lễ, con của Cung Tĩnh vương Trần Nguyên Dục (陳元育) được chọn làm người kế thừa đại thống. Nhật Lễ không phải là con của Nguyên Dục mà mẹ Nhật Lễ vốn là cô đào, vợ của kép hát Dương Khương (楊姜). Bà múa vở Vương mẫu hiến bàn đào, thân người rất đẹp nên Nguyên Dục si mê, buộc bà phải bỏ Dương Khương mà về làm vợ mình, nhưng lúc đó bà đã mang thai Lễ. Sau khi Nhật Lễ sinh ra, Nguyên Dục tự nhận làm con mình. Đến khi Dụ Tông bệnh nặng, truyền ngôi cho Nhật Lễ để kế thừa. Thật ra, lúc đó triều thần không muốn thế mà muốn lập Cung Định vương Trần Phủ lên thay, nhưng Hiến Từ hoàng thái hậu lại nghĩ đó là cháu mình, khăng khăng lập Nhật Lễ nên quần thần đều nghe theo. Nhật Lễ lên ngôi, tôn Thái hậu làm Thái hoàng thái hậu, Trần Nguyên Trác làm Thượng tướng quốc thái tể. Sau này, Thái hoàng thái hậu biết chuyện của Nhật Lễ, hết sức thất vọng mà muốn phế truất Lễ nên Lễ ra tay trước, cho người ngầm bỏ độc giết chết Thái hậu.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Dương Nhật Lễ",
+    "paragraph_text": "Ông cai trị hơn một năm, được cho là bỏ bê triều chính, lại định đổi sang họ Dương nên bị hoàng tộc chống đối, đưa đến 2 cuộc đảo chính do các tôn thất nhà Trần lãnh đạo. Đầu tiên, tháng 9 âm lịch năm 1370, Thái tể Cung Tĩnh Vương Trần Nguyên Trác làm binh biến, nhưng bị Nhật Lễ đánh bại và giết chết. Hai tể tướng tôn thất còn lại là Thái sư Cung Định vương Trần Phủ, Hữu Tướng quốc Cung Tuyên vương Trần Kính chạy ra Đà Giang, tập họp lực lượng đảo chính lần hai. Dương Nhật Lễ bị truất ngôi và bắt giam, sau bị đánh chết. Giống như trường hợp vua Thiên Hưng nhà Lê sơ (Lê Nghi Dân), Dương Nhật Lễ tuy đã có thời gian làm quốc chủ, nhưng không được các bộ chính sử Đại Việt thời Trần–Hồ–Lê (trong đó bộ sách sớm nhất còn sót lại là Đại Việt sử ký toàn thư) công nhận là vua chính thống của nhà Trần.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Duệ Tông",
+    "paragraph_text": "Duệ Tông Hoàng đế tên thật là Trần Kính (陳曔), con thứ 11 của Minh Tông Duệ Hiếu Hoàng đế, mẹ ông là Đôn Từ Quý phi Lê Thị, em gái của Minh Từ Quý phi, người cùng mẹ với chính thất của Minh Tông là Hiến Từ Tuyên Thánh Hoàng hậu Trần Thị. Về mặt vai vế, ông là họ hàng của Lê Quý Ly, vì Quý Ly gọi mẹ ông là cô ruột. Khi còn là hoàng tử, ông giữ tước hiệu Cung Tuyên Vương (恭宣王). Tên ngoại giao với nhà Minh của ông là Trần Thoan (陳煓), hoặc Trần Nhật Thoan (陳日煓).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Khi Dụ Tông bệnh nặng, triều thần muốn lập ai lên thay?",
+    "answer": "Trần Phủ",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Ai cùng Trần Phủ tập hợp lực lượng đảo chính lần hai lật đổ Dương Nhật Lễ?",
+    "answer": "Trần Kính",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Tên ngoại giao với nhà Minh của Trần Kính là gì?",
+    "answer": "Trần Thoan",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h063"
+ },
+ {
+  "id": "hard_h064",
+  "question": "Mẹ của người em lên thay ngôi Thái tử của người anh mà Nguyễn Xí góp phần phế truất quê ở làng nào?",
+  "answer": "Bố Vệ",
+  "answer_aliases": [
+   "làng Bố Vệ",
+   "xã Bố Vệ"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Nguyễn Xí",
+    "paragraph_text": "Nguyễn Xí (chữ Hán: 阮熾; 1397 – 1465) hay Lê Xí (黎熾), là một vị tướng, nhà chính trị, công thần khai quốc nhà Hậu Lê và là đại thần trải qua 4 đời vua. Nguyễn Xí tham gia khởi nghĩa Lam Sơn từ những ngày đầu khi tuổi đời còn rất trẻ. Nguyễn Xí nổi bật với khả năng tổ chức, từng giữ vai trò lãnh đạo trong nhiều trận chiến lớn, bao gồm trận Tốt Động – Chúc Động, chiến dịch Đông Quan và chiến dịch đánh bại các đạo viện binh nhà Minh. Sau khi Lê Lợi lên ngôi, ông giữ nhiều chức vụ quan trọng trong triều đình, tham gia cố vấn và hỗ trợ các vị vua kế vị trong thời kỳ bất ổn chính trị. Ông cũng góp phần quan trọng trong việc phế truất Lê Nghi Dân và đưa Lê Thánh Tông lên ngôi, mở ra thời kỳ thịnh trị kéo dài.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Lê Nghi Dân",
+    "paragraph_text": "Lê Nghi Dân (chữ Hán: 黎宜民 tháng 10 năm 1439 – 24 tháng 6 năm 1460), thường được gọi là Lệ Đức hầu (厲德侯), Lạng Sơn vương (諒山王), là vị hoàng đế thứ tư của triều đại Lê sơ trong lịch sử Việt Nam. Ông tiếm vị trong một thời gian ngắn, từ tháng 10 năm 1459 đến khi bị phế truất vào tháng 6 năm 1460, với niên hiệu là Thiên Hưng (天興). Đôi khi, ông cũng được gọi là Thiên Hưng Đế (天興帝). Lê Nghi Dân sinh ra là con trưởng, trước kia từng được lập làm Hoàng thái tử, sau đó bị phế truất làm phiên vương do mẹ là Dương phi bị thất sủng và bị giáng làm thứ nhân. Em trai của ông là Lê Bang Cơ được lập làm Hoàng thái tử thay thế ông.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Lê Nhân Tông",
+    "paragraph_text": "Lê Nhân Tông có tên thật là Lê Bang Cơ (黎邦基), tên dùng trong các văn kiện ngoại giao với nhà Minh là Lê Tuấn (黎濬). Lê Bang Cơ sinh vào giờ Tỵ ngày 9 tháng 6 âm lịch năm Tân Dậu (1441), là con trai thứ ba của Lê Thái Tông, mẹ là Tuyên Từ Văn Hoàng hậu Nguyễn Thị Anh, người làng Bố Vệ huyện Đông Sơn, Thanh Hóa, khi đó đang là Thần phi. Ngoài ông, Thần phi Nguyễn thị còn sinh hạ An Quốc Công chúa, Hoàng nữ thứ hai của Thái Tông. Trước khi Bang Cơ ra đời, Lê Thái Tông đã có hai người con trai: Dương Chiêu nghi sinh ra Lê Nghi Dân và Bùi Quý nhân sinh ra Lê Khắc Xương. Không lâu sau, vào năm 1442, Ngô Tiệp dư sinh ra Lê Tư Thành, là con trai út trong tổng số 4 người con trai của Lê Thái Tông.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Nguyễn Xí góp phần phế truất ai?",
+    "answer": "Lê Nghi Dân",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Ai được lập làm Hoàng thái tử thay Lê Nghi Dân?",
+    "answer": "Lê Bang Cơ",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Mẹ của Lê Bang Cơ quê ở làng nào?",
+    "answer": "Bố Vệ",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H2",
+   "H3",
+   "H5"
+  ],
+  "draft_id": "h064"
+ },
+ {
+  "id": "hard_h065",
+  "question": "Người em của Trương Phụ sinh cùng năm với vị đại thần mà Lê Lợi lo cùng Phạm Văn Xảo 'sẽ có chí khác' được phong tước gì?",
+  "answer": "Văn Yên bá",
+  "answer_aliases": [
+   "Văn An bá"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Phạm Văn Xảo",
+    "paragraph_text": "Bộ chính sử nhà Lê sơ soạn là Đại Việt sử ký toàn thư không chép sự kiện Phạm Văn Xảo bị giết. Theo sách Đại Việt thông sử của Lê Quý Đôn thời Lê trung hưng, truyện Phạm Văn Xảo, \"vua Thái Tổ tuổi già, lắm bệnh, sợ ngày sau chúa nhỏ (thái tử Nguyên Long mới lên 8) cầm quyền, các đại thần như ông và Trần Nguyên Hãn \"sẽ có chí khác\". Vì vậy, bề ngoài Lê Lợi \"tỏ ra trọng vọng nhưng bên trong vẫn nghi ngờ. Bọn gian thần Trình Hoàng Bá, Lê Quốc Khí, Đinh Bang Bản, Nguyễn Tông Chí, Lê Đức Dư đón biết ý vua tranh nhau dâng mật sớ khuyên vua sớm trừ đi\". Sách Khâm định Việt sử thông giám cương mục của nhà Nguyễn nêu tương tự như vậy.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Trần Nguyên Hãn",
+    "paragraph_text": "Trần Nguyên Hãn (chữ Hán: 陳元扞, 1390 – 1429) là nhà quân sự Đại Việt thời Trần - Lê sơ. Ông là người thuộc dòng dõi nhà Trần, nổi bật với việc tham gia khởi nghĩa Lam Sơn do Lê Lợi lãnh đạo chống sự đô hộ của đế quốc Minh. Ông từng giữ chức Tư đồ (1424–1425), Thái úy (1427), chỉ huy các trận đánh giải phóng Tân Bình, Thuận Hóa (1425–1426), bao vây Đông Quan, công phá thành Xương Giang và chặn đường tiếp tế của quân Minh trong Trận Chi Lăng – Xương Giang (1427). Cuộc khởi nghĩa thắng lợi, Lê Lợi lên ngôi Hoàng đế, tức Lê Thái Tổ (1428). Trần Nguyên Hãn được phong làm Tả tướng quốc. Nhưng về sau vì tính đa nghi, Thái Tổ bắt tội ông khiến ông tự sát. Đến đời Hoàng đế Lê Nhân Tông, ông mới được ân xá và khôi phục chức vị.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trương Phụ",
+    "paragraph_text": "Trương Nghê (張輗, 1390 - 1462), phong Văn Yên bá (文安伯), khi mất tặng Trung Hi hầu (忠僖侯). Trương Nguyệt (張軏, 1393 - 1458), có công phò trợ Minh Anh Tông đăng cơ, phong Thái Bình hầu (太平侯), khi mất tặng Dụ quốc công (裕國公), thụy Dũng Tương (勇襄). Trương Tín (張信), nhậm Tứ Xuyên Chỉ huy Thiêm sự. Chiêu Ý Quý phi Trương thị, phi tần của Minh Thành Tổ Chu Đệ. Nhị nữ, lấy Kiềm quốc công Mộc Anh (沐斌). Tam nữ, lấy Thanh Bình bá Ngô Anh (吴英). Tứ nữ, lấy Bảo quốc công Chu Vĩnh (朱永).",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Lê Lợi lo đại thần nào cùng Phạm Văn Xảo 'sẽ có chí khác'?",
+    "answer": "Trần Nguyên Hãn",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Trần Nguyên Hãn sinh năm nào?",
+    "answer": "1390",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Em của Trương Phụ sinh năm 1390 được phong tước gì?",
+    "answer": "Văn Yên bá",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H3",
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h065"
+ },
+ {
+  "id": "hard_h066",
+  "question": "Vị vua nhà Trần mất đúng năm sinh của vị tướng được Trùng Quang Đế phong làm Thái bảo bắt đầu trị vì từ năm nào?",
+  "answer": "1372",
+  "answer_aliases": [
+   "năm 1372"
+  ],
+  "paragraphs": [
+   {
+    "idx": 0,
+    "title": "Trùng Quang Đế",
+    "paragraph_text": "Ngày 17 tháng 3 âm lịch (tức ngày 20 tháng 4 dương lịch) năm 1409, Trần Quý Khoáng lên ngôi Hoàng đế ở Chi La, nay thuộc huyện Đức Thọ, Hà Tĩnh. Tân hoàng đế đặt niên hiệu Trùng Quang (重光), phong Nguyễn Súy làm Thái phó, Nguyễn Cảnh Dị làm Thái bảo, Đặng Dung làm Đồng bình chương sự, Nguyễn Chương làm Tư mã. Bấy giờ Giản Định đang đóng giữ thành Ngự Thiên; Trùng Quang sai Nguyễn Súy đem quân đánh úp, bắt được Giản Định. Ngày 7 tháng 4 âm lịch cùng năm, Hưng Khánh thái hậu (mẹ của Giản Định Đế) liên kết với Hành khiển Lê Triệt và Lê Nguyên Đỉnh dấy quân ở Hát Giang, định đánh úp vua Trùng Quang. Người Nghệ An là Nguyễn Trạo phát giác báo cho Trùng Quang Đế. Nhà vua giết Triệt và Đỉnh nhưng tha hết quân của họ.",
+    "is_supporting": true
+   },
+   {
+    "idx": 1,
+    "title": "Nguyễn Cảnh Dị",
+    "paragraph_text": "Nguyễn Cảnh Dị (chữ Hán: 阮景異 1377 – 1414) là một trong những danh tướng của nhà Hậu Trần chống giặc Minh. Quê ông ở làng Ngọc Sơn, huyện Thanh Chương, tỉnh Nghệ An.",
+    "is_supporting": true
+   },
+   {
+    "idx": 2,
+    "title": "Trần Duệ Tông",
+    "paragraph_text": "Trần Duệ Tông (chữ Hán: 陳睿宗, 30 tháng 6 năm 1337 – 4 tháng 3 năm 1377) tên thật là Trần Kính là vị hoàng đế thứ 10 của triều đại nhà Trần trong lịch sử Việt Nam. Ông trị vì từ năm 1372 đến khi tử trận vào năm 1377. Trần Duệ Tông là vị hoàng đế duy nhất trong lịch sử Việt Nam bị tử trận khi đương quyền. Xét trong 7 thế kỷ Chiến tranh Việt-Chiêm, ông cũng là vị Hoàng đế duy nhất bị tử trận khi đánh nhau với quân Chiêm Thành.",
+    "is_supporting": true
+   }
+  ],
+  "question_decomposition": [
+   {
+    "question": "Trùng Quang Đế phong ai làm Thái bảo?",
+    "answer": "Nguyễn Cảnh Dị",
+    "paragraph_support_idx": 0
+   },
+   {
+    "question": "Nguyễn Cảnh Dị sinh năm nào?",
+    "answer": "1377",
+    "paragraph_support_idx": 1
+   },
+   {
+    "question": "Vua nhà Trần nào mất năm 1377, trị vì từ năm nào?",
+    "answer": "1372",
+    "paragraph_support_idx": 2
+   }
+  ],
+  "split": "hard",
+  "qtype": "chain",
+  "hard_types": [
+   "H5",
+   "H6"
+  ],
+  "draft_id": "h066"
+ }
+]
