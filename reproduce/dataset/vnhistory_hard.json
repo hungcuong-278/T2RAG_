@@ -1,6 +1,6 @@
 [
  {
-  "id": "hard_h005",
+  "id": "2hop_h005",
   "question": "Vị thượng hoàng nhà Lý bị Trần Thủ Độ ép phải tự tử trở thành Thái tử lúc mấy tuổi?",
   "answer": "15 tuổi",
   "answer_aliases": [
@@ -42,7 +42,7 @@
   "draft_id": "h005"
  },
  {
-  "id": "hard_h011",
+  "id": "2hop_h011",
   "question": "Mẹ sinh của người con trưởng của vị Thái tử được lập năm 1433 thay cho Lê Tư Tề là ai?",
   "answer": "Dương Thị Bí",
   "answer_aliases": [
@@ -87,7 +87,7 @@
   "draft_id": "h011"
  },
  {
-  "id": "hard_h014",
+  "id": "2hop_h014",
   "question": "Xét theo thứ tự sinh, người con nối ngôi của vị vua mà Lý Thường Kiệt theo hầu khi còn ít tuổi là con trai thứ mấy?",
   "answer": "thứ 3",
   "answer_aliases": [
@@ -130,7 +130,7 @@
   "draft_id": "h014"
  },
  {
-  "id": "hard_h016",
+  "id": "2hop_h016",
   "question": "Người anh cùng mẹ của vị vua đã truy phong mẹ Trần Duệ Tông làm Quang Hiến Thần phi có tên ngoại giao là gì?",
   "answer": "Trần Nhật Phụ",
   "answer_aliases": [
@@ -177,7 +177,7 @@
   "draft_id": "h016"
  },
  {
-  "id": "hard_h017",
+  "id": "2hop_h017",
   "question": "Vị tướng giúp tình hình tạm yên năm 1390 dưới triều người con út của Trần Nghệ Tông có cha làm nghề gì?",
   "answer": "thầy thuốc",
   "answer_aliases": [
@@ -217,7 +217,7 @@
   "draft_id": "h017"
  },
  {
-  "id": "hard_h018",
+  "id": "2hop_h018",
   "question": "Vị Yên vương mà Liễu Thăng theo trong loạn Tĩnh Nan qua đời ở đâu?",
   "answer": "Du Mộc Xuyên",
   "answer_aliases": [
@@ -262,7 +262,7 @@
   "draft_id": "h018"
  },
  {
-  "id": "hard_h019",
+  "id": "2hop_h019",
   "question": "Mẹ của người đã lập em ruột vua Lê Chiêu Tông lên ngôi với niên hiệu Thống Nguyên là ai?",
   "answer": "Đặng Thị Hiếu",
   "answer_aliases": [],
@@ -305,7 +305,7 @@
   "draft_id": "h019"
  },
  {
-  "id": "hard_h020",
+  "id": "2hop_h020",
   "question": "Tên thật của vị vua có người con được Trần Tự Khánh lập làm vua mới khi không đón được Lý Huệ Tông về kinh là gì?",
   "answer": "Lý Thiên Tộ",
   "answer_aliases": [
@@ -346,7 +346,7 @@
   "draft_id": "h020"
  },
  {
-  "id": "hard_h024",
+  "id": "2hop_h024",
   "question": "Vị tướng cùng Lê Thụ, Lê Khắc Phục được sai đem đại quân chinh phạt Chiêm Thành năm 1446 quê ở làng nào?",
   "answer": "Giang Đông",
   "answer_aliases": [
@@ -391,7 +391,7 @@
   "draft_id": "h024"
  },
  {
-  "id": "hard_h026",
+  "id": "2hop_h026",
   "question": "Vị Thái thượng hoàng hứa gả con gái cho Chế Mân sau chuyến du ngoạn Chiêm Thành năm 1301 đã học đạo với người thân nào trong hoàng tộc?",
   "answer": "Tuệ Trung Thượng Sĩ",
   "answer_aliases": [
@@ -433,7 +433,7 @@
   "draft_id": "h026"
  },
  {
-  "id": "hard_h027",
+  "id": "2hop_h027",
   "question": "Mẹ của người học trò được thiền sư Vạn Hạnh hướng dẫn lên ngôi thay đổi triều đại là ai?",
   "answer": "Phạm Thị Ngà",
   "answer_aliases": [
@@ -479,7 +479,7 @@
   "draft_id": "h027"
  },
  {
-  "id": "hard_h029",
+  "id": "2hop_h029",
   "question": "Khi mới theo nghề binh, viên tướng chỉ huy đại quân Tống phản công nhà Lý giai đoạn 1076–1077 phục vụ dưới quyền ai?",
   "answer": "Phạm Trọng Yêm",
   "answer_aliases": [],
@@ -517,7 +517,7 @@
   "draft_id": "h029"
  },
  {
-  "id": "hard_h030",
+  "id": "2hop_h030",
   "question": "Vị quan được vua Lý Anh Tông phong làm thái úy năm 1158 sinh ra ở hương nào?",
   "answer": "Ô Diên",
   "answer_aliases": [
@@ -557,7 +557,7 @@
   "draft_id": "h030"
  },
  {
-  "id": "hard_h037",
+  "id": "2hop_h037",
   "question": "Mẹ của vị hoàng đế đã cử Lý Đạo Thành cùng Thái hậu Thượng Dương làm nhiếp chính cho người kế vị là con gái của ai?",
   "answer": "Mai Hựu",
   "answer_aliases": [
@@ -598,7 +598,7 @@
   "draft_id": "h037"
  },
  {
-  "id": "hard_h039",
+  "id": "2hop_h039",
   "question": "Hậu phi của người đã ép mẹ vua Hồ Hán Thương tái giá mất năm nào?",
   "answer": "1370",
   "answer_aliases": [
@@ -639,7 +639,7 @@
   "draft_id": "h039"
  },
  {
-  "id": "hard_h044",
+  "id": "2hop_h044",
   "question": "Ông nội của vị huân hựu đại thần mang chức Thái phó bình chương quân quốc trọng sự dưới thời Lê Nghi Dân tên là gì?",
   "answer": "Nguyễn Hợp",
   "answer_aliases": [],
@@ -677,7 +677,7 @@
   "draft_id": "h044"
  },
  {
-  "id": "hard_h045",
+  "id": "2hop_h045",
   "question": "Tác giả của bộ quốc sử đầu tiên chép lịch sử từ Triệu Vũ Đế đến Lý Chiêu Hoàng là người làng nào?",
   "answer": "Phủ Lý",
   "answer_aliases": [
@@ -718,7 +718,7 @@
   "draft_id": "h045"
  },
  {
-  "id": "hard_h046",
+  "id": "2hop_h046",
   "question": "Viên quan được vua Trần sai đến thu phục nhân tâm dân hai châu mà Chế Mân dâng làm hồi môn từng tá túc ở ngôi chùa nào?",
   "answer": "Tư Phúc",
   "answer_aliases": [
@@ -758,7 +758,7 @@
   "draft_id": "h046"
  },
  {
-  "id": "hard_h047",
+  "id": "2hop_h047",
   "question": "Vị sứ thần đi sứ nhà Nguyên năm 1308 mừng vua Nguyên Vũ Tông lên ngôi từng là học trò của vị hoàng tử nhà Trần nào?",
   "answer": "Trần Ích Tắc",
   "answer_aliases": [
@@ -800,7 +800,7 @@
   "draft_id": "h047"
  },
  {
-  "id": "hard_h051",
+  "id": "2hop_h051",
   "question": "Vị quan triều Trần mất đúng năm Phạm Sư Mạnh được cử làm Chưởng bạ thư kiêm khu mật tham chính có tên tự là gì?",
   "answer": "Tiết Phu",
   "answer_aliases": [],
@@ -838,7 +838,7 @@
   "draft_id": "h051"
  },
  {
-  "id": "hard_h057",
+  "id": "2hop_h057",
   "question": "Người được táng ở Khôn Nguyên Lăng qua đời thọ bao nhiêu tuổi?",
   "answer": "75 tuổi",
   "answer_aliases": [
@@ -885,7 +885,7 @@
   "draft_id": "h057"
  },
  {
-  "id": "hard_h058",
+  "id": "2hop_h058",
   "question": "Người con gái của vị tông thất nhà Trần được Trần Triệu Cơ tôn lên làm vua tại Yên Mô năm 1407 là con của hoàng hậu nào?",
   "answer": "Đỗ Thị Nguyệt",
   "answer_aliases": [
@@ -930,7 +930,7 @@
   "draft_id": "h058"
  },
  {
-  "id": "hard_h059",
+  "id": "2hop_h059",
   "question": "Vị trạng nguyên sinh đúng năm vị Thái thượng hoàng đầu tiên của nhà Trần qua đời mất năm nào?",
   "answer": "1256",
   "answer_aliases": [
@@ -970,7 +970,7 @@
   "draft_id": "h059"
  },
  {
-  "id": "hard_h002",
+  "id": "3hop_h002",
   "question": "Người cùng chồng của Lý Chiêu Hoàng cho kiểm tra dân đinh tại Thanh Hóa năm 1228 qua đời thọ bao nhiêu tuổi?",
   "answer": "71 tuổi",
   "answer_aliases": [
@@ -1028,7 +1028,7 @@
   "draft_id": "h002"
  },
  {
-  "id": "hard_h003",
+  "id": "3hop_h003",
   "question": "Người em trai của mẹ vị hoàng tử được Lý Nhân Tông lập làm Hoàng thái tử khi mới lên 2 tuổi có biểu tự là gì?",
   "answer": "Quán Thế",
   "answer_aliases": [],
@@ -1084,7 +1084,7 @@
   "draft_id": "h003"
  },
  {
-  "id": "hard_h007",
+  "id": "3hop_h007",
   "question": "Mẹ nuôi của người anh được con trai thứ ba của Lê Hiến Tông chỉ định nối ngôi là ai?",
   "answer": "Kính phi Nguyễn thị",
   "answer_aliases": [
@@ -1137,7 +1137,7 @@
   "draft_id": "h007"
  },
  {
-  "id": "hard_h009",
+  "id": "3hop_h009",
   "question": "Vị thái phi làm nhiếp chính ở Đại Việt trước cuộc chiến tranh có trận đánh quyết định trên sông Như Nguyệt qua đời thọ bao nhiêu tuổi?",
   "answer": "73 tuổi",
   "answer_aliases": [
@@ -1194,7 +1194,7 @@
   "draft_id": "h009"
  },
  {
-  "id": "hard_h010",
+  "id": "3hop_h010",
   "question": "Người vợ nguyên phối của cha vị tướng đã thảo bài Dụ chư tì tướng hịch văn ở Vạn Kiếp có pháp hiệu là gì?",
   "answer": "Diệu Hương",
   "answer_aliases": [],
@@ -1244,7 +1244,7 @@
   "draft_id": "h010"
  },
  {
-  "id": "hard_h012",
+  "id": "3hop_h012",
   "question": "Vị tướng nhà Lý chỉ huy quân Đại Việt trong giai đoạn đầu của cuộc chiến tranh có trận quyết định trên sông Như Nguyệt có quê ở phường nào?",
   "answer": "Thái Hòa",
   "answer_aliases": [
@@ -1296,7 +1296,7 @@
   "draft_id": "h012"
  },
  {
-  "id": "hard_h013",
+  "id": "3hop_h013",
   "question": "Viên quận công đã giết người từng lật đổ anh họ mình là Lê Uy Mục quê ở làng nào?",
   "answer": "Thủy Chú",
   "answer_aliases": [
@@ -1353,7 +1353,7 @@
   "draft_id": "h013"
  },
  {
-  "id": "hard_h015",
+  "id": "3hop_h015",
   "question": "Cha của người có cô ruột là mẹ của vị vua đã truy phong Chu Văn An tước Văn Trinh công tên là gì?",
   "answer": "Lê Quốc Mạo",
   "answer_aliases": [],
@@ -1409,7 +1409,7 @@
   "draft_id": "h015"
  },
  {
-  "id": "hard_h032",
+  "id": "3hop_h032",
   "question": "Người em trai út của vị vua trị vì khi Đại Việt đánh Chiêm Thành các năm 1444–1446 có bao nhiêu hoàng tử?",
   "answer": "14 hoàng tử",
   "answer_aliases": [
@@ -1469,7 +1469,7 @@
   "draft_id": "h032"
  },
  {
-  "id": "hard_h033",
+  "id": "3hop_h033",
   "question": "Ông ngoại của vị vua đã mời Chu Văn An về dạy học ở Quốc Tử Giám mất khi bao nhiêu tuổi?",
   "answer": "26 tuổi",
   "answer_aliases": [
@@ -1523,7 +1523,7 @@
   "draft_id": "h033"
  },
  {
-  "id": "hard_h034",
+  "id": "3hop_h034",
   "question": "Người con trai thứ hai của chồng vị Thái hậu đã sai bắt giết Trịnh Khả cùng con trai năm 1451 mất năm nào?",
   "answer": "1476",
   "answer_aliases": [
@@ -1581,7 +1581,7 @@
   "draft_id": "h034"
  },
  {
-  "id": "hard_h035",
+  "id": "3hop_h035",
   "question": "Mẹ của vị vua đã phục chức cho viên tướng có quân tấn công đoàn tàu chở lương của quân Nguyên trong lần xâm lược thứ ba có tên húy là gì?",
   "answer": "Thiều",
   "answer_aliases": [
@@ -1634,7 +1634,7 @@
   "draft_id": "h035"
  },
  {
-  "id": "hard_h036",
+  "id": "3hop_h036",
   "question": "Mẹ của vị hoàng đế nhà Lý trị vì vào thời niên thiếu của người anh cả của Linh Từ quốc mẫu là ai?",
   "answer": "Đỗ Thuỵ Châu",
   "answer_aliases": [
@@ -1689,7 +1689,7 @@
   "draft_id": "h036"
  },
  {
-  "id": "hard_h038",
+  "id": "3hop_h038",
   "question": "Chính thất của vị thái tử được thầy học của Phạm Sư Mạnh dạy là con gái của ai?",
   "answer": "Trần Đại Niên",
   "answer_aliases": [
@@ -1742,7 +1742,7 @@
   "draft_id": "h038"
  },
  {
-  "id": "hard_h040",
+  "id": "3hop_h040",
   "question": "Vị hoàng tử mà cha của viên tướng nhà Minh treo bảng tìm con cháu nhà Trần từng phò tá là con trai thứ mấy của vua cha?",
   "answer": "con trai thứ tư",
   "answer_aliases": [
@@ -1796,7 +1796,7 @@
   "draft_id": "h040"
  },
  {
-  "id": "hard_h041",
+  "id": "3hop_h041",
   "question": "Mẹ của vị vua là em trai của người đã giết cha vua Lê Chiêu Tông có tên là gì?",
   "answer": "Nguyễn Ngọc Hoàn",
   "answer_aliases": [
@@ -1849,7 +1849,7 @@
   "draft_id": "h041"
  },
  {
-  "id": "hard_h042",
+  "id": "3hop_h042",
   "question": "Người con gái của bác của cha vua Lý Anh Tông là vợ của ai?",
   "answer": "Dương Tự Minh",
   "answer_aliases": [],
@@ -1900,7 +1900,7 @@
   "draft_id": "h042"
  },
  {
-  "id": "hard_h043",
+  "id": "3hop_h043",
   "question": "Trong hai người con lần lượt được vị vua nhận ngôi từ Trần Anh Tông năm 1314 đưa lên ngôi, người lên sau được an táng ở lăng nào?",
   "answer": "Phụ Lăng",
   "answer_aliases": [],
@@ -1951,7 +1951,7 @@
   "draft_id": "h043"
  },
  {
-  "id": "hard_h048",
+  "id": "3hop_h048",
   "question": "Vị hoàng thái hậu nhà Trần qua đời đúng năm sinh của sử gia đã dâng bộ sử 30 quyển lên vua Trần Thánh Tông năm 1272 được truy tôn hiệu gì?",
   "answer": "Thuận Từ Hoàng thái hậu",
   "answer_aliases": [],
@@ -2002,7 +2002,7 @@
   "draft_id": "h048"
  },
  {
-  "id": "hard_h049",
+  "id": "3hop_h049",
   "question": "Vào năm qua đời của viên tổng binh nhà Minh đã sai quân mở đồn điền ở Tuyên Quang, Thái Nguyên, Tam Giang năm 1410, Vương Thông đảm nhận chức gì?",
   "answer": "Đô đốc Thiêm sự",
   "answer_aliases": [
@@ -2055,7 +2055,7 @@
   "draft_id": "h049"
  },
  {
-  "id": "hard_h050",
+  "id": "3hop_h050",
   "question": "Vị công thần nhà Lê sơ mất cùng năm với người con của Hồ Quý Ly do thị thiếp họ Nguyễn sinh ra có thụy hiệu là gì?",
   "answer": "Vũ Mục",
   "answer_aliases": [],
@@ -2105,7 +2105,7 @@
   "draft_id": "h050"
  },
  {
-  "id": "hard_h052",
+  "id": "3hop_h052",
   "question": "Vị hậu phi của Trần Anh Tông mất cùng năm với vị vương nhà Trần mà bà ngoại của Quang Thục Hoàng thái hậu là hậu duệ có tôn hiệu là gì?",
   "answer": "Thuận Thánh Bảo Từ Hoàng hậu",
   "answer_aliases": [
@@ -2163,7 +2163,7 @@
   "draft_id": "h052"
  },
  {
-  "id": "hard_h053",
+  "id": "3hop_h053",
   "question": "Phi tần của Minh Thành Tổ sinh đúng năm cha của viên tướng nhà Minh bị đánh bại ở trận Bô Cô qua đời là con gái của ai?",
   "answer": "Lý Văn Mệnh",
   "answer_aliases": [
@@ -2216,7 +2216,7 @@
   "draft_id": "h053"
  },
  {
-  "id": "hard_h054",
+  "id": "3hop_h054",
   "question": "Người con trai của Thoát Hoan mất cùng năm với sử gia đã soạn bộ quốc sử theo hình thức Tư trị thông giám tên là gì?",
   "answer": "Thoát Bất Hoa",
   "answer_aliases": [],
@@ -2267,7 +2267,7 @@
   "draft_id": "h054"
  },
  {
-  "id": "hard_h055",
+  "id": "3hop_h055",
   "question": "Vị tướng nhà Trần mất cùng năm với vị vua đã sai Trần Khắc Chung sang Chiêm Thành tìm cách cứu Huyền Trân sinh năm nào?",
   "answer": "1255",
   "answer_aliases": [
@@ -2319,7 +2319,7 @@
   "draft_id": "h055"
  },
  {
-  "id": "hard_h056",
+  "id": "3hop_h056",
   "question": "Ông nội của vị quan nhà Trần sinh đúng năm mất của vị vua là cháu ngoại Trần Bình Trọng là ai?",
   "answer": "Đặng Bá Tĩnh",
   "answer_aliases": [
@@ -2372,7 +2372,7 @@
   "draft_id": "h056"
  },
  {
-  "id": "hard_h060",
+  "id": "3hop_h060",
   "question": "Người con trai của Trần Duệ Tông mất đúng năm sinh của vị tướng được Trùng Quang Đế lệnh giữ cửa Hàm Tử tên là gì?",
   "answer": "Trần Vĩ",
   "answer_aliases": [],
@@ -2424,7 +2424,7 @@
   "draft_id": "h060"
  },
  {
-  "id": "hard_h061",
+  "id": "3hop_h061",
   "question": "Viên quan nhà Trần chết đúng năm sinh của người đã hiến kế tấn công vào Nghệ An được Lê Lợi chấp thuận cuối năm 1424 được tặng chức gì sau khi mất?",
   "answer": "Thiếu bảo",
   "answer_aliases": [],
@@ -2475,7 +2475,7 @@
   "draft_id": "h061"
  },
  {
-  "id": "hard_h062",
+  "id": "3hop_h062",
   "question": "Vị hoàng hậu qua đời đúng năm sinh của vị tướng năm 1285 được Trần Hưng Đạo xin vua cho giữ Thiên Trường là vợ của vị hoàng đế nào?",
   "answer": "Lý Huệ Tông",
   "answer_aliases": [
@@ -2529,7 +2529,7 @@
   "draft_id": "h062"
  },
  {
-  "id": "hard_h063",
+  "id": "3hop_h063",
   "question": "Người cùng vị vương mà triều thần muốn lập khi Trần Dụ Tông bệnh nặng tập hợp lực lượng lật đổ Dương Nhật Lễ có tên dùng khi ngoại giao với nhà Minh là gì?",
   "answer": "Trần Thoan",
   "answer_aliases": [
@@ -2582,7 +2582,7 @@
   "draft_id": "h063"
  },
  {
-  "id": "hard_h064",
+  "id": "3hop_h064",
   "question": "Mẹ của người em lên thay ngôi Thái tử của người anh mà Nguyễn Xí góp phần phế truất quê ở làng nào?",
   "answer": "Bố Vệ",
   "answer_aliases": [
@@ -2636,7 +2636,7 @@
   "draft_id": "h064"
  },
  {
-  "id": "hard_h065",
+  "id": "3hop_h065",
   "question": "Người em của Trương Phụ sinh cùng năm với vị đại thần mà Lê Lợi lo cùng Phạm Văn Xảo 'sẽ có chí khác' được phong tước gì?",
   "answer": "Văn Yên bá",
   "answer_aliases": [
@@ -2689,7 +2689,7 @@
   "draft_id": "h065"
  },
  {
-  "id": "hard_h066",
+  "id": "3hop_h066",
   "question": "Vị vua nhà Trần mất đúng năm sinh của vị tướng được Trùng Quang Đế phong làm Thái bảo bắt đầu trị vì từ năm nào?",
   "answer": "1372",
   "answer_aliases": [
