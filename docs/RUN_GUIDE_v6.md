@@ -45,6 +45,8 @@ vnhistory split: dev = questions 0–49, test = questions 50–165 (`start=50, t
 | Errors | `errors/` (`error_analysis.py`) |
 | Retrieval checks | `retrieval_check/` (`tools/retrieval_fingerprint.py`) |
 
+Thinking fields of a result summary: `thinking_requested` is what the run asked the gateway for (`off` = `thinking: disabled`; older files call it `thinking`). It is a request, not a guarantee: the new model still reasons in hidden tokens, billed as output. `thinking_tokens` is the count the gateway reports (null if it reports none); `thinking_tokens_est` = output tokens minus len(returned text) / 3.5 per call, summed; `thinking_share_est` = that estimate / all output tokens.
+
 Never write into a shared folder (for example `Hung_shared/T2RAG_outputs`): copy from it, write to your own Drive.
 
 ## 5. Rescore, tables, analysis (free)

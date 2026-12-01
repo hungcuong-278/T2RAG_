@@ -282,7 +282,10 @@ class TestRunColabV6(unittest.TestCase):
             del os.environ["T2RAG_THINKING"]
         s = data["summary"]
         self.assertRegex(s["run_started"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
-        self.assertEqual(s["thinking"], "off")
+        self.assertEqual(s["thinking_requested"], "off")
+        self.assertNotIn("thinking", s)
+        for k in ("thinking_tokens", "thinking_tokens_est", "thinking_share_est"):
+            self.assertIn(k, s)
         import run_colab
         self.assertIsNone(run_colab.proxy_thinking("https://generativelanguage.googleapis.com/v1beta/openai/"))
 

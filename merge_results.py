@@ -112,10 +112,24 @@ def merge(datas, run_name=None):
         "total_llm": sum_dicts(d["summary"].get("total_llm") for d in datas),
         "plus_totals": ({k: sum(r.get(k) or 0 for r in records) for k in PLUS_KEYS}
                         if first.get("plus_totals") is not None else None),
+        "thinking_tokens": (sum(d["summary"]["thinking_tokens"] for d in datas
+                                if isinstance(d["summary"].get("thinking_tokens"), (int, float)))
+                            if any(isinstance(d["summary"].get("thinking_tokens"), (int, float)) for d in datas)
+                            else None),
+        "thinking_tokens_est": (sum(d["summary"].get("thinking_tokens_est") or 0 for d in datas)
+                                if any("thinking_tokens_est" in d["summary"] for d in datas) else None),
+        "avg_thinking_tokens_est": (mean("thinking_tokens_est", 1) if any("thinking_tokens_est" in r for r in records)
+                                    else weighted("avg_thinking_tokens_est")),
         "max_completion_tokens": max((d["summary"].get("max_completion_tokens") or 0) for d in datas),
         "n_long_calls": sum((d["summary"].get("n_long_calls") or 0) for d in datas),
         "merged_from": [d["summary"].get("run_name") for d in datas],
     })
+    tot = summary.get("total_llm") or {}
+    summary["thinking_share_est"] = (round(summary["thinking_tokens_est"] / tot["completion_tokens"], 4)
+                                     if summary.get("thinking_tokens_est") is not None and tot.get("completion_tokens")
+                                     else None)
+    if "thinking" in first and "thinking_requested" not in first:  # files from before the rename
+        summary["thinking_requested"] = first["thinking"]
     return {"summary": summary, "records": records}
 
 
