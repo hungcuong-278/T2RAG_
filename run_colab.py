@@ -310,14 +310,31 @@ def install_rate_limiter(min_interval):
     Completions.create = throttled
 
 
+CHARS_PER_TOKEN = 3.5  # rough size of one output token of the returned text (Vietnamese and English)
+
+
+def thinking_estimate(completion_tokens, text):
+    """Hidden-reasoning tokens estimated from one call: billed output tokens minus the tokens of the
+    returned text (len(text) / CHARS_PER_TOKEN), never below 0. Used only when the endpoint does
+    not report reasoning tokens itself."""
+    visible = len(text or "") / CHARS_PER_TOKEN
+    return max(0, int(round((completion_tokens or 0) - visible)))
+
+
 class LLMCounter:
     """Wraps llm_model.infer to count calls, cache hits and tokens, and keeps every call's
     [prompt_tokens, completion_tokens, cache_hit]. A call whose output is longer than
-    `warn_tokens` is reported at once (the model may be stuck in a long hidden reasoning)."""
+    `warn_tokens` is reported at once (the model may be stuck in a long hidden reasoning).
+
+    Thinking tokens: `thinking_tokens` sums the counts the endpoint reports (metadata
+    "reasoning_tokens"; None when no call reported one), `thinking_tokens_est` sums
+    thinking_estimate() over all calls, so old caches and gateways without the field still get
+    a number. Both include cache hits, like completion_tokens."""
 
     def __init__(self, llm_model, warn_tokens=20000):
         self.reset()
-        self.total = {"llm_calls": 0, "cache_hits": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        self.total = {"llm_calls": 0, "cache_hits": 0, "prompt_tokens": 0, "completion_tokens": 0,
+                      "thinking_tokens": None, "thinking_tokens_est": 0}
         self.max_completion_tokens = 0
         self.long_calls = 0
         original = llm_model.infer
@@ -333,6 +350,13 @@ class LLMCounter:
             for k, v in add.items():
                 counter.current[k] += v
                 counter.total[k] += v
+            text = result[0] if isinstance(result, tuple) and result and isinstance(result[0], str) else ""
+            est = thinking_estimate(add["completion_tokens"], text)
+            reported = (meta or {}).get("reasoning_tokens")
+            for bucket in (counter.current, counter.total):
+                bucket["thinking_tokens_est"] += est
+                if reported is not None:
+                    bucket["thinking_tokens"] = (bucket["thinking_tokens"] or 0) + int(reported)
             counter.calls.append([add["prompt_tokens"], add["completion_tokens"], hit])
             counter.max_completion_tokens = max(counter.max_completion_tokens, add["completion_tokens"])
             if warn_tokens and add["completion_tokens"] > warn_tokens:
@@ -344,7 +368,8 @@ class LLMCounter:
         llm_model.infer = counted_infer
 
     def reset(self):
-        self.current = {"llm_calls": 0, "cache_hits": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        self.current = {"llm_calls": 0, "cache_hits": 0, "prompt_tokens": 0, "completion_tokens": 0,
+                        "thinking_tokens": None, "thinking_tokens_est": 0}
         self.calls = []
 
     def snapshot(self):
@@ -701,7 +726,9 @@ def main():
     summary = {
         "run_name": run_name, "dataset": dataset, "corpus": corpus_name, "method": method_label, "base_method": args.method,
         "fixes": fixes, "tag": args.tag, "lang": lang, "llm": args.llm_name, "start": args.start,
-        "run_started": run_started, "thinking": thinking,
+        # what was asked of the endpoint (gw_proxy --thinking off sends thinking=disabled); the model may
+        # still reason in hidden tokens, see thinking_tokens / thinking_tokens_est below
+        "run_started": run_started, "thinking_requested": thinking,
         "embedding": args.embedding_name, "num_questions": len(queries), "qids": args.qids or None,
         "qa_top_k": args.qa_top_k, "max_qa_steps": args.max_qa_steps,
         "answer_format": args.answer_format, "llm_cache": shared_cache,
@@ -730,6 +757,11 @@ def main():
                                    "s5_extracted", "s5_reasked", "g_round", "g_reanswer", "g_answer_changed",
                                    "g_passages", "g_resolved")}
                         if args.method == "trag_plus" else None),
+        "thinking_tokens": counter.total["thinking_tokens"] if counter else None,
+        "thinking_tokens_est": counter.total["thinking_tokens_est"] if counter else None,
+        "thinking_share_est": (round(counter.total["thinking_tokens_est"] / counter.total["completion_tokens"], 4)
+                               if counter and counter.total["completion_tokens"] else None),
+        "avg_thinking_tokens_est": avg("thinking_tokens_est", 1),
         "max_completion_tokens": counter.max_completion_tokens if counter else None,
         "n_long_calls": counter.long_calls if counter else None,
         "trace_dir": getattr(rag, "intermediate_results_dir", None),
@@ -741,6 +773,7 @@ def main():
         summary["avg_llm_calls"] = round(counter.total["llm_calls"] / len(queries), 2)
         summary["avg_prompt_tokens"] = round(counter.total["prompt_tokens"] / len(queries), 1)
         summary["avg_completion_tokens"] = round(counter.total["completion_tokens"] / len(queries), 1)
+        summary["avg_thinking_tokens_est"] = round(counter.total["thinking_tokens_est"] / len(queries), 1)
 
     os.makedirs("outputs/results", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:

@@ -132,6 +132,20 @@ patch("src/llm/openai_gpt.py",
       "http_client=client, max_retries=self.max_retries)",
       "http_client=client, max_retries=2)")
 
+print("Keeping reasoning-token counts in the LLM cache metadata...")
+# The gateway proxy passes usage.completion_tokens_details.reasoning_tokens when the gateway reports it;
+# the repo keeps only prompt/completion tokens and finish_reason. Absent field = nothing is stored.
+patch("src/llm/openai_gpt.py",
+      '            "finish_reason": response.choices[0].finish_reason,\n        }\n\n        return response_message, metadata',
+      '            "finish_reason": response.choices[0].finish_reason,\n        }\n'
+      '        _details = getattr(response.usage, "completion_tokens_details", None)  # colab patch: reasoning tokens\n'
+      '        _reasoning = (_details.get("reasoning_tokens") if isinstance(_details, dict)\n'
+      '                      else getattr(_details, "reasoning_tokens", None))\n'
+      '        if _reasoning is not None:\n'
+      '            metadata["reasoning_tokens"] = int(_reasoning)\n'
+      '\n        return response_message, metadata',
+      marker="# colab patch: reasoning tokens")
+
 print("Vietnamese support (only active when T2RAG_LANG=vi; English runs are unchanged)...")
 # EM/F1: the repo drops "a/an/the" (but "an" is a Vietnamese syllable: Tràng An, Lê Văn An),
 # removes only ASCII punctuation and does not NFC-normalise.

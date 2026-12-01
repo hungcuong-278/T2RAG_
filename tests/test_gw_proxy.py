@@ -82,15 +82,17 @@ class TestUsageCounters(unittest.TestCase):
         up = upstream(FakeClient([], out=50, details={"thinking_tokens": 7}), deadline=5)
         self.call(up)
         self.assertEqual(up.usage["thinking_tokens"], 7)
+        self.assertEqual(up.usage["reasoning_calls"], 1)
 
     def test_no_details_counts_zero(self):
         up = upstream(FakeClient([], out=50), deadline=5)
         self.call(up)
         self.assertEqual(up.usage["thinking_tokens"], 0)
+        self.assertEqual(up.usage["reasoning_calls"], 0)
 
     def test_over_warn_is_counted_and_reply_kept(self):
         up = upstream(FakeClient([], out=9000), deadline=5, warn_tokens=8000)
-        text, _, out, _ = up.chat({"model": "m", "messages": []})
+        text, _, out, _, _ = up.chat({"model": "m", "messages": []})
         self.assertEqual((text, out), ("ok", 9000))
         self.assertEqual(up.usage["over_warn"], 1)
 

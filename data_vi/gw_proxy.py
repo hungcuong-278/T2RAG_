@@ -24,10 +24,14 @@ running (time waiting for a free worker does not count): past it the proxy stops
 
 --thinking off (default) sends thinking={"type": "disabled"}. From 2026-11-18 evening the gateway's
 gemini-3.8-flash thinks by default (hidden reasoning tokens, billed as output); all results before that
-were produced without thinking, so it is switched off to keep runs comparable.
+were produced without thinking, so it is switched off to keep runs comparable. This is only a request:
+the model may still reason in hidden tokens (output_tokens can be far larger than the returned text).
 
-/v1/usage also reports thinking_tokens (usage.output_tokens_details.thinking_tokens, already part of
-"out") and over_warn, the number of calls whose output exceeded --warn_tokens (each one is logged).
+Reasoning tokens: if the gateway's reply reports them (a usage field whose name contains "reason",
+"thought" or "thinking", e.g. usage.output_tokens_details.thinking_tokens), the count is passed on as
+usage.completion_tokens_details.reasoning_tokens and summed in /v1/usage ("thinking_tokens", with
+"reasoning_calls" = calls that reported a count). Nothing is estimated here.
+/v1/usage also reports over_warn, the number of calls whose output exceeded --warn_tokens (each is logged).
 """
 import argparse
 import collections
@@ -42,14 +46,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from anthropic import Anthropic
 
 GATEWAY = "https://1gw.gwai.cloud"
-
-
-def thinking_tokens(usage):
-    """Hidden reasoning tokens of one reply, 0 when the gateway does not report them."""
-    details = getattr(usage, "output_tokens_details", None)
-    if isinstance(details, dict):
-        return details.get("thinking_tokens") or 0
-    return getattr(details, "thinking_tokens", 0) or 0
 
 
 def load_keys():
@@ -69,7 +65,7 @@ class Upstream:
         self.warn_tokens = warn_tokens
         self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
         self.usage = {"calls": 0, "errors": 0, "in": 0, "out": 0, "abandoned": 0,
-                      "thinking_tokens": 0, "over_warn": 0}
+                      "thinking_tokens": 0, "reasoning_calls": 0, "over_warn": 0}
         self.error_kinds = collections.Counter()
 
     def client(self):
@@ -128,18 +124,21 @@ class Upstream:
                 if not text:
                     raise RuntimeError("empty response from the gateway")
                 u = resp.usage
-                out, think = u.output_tokens or 0, thinking_tokens(u)
+                reasoning = reported_reasoning_tokens(u)
+                out = u.output_tokens or 0
                 with self.lock:
                     self.usage["calls"] += 1
                     self.usage["in"] += u.input_tokens or 0
                     self.usage["out"] += out
-                    self.usage["thinking_tokens"] += think
+                    if reasoning is not None:
+                        self.usage["thinking_tokens"] += reasoning
+                        self.usage["reasoning_calls"] += 1
                     if self.warn_tokens and out > self.warn_tokens:
                         self.usage["over_warn"] += 1
                 if self.warn_tokens and out > self.warn_tokens:
                     print(f"[gw_proxy] {time.strftime('%H:%M:%S')} warning: {out} output tokens "
-                          f"({think} thinking) > --warn_tokens {self.warn_tokens}", flush=True)
-                return text, u.input_tokens or 0, u.output_tokens or 0, resp.stop_reason
+                          f"(thinking {reasoning}) > --warn_tokens {self.warn_tokens}", flush=True)
+                return text, u.input_tokens or 0, out, resp.stop_reason, reasoning
             except Exception as err:  # gateway errors: cost limit, overload, empty reply, timeout
                 status = getattr(err, "status_code", None)
                 msg = " ".join(str(getattr(err, "body", "") or err).split())
@@ -162,6 +161,35 @@ class Upstream:
                 if attempt < self.retries:
                     time.sleep(2 * 2 ** attempt)
         raise RuntimeError("gateway call failed after retries")
+
+
+REASONING_KEYS = ("reason", "thought", "thinking")
+
+
+def reported_reasoning_tokens(usage):
+    """Reasoning-token count reported by the gateway in the usage object, or None if it reports none.
+
+    Looks at the usage fields (attributes and pydantic extras) and one level of nested details,
+    e.g. usage.output_tokens_details.reasoning_tokens or usage.thoughts_token_count."""
+    def fields(obj):
+        if obj is None:
+            return {}
+        if isinstance(obj, dict):
+            return obj
+        out = dict(getattr(obj, "model_extra", None) or {})
+        out.update({k: v for k, v in vars(obj).items() if not k.startswith("_")} if hasattr(obj, "__dict__") else {})
+        return out
+
+    top = fields(usage)
+    for name, value in top.items():
+        if any(k in name.lower() for k in REASONING_KEYS) and isinstance(value, (int, float)) and not isinstance(value, bool):
+            return int(value)
+    for value in top.values():
+        if not isinstance(value, (int, float, str, bool, list, type(None))):
+            for name, v in fields(value).items():
+                if any(k in name.lower() for k in REASONING_KEYS) and isinstance(v, (int, float)) and not isinstance(v, bool):
+                    return int(v)
+    return None
 
 
 def make_handler(up, model_name):
@@ -187,7 +215,8 @@ def make_handler(up, model_name):
                 self.send_json(200, {"object": "list", "data": [{"id": model_name, "object": "model"}]})
             elif self.path.rstrip("/").endswith("/usage"):
                 self.send_json(200, {**up.usage, "error_kinds": dict(up.error_kinds), "thinking": up.thinking,
-                                     "deadline": up.deadline, "warn_tokens": up.warn_tokens})
+                                     "thinking_requested": up.thinking, "deadline": up.deadline,
+                                     "warn_tokens": up.warn_tokens})
             else:
                 self.send_json(404, {"error": {"message": "not found"}})
 
@@ -203,13 +232,14 @@ def make_handler(up, model_name):
                 return self.send_json(code, {"error": {"message": str(err)[:500], "type": "gateway_error"}})
             choices = [{"index": k, "message": {"role": "assistant", "content": t},
                         "finish_reason": "length" if stop == "max_tokens" else "stop"}
-                       for k, (t, _, _, stop) in enumerate(outs)]
+                       for k, (t, _, _, stop, _) in enumerate(outs)]
             t_in, t_out = sum(o[1] for o in outs), sum(o[2] for o in outs)
+            usage = {"prompt_tokens": t_in, "completion_tokens": t_out, "total_tokens": t_in + t_out}
+            if any(o[4] is not None for o in outs):  # only when the gateway reported it
+                usage["completion_tokens_details"] = {"reasoning_tokens": sum(o[4] or 0 for o in outs)}
             self.send_json(200, {"id": f"chatcmpl-{int(time.time() * 1000)}", "object": "chat.completion",
                                  "created": int(time.time()), "model": body.get("model", model_name),
-                                 "choices": choices,
-                                 "usage": {"prompt_tokens": t_in, "completion_tokens": t_out,
-                                           "total_tokens": t_in + t_out}})
+                                 "choices": choices, "usage": usage})
     return Handler
 
 
