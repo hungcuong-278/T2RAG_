@@ -14,8 +14,9 @@ import gw_proxy  # noqa: E402
 
 
 class FakeClient:
-    def __init__(self, delays, release=None):
+    def __init__(self, delays, release=None, out=1, details=None):
         self.delays, self.release = list(delays), release
+        self.out, self.details = out, details
         self.messages = self
 
     def create(self, **kwargs):
@@ -25,11 +26,12 @@ class FakeClient:
         else:
             time.sleep(d)
         return types.SimpleNamespace(content=[types.SimpleNamespace(text="ok")], stop_reason="end_turn",
-                                     usage=types.SimpleNamespace(input_tokens=1, output_tokens=1))
+                                     usage=types.SimpleNamespace(input_tokens=1, output_tokens=self.out,
+                                                                 output_tokens_details=self.details))
 
 
-def upstream(client, deadline, workers=1, retries=0):
-    up = gw_proxy.Upstream(["k"], 10, 5, retries, deadline=deadline, workers=workers)
+def upstream(client, deadline, workers=1, retries=0, warn_tokens=0):
+    up = gw_proxy.Upstream(["k"], 10, 5, retries, deadline=deadline, workers=workers, warn_tokens=warn_tokens)
     up.client = lambda: (0, client)
     return up
 
@@ -63,6 +65,39 @@ class TestDeadline(unittest.TestCase):
         import argparse  # noqa: F401
         src = open(gw_proxy.__file__, encoding="utf-8").read()
         self.assertIn('ap.add_argument("--deadline", type=float, default=300', src)
+
+
+class TestUsageCounters(unittest.TestCase):
+    def call(self, up, k=1):
+        for _ in range(k):
+            up.chat({"model": "m", "messages": [{"role": "user", "content": "hi"}]})
+
+    def test_thinking_tokens_are_summed(self):
+        up = upstream(FakeClient([], out=50, details=types.SimpleNamespace(thinking_tokens=30)), deadline=5)
+        self.call(up, 2)
+        self.assertEqual(up.usage["out"], 100)
+        self.assertEqual(up.usage["thinking_tokens"], 60)
+
+    def test_thinking_tokens_from_a_dict(self):
+        up = upstream(FakeClient([], out=50, details={"thinking_tokens": 7}), deadline=5)
+        self.call(up)
+        self.assertEqual(up.usage["thinking_tokens"], 7)
+
+    def test_no_details_counts_zero(self):
+        up = upstream(FakeClient([], out=50), deadline=5)
+        self.call(up)
+        self.assertEqual(up.usage["thinking_tokens"], 0)
+
+    def test_over_warn_is_counted_and_reply_kept(self):
+        up = upstream(FakeClient([], out=9000), deadline=5, warn_tokens=8000)
+        text, _, out, _ = up.chat({"model": "m", "messages": []})
+        self.assertEqual((text, out), ("ok", 9000))
+        self.assertEqual(up.usage["over_warn"], 1)
+
+    def test_warn_off_counts_nothing(self):
+        up = upstream(FakeClient([], out=9000), deadline=5, warn_tokens=0)
+        self.call(up)
+        self.assertEqual(up.usage["over_warn"], 0)
 
 
 if __name__ == "__main__":

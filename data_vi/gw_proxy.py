@@ -25,6 +25,9 @@ running (time waiting for a free worker does not count): past it the proxy stops
 --thinking off (default) sends thinking={"type": "disabled"}. From 2026-11-18 evening the gateway's
 gemini-3.8-flash thinks by default (hidden reasoning tokens, billed as output); all results before that
 were produced without thinking, so it is switched off to keep runs comparable.
+
+/v1/usage also reports thinking_tokens (usage.output_tokens_details.thinking_tokens, already part of
+"out") and over_warn, the number of calls whose output exceeded --warn_tokens (each one is logged).
 """
 import argparse
 import collections
@@ -41,21 +44,32 @@ from anthropic import Anthropic
 GATEWAY = "https://1gw.gwai.cloud"
 
 
+def thinking_tokens(usage):
+    """Hidden reasoning tokens of one reply, 0 when the gateway does not report them."""
+    details = getattr(usage, "output_tokens_details", None)
+    if isinstance(details, dict):
+        return details.get("thinking_tokens") or 0
+    return getattr(details, "thinking_tokens", 0) or 0
+
+
 def load_keys():
     names = sorted(n for n in os.environ if n.startswith("GWAI_API_KEY") and os.environ[n].strip())
     return [os.environ[n].strip() for n in names]
 
 
 class Upstream:
-    def __init__(self, keys, max_tokens, timeout, retries, deadline=None, thinking="off", workers=64):
+    def __init__(self, keys, max_tokens, timeout, retries, deadline=None, thinking="off", workers=64,
+                 warn_tokens=0):
         if not keys:
             sys.exit("No GWAI_API_KEY* variable set")
         self.keys, self.i, self.lock = keys, 0, threading.Lock()
         self.max_tokens, self.timeout, self.retries = max_tokens, timeout, retries
         self.deadline = deadline or timeout
         self.thinking = thinking
+        self.warn_tokens = warn_tokens
         self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
-        self.usage = {"calls": 0, "errors": 0, "in": 0, "out": 0, "abandoned": 0}
+        self.usage = {"calls": 0, "errors": 0, "in": 0, "out": 0, "abandoned": 0,
+                      "thinking_tokens": 0, "over_warn": 0}
         self.error_kinds = collections.Counter()
 
     def client(self):
@@ -114,10 +128,17 @@ class Upstream:
                 if not text:
                     raise RuntimeError("empty response from the gateway")
                 u = resp.usage
+                out, think = u.output_tokens or 0, thinking_tokens(u)
                 with self.lock:
                     self.usage["calls"] += 1
                     self.usage["in"] += u.input_tokens or 0
-                    self.usage["out"] += u.output_tokens or 0
+                    self.usage["out"] += out
+                    self.usage["thinking_tokens"] += think
+                    if self.warn_tokens and out > self.warn_tokens:
+                        self.usage["over_warn"] += 1
+                if self.warn_tokens and out > self.warn_tokens:
+                    print(f"[gw_proxy] {time.strftime('%H:%M:%S')} warning: {out} output tokens "
+                          f"({think} thinking) > --warn_tokens {self.warn_tokens}", flush=True)
                 return text, u.input_tokens or 0, u.output_tokens or 0, resp.stop_reason
             except Exception as err:  # gateway errors: cost limit, overload, empty reply, timeout
                 status = getattr(err, "status_code", None)
@@ -166,7 +187,7 @@ def make_handler(up, model_name):
                 self.send_json(200, {"object": "list", "data": [{"id": model_name, "object": "model"}]})
             elif self.path.rstrip("/").endswith("/usage"):
                 self.send_json(200, {**up.usage, "error_kinds": dict(up.error_kinds), "thinking": up.thinking,
-                                     "deadline": up.deadline})
+                                     "deadline": up.deadline, "warn_tokens": up.warn_tokens})
             else:
                 self.send_json(404, {"error": {"message": "not found"}})
 
@@ -205,9 +226,12 @@ def main():
     ap.add_argument("--thinking", choices=["off", "default"], default="off",
                     help="off: ask the gateway for no hidden reasoning (as in all runs before 2026-11-18 evening); "
                          "default: send nothing and let the gateway decide")
+    ap.add_argument("--warn_tokens", type=int, default=8000,
+                    help="Log and count calls whose output tokens exceed this (0 = off); nothing is cut")
     args = ap.parse_args()
     keys = load_keys()
-    up = Upstream(keys, args.max_tokens, args.timeout, args.retries, args.deadline, args.thinking)
+    up = Upstream(keys, args.max_tokens, args.timeout, args.retries, args.deadline, args.thinking,
+                  warn_tokens=args.warn_tokens)
     print(f"[gw_proxy] {len(keys)} key(s); thinking={args.thinking}; listening on http://localhost:{args.port}/v1", flush=True)
     ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(up, args.model)).serve_forever()
 
