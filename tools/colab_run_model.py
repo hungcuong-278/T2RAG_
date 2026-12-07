@@ -6,7 +6,10 @@ Use in a Colab cell with a GPU runtime (T4):
 
 Settings come from environment variables (defaults in brackets):
     RUN_MODEL [gemini-4-hydrogen], RUN_TAG [hard56_hy1], RUN_CACHE [hy1],
-    PRICE_IN / PRICE_OUT [1.0 / 5.0 USD per 1M tokens], BUDGET [15 USD: stop before a new batch above it]
+    PRICE_IN / PRICE_OUT [1.0 / 5.0 USD per 1M tokens], BUDGET [15 USD: stop before a new batch above it],
+    RUN_METHODS [all six; or a comma list of trag, plus, plus_g, standard, hippo, nor],
+    RUN_EXTRA [extra run_colab.py flags for every method, e.g. "--answer_format short"],
+    RUN_COMPARE [hard56_h1 on gemini-3.8-flash; or "<model>:<tag>" of the run to compare with]
 Every batch is backed up to MyDrive/T2RAG_outputs, so running the cell again skips finished batches.
 At the end it prints EM per method next to the gemini-3.8-flash run (tag hard56_h1), if that run is on Drive.
 """
@@ -28,9 +31,12 @@ PRICE_OUT = float(os.environ.get("PRICE_OUT", "5.0"))
 BUDGET = float(os.environ.get("BUDGET", "15"))
 BRANCH = os.environ.get("TEAM_BRANCH", "exp/model-hydrogen")
 DATASET, TOTAL = "vnhistory_hard", 56
-EXTRA = f"--corpus_from vnhistory --cache_tag {CACHE}"
-PLAN = [("trag", ""), ("trag_plus", "--fixes b,s1,s2,s3,s4"), ("trag_plus", "--fixes b,s1,s2,s3,s4,g"),
-        ("standard", ""), ("hippo", ""), ("nor", "")]
+EXTRA = f"--corpus_from vnhistory --cache_tag {CACHE} " + os.environ.get("RUN_EXTRA", "")
+ALL = {"trag": ("trag", ""), "plus": ("trag_plus", "--fixes b,s1,s2,s3,s4"),
+       "plus_g": ("trag_plus", "--fixes b,s1,s2,s3,s4,g"), "standard": ("standard", ""), "hippo": ("hippo", ""),
+       "nor": ("nor", "")}
+PLAN = [ALL[k.strip()] for k in os.environ.get("RUN_METHODS", ",".join(ALL)).split(",") if k.strip()]
+CMP_MODEL, CMP_TAG = os.environ.get("RUN_COMPARE", "gemini-3.8-flash:hard56_h1").split(":")
 ROOT, DRIVE_OUT = "/content/T2RAG", "/content/drive/MyDrive/T2RAG_outputs"
 LABEL = MODEL.replace("/", "-").replace(":", "-")
 
@@ -160,11 +166,11 @@ def run_batches(method, extra, size=10):
 
 results = [run_batches(m, x) for m, x in PLAN]
 
-# ---------------------------------------------------------------- comparison with gemini-3.8-flash
-print(f"\n[{now()}] EM on {DATASET} ({TOTAL} q): {MODEL} vs gemini-3.8-flash (hard56_h1)")
+# ---------------------------------------------------------------- comparison with an earlier run
+print(f"\n[{now()}] EM on {DATASET} ({TOTAL} q): {MODEL} {TAG} vs {CMP_MODEL} {CMP_TAG}")
 for label, out in results:
     new = json.load(open(os.path.join(ROOT, out)))["summary"]
-    old_path = os.path.join(ROOT, f"outputs/results/{DATASET}_{label}_gemini-3.8-flash_hard56_h1.json")
+    old_path = os.path.join(ROOT, f"outputs/results/{DATASET}_{label}_{CMP_MODEL}_{CMP_TAG}.json")
     old = json.load(open(old_path))["summary"] if os.path.exists(old_path) else {}
-    print(f"  {label:32s} {MODEL}: {new.get('ExactMatch')}   3.8-flash: {old.get('ExactMatch')}")
+    print(f"  {label:32s} new: {new.get('ExactMatch')}   earlier: {old.get('ExactMatch')}")
 print(f"session usage: {usage()}")
