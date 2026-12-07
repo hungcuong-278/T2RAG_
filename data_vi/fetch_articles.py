@@ -24,7 +24,8 @@ import requests
 
 API = "https://vi.wikipedia.org/w/api.php"
 WORK = os.path.join("data_vi", "work")
-USER_AGENT = "T2RAG-vnhistory/0.1 (student research project on Vietnamese history QA; python-requests)"
+USER_AGENT = ("T2RAG-vnhistory/0.2 (https://github.com/hungcuong-278/T2RAG_; "
+              "student research project on Vietnamese history QA) python-requests")
 
 
 def nfc(text):
@@ -51,7 +52,7 @@ def slug(title):
 class Api:
     """Small MediaWiki client with polite pacing and retries."""
 
-    def __init__(self, sleep=0.2, max_tries=6):
+    def __init__(self, sleep=0.2, max_tries=8):
         self.session = requests.Session()
         self.session.headers["User-Agent"] = USER_AGENT
         self.sleep = sleep
@@ -65,6 +66,8 @@ class Api:
                 resp = self.session.get(API, params=params, timeout=30)
                 self.calls += 1
                 if resp.status_code == 429 or resp.status_code >= 500:
+                    retry_after = resp.headers.get("Retry-After", "")
+                    self.retry_after = int(retry_after) if retry_after.isdigit() else 0
                     raise RuntimeError(f"HTTP {resp.status_code}")
                 data = resp.json()
                 if "error" in data:
@@ -74,7 +77,9 @@ class Api:
                 time.sleep(self.sleep)
                 return data
             except (requests.RequestException, RuntimeError, ValueError) as err:
-                wait = min(60, 2 ** (attempt + 1))
+                # rate limited: wait at least what the server asks, and back off up to 5 minutes
+                wait = max(getattr(self, "retry_after", 0), min(300, 15 * 2 ** attempt))
+                self.retry_after = 0
                 print(f"  retry {attempt + 1}/{self.max_tries} in {wait}s ({err})", flush=True)
                 time.sleep(wait)
         sys.exit("Wikipedia API keeps failing; try again later.")
@@ -149,8 +154,17 @@ def cmd_probe(args):
             pages[r["title"]] = r
     print(f"{len(pages)} distinct pages. Collecting links and aliases...", flush=True)
     links, aliases = {}, {}
+    os.makedirs(args.work, exist_ok=True)
+    cache_path = os.path.join(args.work, "probe_links_cache.json")  # lets a stopped probe resume
+    cache = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
     for i, (title, r) in enumerate(pages.items(), 1):
-        links[title], aliases[title] = links_and_aliases(api, r["pageid"])
+        key = str(r["pageid"])
+        if key not in cache:
+            got_links, got_aliases = links_and_aliases(api, r["pageid"])
+            cache[key] = [sorted(got_links), sorted(got_aliases)]
+            with open(cache_path, "w", encoding="utf-8") as f:
+                json.dump(cache, f, ensure_ascii=False)
+        links[title], aliases[title] = set(cache[key][0]), set(cache[key][1])
         if i % 20 == 0 or i == len(pages):
             print(f"  {i}/{len(pages)} pages, {api.calls} API calls", flush=True)
 
@@ -264,12 +278,12 @@ def main():
                    help="One or more title files; titles of all files count as the set for in-set links")
     p.add_argument("--min_bytes", type=int, default=8000, help="Flag articles shorter than this (wikitext bytes)")
     p.add_argument("--min_links", type=int, default=3, help="Flag articles linked to fewer in-set articles")
-    p.add_argument("--sleep", type=float, default=0.2)
+    p.add_argument("--sleep", type=float, default=1.0, help="Seconds between API calls")
     p.add_argument("--work", default=WORK, help="Output folder (use a new one to keep the files of an earlier probe)")
     d = sub.add_parser("download")
     d.add_argument("--articles", default=os.path.join("data_vi", "articles.txt"))
     d.add_argument("--force", action="store_true", help="Download again even if the file exists")
-    d.add_argument("--sleep", type=float, default=0.5)
+    d.add_argument("--sleep", type=float, default=1.0, help="Seconds between API calls")
     d.add_argument("--work", default=WORK, help="Raw extracts go to <work>/raw")
     args = ap.parse_args()
     cmd_probe(args) if args.cmd == "probe" else cmd_download(args)
