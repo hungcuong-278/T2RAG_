@@ -61,7 +61,7 @@ class Tee:
 CORPUS_PATH = os.path.join("reproduce", "dataset", "vnhistory_corpus.json")
 OUT_PATH = os.path.join("outputs", "vnhistory_univ", "openie_results_ner.json")
 CACHE_ROOT = os.path.join("data_vi", "cache", "openie")
-ENV_FILE = ".env"   # project-root secrets file (never commit it)
+ENV_FILE = os.environ.get("T2RAG_ENV_FILE", ".env")   # secrets file (never commit it); T2RAG_ENV_FILE overrides
 PILOT_IDS = os.path.join("data_vi", "work", "openie_pilot_ids.txt")
 META_PATH = os.path.join("data_vi", "work", "chunks_meta.jsonl")
 GOOGLE_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -75,13 +75,22 @@ def nfc(text):
 
 
 def load_corpus():
-    corpus = json.load(open(CORPUS_PATH, encoding="utf-8"))
-    meta = [json.loads(l) for l in open(META_PATH, encoding="utf-8")]
+    """Corpus chunks with short ids c0000.. in corpus order; the section comes from META_PATH when it has it."""
+    with open(CORPUS_PATH, encoding="utf-8") as f:
+        corpus = json.load(f)
+    sections = {}
+    if os.path.exists(META_PATH):
+        with open(META_PATH, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    m = json.loads(line)
+                    sections[m["short_id"]] = m.get("section", "")
     chunks = []
-    for c, m in zip(corpus, meta):
+    for i, c in enumerate(corpus):
         passage = c["title"] + "\n" + c["text"]
-        chunks.append({"short_id": m["short_id"], "title": c["title"], "text": c["text"], "passage": passage,
-                       "idx": "chunk-" + hashlib.md5(passage.encode()).hexdigest(), "section": m["section"]})
+        sid = f"c{i:04d}"
+        chunks.append({"short_id": sid, "title": c["title"], "text": c["text"], "passage": passage,
+                       "idx": "chunk-" + hashlib.md5(passage.encode()).hexdigest(), "section": sections.get(sid, "")})
     return chunks
 
 
@@ -471,6 +480,8 @@ def cmd_run(args):
     elif args.ids:
         wanted = set(args.ids)
         todo = [c for c in chunks if c["short_id"] in wanted]
+    elif args.from_index is not None:
+        todo = chunks[args.from_index:]  # e.g. only the passages appended to a corpus extension
     elif args.sample:
         # Random chunks outside the pilot set, fixed by --seed (used for repeat-extraction checks)
         pilot = set(open(PILOT_IDS, encoding="utf-8").read().split()) if os.path.exists(PILOT_IDS) else set()
@@ -633,6 +644,14 @@ def cmd_check(args):
 def cmd_build(args):
     chunks = load_corpus()
     cached = load_cached(chunks)
+    base = {}
+    if args.base_openie:
+        with open(args.base_openie, encoding="utf-8") as f:
+            for d in json.load(f)["docs"]:
+                base[d["passage"]] = {"entities": d["extracted_entities"], "triples": d["extracted_triples"]}
+        cached = {c["short_id"]: base[c["passage"]] if c["passage"] in base else cached.get(c["short_id"])
+                  for c in chunks if c["passage"] in base or c["short_id"] in cached}
+        print(f"{sum(c['passage'] in base for c in chunks)} passages copied from {args.base_openie}")
     missing = [c["short_id"] for c in chunks if c["short_id"] not in cached]
     if missing and not args.allow_missing:
         raise SystemExit(f"{len(missing)} chunks have no OpenIE result yet (e.g. {missing[:5]}). "
@@ -676,6 +695,7 @@ def load_config():
 
 
 def main():
+    global CORPUS_PATH, META_PATH
     if len(sys.argv) > 1 and sys.argv[1] in ("run", "check", "build"):
         log_path = os.path.join(LOG_DIR, f"openie_{sys.argv[1]}_{time.strftime('%Y%m%d_%H%M%S')}.log")
         sys.stdout = Tee(log_path)
@@ -688,6 +708,7 @@ def main():
     g.add_argument("--pilot", type=int, help="Sample this many chunks (saved to openie_pilot_ids.txt)")
     g.add_argument("--ids", nargs="+", help="Process these short ids (e.g. c0001 c0002)")
     g.add_argument("--all", action="store_true", help="Process the whole corpus")
+    g.add_argument("--from_index", type=int, help="Process chunks from this corpus position on (e.g. 896)")
     g.add_argument("--sample", type=int, help="Random chunks outside the pilot set (seeded by --seed)")
     r.add_argument("--model", default=cfg["model"])
     r.add_argument("--base_url", default=cfg["base_url"], help="Endpoint (Google or the reseller gateway)")
@@ -728,7 +749,14 @@ def main():
     b.add_argument("--thinking", default=cfg["thinking"], choices=list(THINKING_BODY))
     b.add_argument("--allow_missing", action="store_true")
     b.add_argument("--out", default=None)
+    b.add_argument("--base_openie", default=None,
+                   help="Frozen OpenIE file: passages found there are copied from it unchanged (corpus extension)")
+    for p in (r, b):
+        p.add_argument("--corpus", default=CORPUS_PATH, help="Corpus file (default: the frozen vnhistory corpus)")
+        p.add_argument("--meta", default=META_PATH, help="Chunk metadata (sections; optional)")
     args = ap.parse_args()
+    if hasattr(args, "corpus"):
+        CORPUS_PATH, META_PATH = args.corpus, args.meta
     if hasattr(args, "thinking"):
         RUN.update(model=getattr(args, "model", cfg["model"]) if args.cmd != "check" else cfg["model"],
                    thinking=args.thinking, cache_tag=getattr(args, "cache_tag", "") or "")
