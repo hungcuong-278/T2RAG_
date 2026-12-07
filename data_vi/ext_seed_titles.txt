@@ -1,0 +1,98 @@
+# vnhistory_ext seed titles (corpus extension for the held-out hard set), 2026-12-07
+# Two groups: (1) Mac, revived Le, Trinh and Nguyen lords, 1527-1786: many look-alike names
+# (Le/Ly/Tran temple names such as Than Tong, Anh Tong, Hien Tong, Du Tong) and many aliases;
+# (2) lesser-known people of the frozen eras (Ly - Tran - Ho - Le so).
+# fetch_articles.py probe resolves redirects and suggests fixes for missing titles.
+
+# --- group 1: overview
+Nhà Mạc
+Nhà Lê trung hưng
+Chúa Trịnh
+Chúa Nguyễn
+Chiến tranh Lê – Mạc
+Chiến tranh Trịnh – Nguyễn
+Nam – Bắc triều (Việt Nam)
+
+# --- group 1: Mac
+Mạc Thái Tông
+Mạc Hiến Tông
+Mạc Tuyên Tông
+Mạc Mậu Hợp
+Mạc Kính Điển
+Mạc Kính Cung
+Mạc Kính Khoan
+Mạc Kính Vũ
+Mạc Ngọc Liễn
+Mạc Đôn Nhượng
+
+# --- group 1: revived Le emperors
+Lê Trang Tông
+Lê Trung Tông (Lê trung hưng)
+Lê Anh Tông
+Lê Thế Tông
+Lê Kính Tông
+Lê Thần Tông
+Lê Chân Tông
+Lê Huyền Tông
+Lê Gia Tông
+Lê Hy Tông
+Lê Dụ Tông
+Lê Duy Phường
+Lê Thuần Tông
+Lê Ý Tông
+Lê Hiển Tông
+Lê Chiêu Thống
+
+# --- group 1: Trinh lords and court
+Trịnh Kiểm
+Trịnh Cối
+Trịnh Tùng
+Trịnh Tráng
+Trịnh Tạc
+Trịnh Căn
+Trịnh Cương
+Trịnh Giang
+Trịnh Doanh
+Trịnh Sâm
+Trịnh Khải
+Trịnh Cán
+Đặng Thị Huệ
+Hoàng Đình Ái
+Phùng Khắc Khoan
+Nguyễn Bỉnh Khiêm
+Lê Quý Đôn
+
+# --- group 1: Nguyen lords and court
+Nguyễn Kim
+Nguyễn Hoàng
+Nguyễn Phúc Nguyên
+Nguyễn Phúc Lan
+Nguyễn Phúc Tần
+Nguyễn Phúc Thái
+Nguyễn Phúc Chu
+Nguyễn Phúc Khoát
+Đào Duy Từ
+Nguyễn Hữu Dật
+Nguyễn Hữu Cảnh
+
+# --- group 2: lesser-known people of the frozen eras
+Lý Nhật Quang
+Lý Long Tường
+Tuệ Trung Thượng Sĩ
+Trần Quang Triều
+Trần Nguyên Đán
+Trần Quốc Khang
+Trần Quốc Tảng
+Thiên Thành công chúa
+Đỗ Khắc Chung
+Nguyễn Khoái
+Lê Phụ Trần
+Trần Quốc Chẩn
+Nguyễn Trung Ngạn
+Nguyễn Biểu
+Lê Cảnh Tuân
+Bùi Cầm Hổ
+Lê Khả
+Lê Văn Linh
+Lê Niệm
+Nguyễn Nhữ Lãm

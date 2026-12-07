@@ -3,6 +3,7 @@
 Run from the repo root:
     python data_vi/fetch_articles.py probe    --seeds data_vi/work/seed_titles.txt
     python data_vi/fetch_articles.py download --articles data_vi/articles.txt
+    (add --work data_vi/work/ext to write a corpus extension elsewhere; the default folder is not touched)
 
 probe:    resolves every seed title (redirects, missing pages, disambiguation pages),
           collects in-set links and redirect aliases, and suggests an article list.
@@ -135,7 +136,9 @@ def search(api, text, limit=3):
 
 def cmd_probe(args):
     api = Api(sleep=args.sleep)
-    seeds = read_titles(args.seeds)
+    seeds = []
+    for path in args.seeds:  # several files: e.g. the current article list + new seeds
+        seeds += [t for t in read_titles(path) if t not in seeds]
     print(f"{len(seeds)} seed titles. Resolving...", flush=True)
     rows = resolve(api, seeds)
 
@@ -187,16 +190,16 @@ def cmd_probe(args):
                        "in_in_set": len(in_links.get(t, set())), "degree": degree,
                        "aliases": len(aliases.get(t, [])), "note": note})
 
-    os.makedirs(WORK, exist_ok=True)
-    with open(os.path.join(WORK, "probe_report.csv"), "w", newline="", encoding="utf-8-sig") as f:
+    os.makedirs(args.work, exist_ok=True)
+    with open(os.path.join(args.work, "probe_report.csv"), "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=list(report[0].keys()))
         writer.writeheader()
         writer.writerows(report)
-    with open(os.path.join(WORK, "aliases.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(args.work, "aliases.json"), "w", encoding="utf-8") as f:
         json.dump({t: sorted(aliases[t]) for t in articles}, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(WORK, "link_graph.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(args.work, "link_graph.json"), "w", encoding="utf-8") as f:
         json.dump(out_links, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(WORK, "articles_suggested.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(args.work, "articles_suggested.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(suggested) + "\n")
 
     def show(label, items):
@@ -212,14 +215,14 @@ def cmd_probe(args):
     sizes = sorted(pages[t]["bytes"] for t in suggested)
     print(f"\nSuggested articles: {len(suggested)}  (total {sum(sizes) / 1e6:.1f} MB of wikitext, "
           f"median {sizes[len(sizes) // 2] if sizes else 0} bytes)")
-    print(f"API calls: {api.calls}. Files written to {WORK}/: probe_report.csv, aliases.json, "
+    print(f"API calls: {api.calls}. Files written to {args.work}/: probe_report.csv, aliases.json, "
           f"link_graph.json, articles_suggested.txt")
 
 
 def cmd_download(args):
     api = Api(sleep=args.sleep)
     titles = read_titles(args.articles)
-    raw_dir = os.path.join(WORK, "raw")
+    raw_dir = os.path.join(args.work, "raw")
     os.makedirs(raw_dir, exist_ok=True)
     t0, done, skipped, empty = time.time(), 0, 0, []
     for i, title in enumerate(titles, 1):
@@ -257,14 +260,17 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("probe")
-    p.add_argument("--seeds", default=os.path.join(WORK, "seed_titles.txt"))
+    p.add_argument("--seeds", nargs="+", default=[os.path.join(WORK, "seed_titles.txt")],
+                   help="One or more title files; titles of all files count as the set for in-set links")
     p.add_argument("--min_bytes", type=int, default=8000, help="Flag articles shorter than this (wikitext bytes)")
     p.add_argument("--min_links", type=int, default=3, help="Flag articles linked to fewer in-set articles")
     p.add_argument("--sleep", type=float, default=0.2)
+    p.add_argument("--work", default=WORK, help="Output folder (use a new one to keep the files of an earlier probe)")
     d = sub.add_parser("download")
     d.add_argument("--articles", default=os.path.join("data_vi", "articles.txt"))
     d.add_argument("--force", action="store_true", help="Download again even if the file exists")
     d.add_argument("--sleep", type=float, default=0.5)
+    d.add_argument("--work", default=WORK, help="Raw extracts go to <work>/raw")
     args = ap.parse_args()
     cmd_probe(args) if args.cmd == "probe" else cmd_download(args)
 
