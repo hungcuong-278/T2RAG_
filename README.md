@@ -45,7 +45,8 @@ python -m unittest discover tests
 
 ## Trạng thái
 
-- Code v6.2 qua 67/67 test bằng LLM giả.
+- Code trên `main` qua 123/123 test bằng LLM giả.
 - Đã có trên `vnhistory` v1.1 (test 116 câu, 2 lượt, `gemini-3.8-flash` trước 18/11): Standard RAG, HippoRAG2, T²RAG gốc, NOR, T²RAG+ `b,s1,s3` và `b,s1,s2,s3,s4`. Kết quả chính: tag `results-v6.1`.
-- Từ tối 18/11 gateway đổi model: proxy gửi `thinking: disabled` (`--thinking off`), kết quả mới không trộn với bảng cũ.
+- Từ tối 18/11 gateway đổi model. Proxy gửi `thinking: disabled` (`--thinking off`) nhưng đó chỉ là yêu cầu: model mới vẫn suy luận ngầm (khoảng 90% token đầu ra), không tắt được. Mọi phương pháp chịu như nhau; kết quả model mới không trộn với bảng cũ.
+- Model mới, 1 lượt: test 116 câu đủ 6 phương pháp (cache `t1h`); bộ khó `vnhistory_hard` 56 câu (`--corpus_from vnhistory`, cache `h1`).
 - Chưa làm: GĐ1 và bộ tiếng Anh (phần 1–2 notebook), `h2a` (đồ thị, Hướng 2), chỉnh `--s4_threshold`, `error_analysis.py` trên trace.
