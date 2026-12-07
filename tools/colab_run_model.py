@@ -7,7 +7,7 @@ Use in a Colab cell with a GPU runtime (T4):
 Settings come from environment variables (defaults in brackets):
     RUN_MODEL [gemini-4-hydrogen], RUN_TAG [hard56_hy1], RUN_CACHE [hy1],
     PRICE_IN / PRICE_OUT [1.0 / 5.0 USD per 1M tokens], BUDGET [15 USD: stop before a new batch above it],
-    RUN_METHODS [all six; or a comma list of trag, plus, plus_g, standard, hippo, nor],
+    RUN_METHODS [the six below; or a comma list of trag, plus, plus_g, plus_s5, standard, hippo, nor],
     RUN_EXTRA [extra run_colab.py flags for every method, e.g. "--answer_format short"],
     RUN_COMPARE [hard56_h1 on gemini-3.8-flash; or "<model>:<tag>" of the run to compare with]
 Every batch is backed up to MyDrive/T2RAG_outputs, so running the cell again skips finished batches.
@@ -33,9 +33,10 @@ BRANCH = os.environ.get("TEAM_BRANCH", "exp/model-hydrogen")
 DATASET, TOTAL = "vnhistory_hard", 56
 EXTRA = f"--corpus_from vnhistory --cache_tag {CACHE} " + os.environ.get("RUN_EXTRA", "")
 ALL = {"trag": ("trag", ""), "plus": ("trag_plus", "--fixes b,s1,s2,s3,s4"),
-       "plus_g": ("trag_plus", "--fixes b,s1,s2,s3,s4,g"), "standard": ("standard", ""), "hippo": ("hippo", ""),
+       "plus_g": ("trag_plus", "--fixes b,s1,s2,s3,s4,g"), "plus_s5": ("trag_plus", "--fixes b,s1,s2,s3,s4,s5"), "standard": ("standard", ""), "hippo": ("hippo", ""),
        "nor": ("nor", "")}
-PLAN = [ALL[k.strip()] for k in os.environ.get("RUN_METHODS", ",".join(ALL)).split(",") if k.strip()]
+SIX = "trag,plus,plus_g,standard,hippo,nor"
+PLAN = [ALL[k.strip()] for k in os.environ.get("RUN_METHODS", SIX).split(",") if k.strip()]
 CMP_MODEL, CMP_TAG = os.environ.get("RUN_COMPARE", "gemini-3.8-flash:hard56_h1").split(":")
 ROOT, DRIVE_OUT = "/content/T2RAG", "/content/drive/MyDrive/T2RAG_outputs"
 LABEL = MODEL.replace("/", "-").replace(":", "-")
