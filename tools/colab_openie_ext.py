@@ -7,7 +7,9 @@ Use in a Colab cell (the repo is cloned to /content/ext first):
 Runs inside the notebook kernel (Drive mount and Colab Secrets work only there).
 The OpenIE cache lives on Drive (MyDrive/T2RAG_outputs/openie_ext_cache), so a new session
 continues where the last one stopped and a finished chunk is never paid for twice.
-Output: MyDrive/T2RAG_outputs/openie_ext/openie_ext_results_ner.json (frozen records + new ones).
+Output: MyDrive/T2RAG_outputs/openie_ext/openie_ext_results_ner_<model>.json (frozen records + new ones).
+The model is OPENIE_MODEL (default gemini-4-hydrogen: gemini-3.8-flash, which made the frozen 896, is gone);
+PRICE_IN / PRICE_OUT (USD per 1M tokens) and KEY_BUDGET (USD per key) follow it.
 """
 import os
 import subprocess
@@ -18,8 +20,12 @@ from google.colab import drive, userdata
 REPO = "/content/ext"
 DRIVE_OUT = "/content/drive/MyDrive/T2RAG_outputs"
 CACHE = os.path.join(DRIVE_OUT, "openie_ext_cache")
-OUT = os.path.join(DRIVE_OUT, "openie_ext", "openie_ext_results_ner.json")
-COMMON = ["--corpus", "reproduce/dataset/vnhistory_ext_corpus.json", "--meta", "none", "--thinking", "off"]
+MODEL = os.environ.get("OPENIE_MODEL", "gemini-4-hydrogen")
+OUT = os.path.join(DRIVE_OUT, "openie_ext", f"openie_ext_results_ner_{MODEL}.json")
+COMMON = ["--corpus", "reproduce/dataset/vnhistory_ext_corpus.json", "--meta", "none", "--thinking", "off",
+          "--model", MODEL]
+PRICES = ["--price_in", os.environ.get("PRICE_IN", "1.0"), "--price_out", os.environ.get("PRICE_OUT", "5.0"),
+          "--key_budget", os.environ.get("KEY_BUDGET", "30")]
 
 drive.mount("/content/drive")
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "anthropic"], check=True)
@@ -48,7 +54,8 @@ def run(args):
     return proc.wait()
 
 
-code = run(["run", "--from_index", "896", "--workers", "4", "--min_interval", "1.0"] + COMMON)
+print(f"OpenIE model {MODEL}", flush=True)
+code = run(["run", "--from_index", "896", "--workers", "4", "--min_interval", "1.0"] + COMMON + PRICES)
 print(f"===== OpenIE run exit {code}", flush=True)
 if code == 0:
     code = run(["build", "--base_openie", "data_vi/release/openie_results_ner.json", "--out", OUT] + COMMON)
