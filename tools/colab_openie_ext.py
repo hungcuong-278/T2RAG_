@@ -10,6 +10,7 @@ continues where the last one stopped and a finished chunk is never paid for twic
 Output: MyDrive/T2RAG_outputs/openie_ext/openie_ext_results_ner_<model>.json (frozen records + new ones).
 The model is OPENIE_MODEL (default gemini-4-hydrogen: gemini-3.8-flash, which made the frozen 896, is gone);
 PRICE_IN / PRICE_OUT (USD per 1M tokens) and KEY_BUDGET (USD per key) follow it.
+OPENIE_THINKING: off (default) or low. OPENIE_IDS="c0896 c0897 ...": only these chunks, no build (a trial).
 """
 import os
 import subprocess
@@ -22,7 +23,9 @@ DRIVE_OUT = "/content/drive/MyDrive/T2RAG_outputs"
 CACHE = os.path.join(DRIVE_OUT, "openie_ext_cache")
 MODEL = os.environ.get("OPENIE_MODEL", "gemini-4-hydrogen")
 OUT = os.path.join(DRIVE_OUT, "openie_ext", f"openie_ext_results_ner_{MODEL}.json")
-COMMON = ["--corpus", "reproduce/dataset/vnhistory_ext_corpus.json", "--meta", "none", "--thinking", "off",
+THINKING = os.environ.get("OPENIE_THINKING", "off")
+IDS = os.environ.get("OPENIE_IDS", "").split()
+COMMON = ["--corpus", "reproduce/dataset/vnhistory_ext_corpus.json", "--meta", "none", "--thinking", THINKING,
           "--model", MODEL]
 PRICES = ["--price_in", os.environ.get("PRICE_IN", "1.0"), "--price_out", os.environ.get("PRICE_OUT", "5.0"),
           "--key_budget", os.environ.get("KEY_BUDGET", "30")]
@@ -54,9 +57,10 @@ def run(args):
     return proc.wait()
 
 
-print(f"OpenIE model {MODEL}", flush=True)
-code = run(["run", "--from_index", "896", "--workers", "4", "--min_interval", "1.0"] + COMMON + PRICES)
+print(f"OpenIE model {MODEL}, thinking {THINKING}" + (f", trial on {len(IDS)} chunks" if IDS else ""), flush=True)
+select = ["--ids"] + IDS if IDS else ["--from_index", "896"]
+code = run(["run"] + select + ["--workers", "4", "--min_interval", "1.0"] + COMMON + PRICES)
 print(f"===== OpenIE run exit {code}", flush=True)
-if code == 0:
+if code == 0 and not IDS:
     code = run(["build", "--base_openie", "data_vi/release/openie_results_ner.json", "--out", OUT] + COMMON)
     print(f"===== OpenIE build exit {code} -> {OUT}", flush=True)
