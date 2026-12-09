@@ -127,7 +127,7 @@ md("""
 Hàm dùng chung:
 - `backup()`: sao lưu lên Drive (chạy sau mỗi lệnh dài);
 - `usage()`: số lượt gọi, token và lỗi của gateway từ lúc bật proxy (để tính tiền);
-- `run_batches(...)`: chạy theo lô (mặc định 10 câu; MuSiQue và các bộ tiếng Anh dùng lô 50 vì mỗi lô phải nạp lại mô hình khoảng 2 phút), mỗi lô xong là sao lưu; bị ngắt thì **chạy lại đúng ô đó**, lô đã xong được bỏ qua; đủ lô thì gộp thành một file `<dataset>_<method>_<model>_<tag>.json`.
+- `run_batches(...)`: chạy theo lô (mặc định 10 câu; MuSiQue và các bộ tiếng Anh dùng lô 50 vì mỗi lô phải nạp lại mô hình khoảng 2 phút), mỗi lô xong là sao lưu và in giờ, EM của lô, tiền đã tiêu và thời gian còn lại (lô lỗi thì in 30 dòng cuối); bị ngắt thì **chạy lại đúng ô đó**, lô đã xong được bỏ qua; đủ lô thì gộp thành một file `<dataset>_<method>_<model>_<tag>.json`.
 
 Giá `gemini-3.8-flash`: 0,75 USD / 1 triệu token vào, 3,75 USD / 1 triệu token ra.
 """)
@@ -148,28 +148,68 @@ def usage(price_in=0.75, price_out=3.75):
 
 LLM_LABEL = LLM_NAME.replace('/', '-').replace(':', '-')
 
+import re, time, collections
+
+def _now():  # Vietnam time (Colab runs in UTC)
+    return time.strftime('%H:%M', time.gmtime(time.time() + 7 * 3600))
+
+KEEP = re.compile(r'^\\[\\d+/\\d+\\]|WARNING|Traceback|Error|error:|=== Results|ExactMatch|EM_lenient|-hop|Saved to|STOP')
+
+def _cost():
+    try:
+        u = json.loads(subprocess.check_output(['curl', '-s', 'localhost:4000/v1/usage']))
+        return u.get('in', 0) / 1e6 * 0.75 + u.get('out', 0) / 1e6 * 3.75
+    except Exception:
+        return None
+
 def run_batches(dataset, method, start, total, tag, extra='', size=10):
+    # per batch: time, EM, cost so far and ETA; on failure the last 30 lines
     fixes = ''
     if method == 'trag_plus':
         parts = extra.split('--fixes')
         fixes = parts[1].split()[0] if len(parts) > 1 else 'b,s1,s2,s3,s4'
     label = method + ('_fx-' + '-'.join(sorted(f for f in fixes.split(',') if f)) if method == 'trag_plus' else '')
-    files = []
-    for s in range(start, start + total, size):
+    starts = list(range(start, start + total, size))
+    files, done_times, c0 = [], [], _cost()
+    for k, s in enumerate(starts, 1):
         n = min(size, start + total - s)
         name = f'{dataset}_{label}_{LLM_LABEL}' + (f'_from{s}' if s else '') + f'_{n}q_{tag}.json'
         path = f'outputs/results/{name}'
-        if not os.path.exists(path):
-            print(f'--- lô {s}..{s + n - 1} ---')
-            os.system(f'python run_colab.py --dataset {dataset} --method {method} --start {s} --limit {n} '
-                      f'--tag {tag} {extra} {COMMON}')
+        head = f'[{_now()}] {label} lô {k}/{len(starts)} (câu {s}..{s + n - 1})'
+        if os.path.exists(path):
+            print(head, 'đã có, bỏ qua', flush=True)
+        else:
+            print(head, 'bắt đầu', flush=True)
+            t0, tail = time.time(), collections.deque(maxlen=30)
+            cmd = (f'python run_colab.py --dataset {dataset} --method {method} --start {s} --limit {n} '
+                   f'--tag {tag} {extra} {COMMON}')
+            p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                 text=True, bufsize=1)
+            for line in p.stdout:
+                tail.append(line)
+                if KEEP.search(line):
+                    print('    ' + line.rstrip(), flush=True)
+            p.wait()
             backup()
-        if not os.path.exists(path):
-            raise SystemExit(f'Lô {s}..{s + n - 1} chưa xong ({path}). Chạy lại ô này.')
+            if not os.path.exists(path):
+                print('    --- 30 dòng cuối của lô bị lỗi ---')
+                print(''.join(tail))
+                raise SystemExit(f'Lô {s}..{s + n - 1} chưa xong ({path}). Chạy lại ô này.')
+            mins = (time.time() - t0) / 60
+            done_times.append(mins)
+            em = json.load(open(path))['summary'].get('ExactMatch')
+            left = len(starts) - k
+            eta = left * sum(done_times) / len(done_times)
+            c = _cost()
+            spent = f' | đã tiêu ${c - c0:.2f} cho {label}, tổng ${c:.2f}' if c is not None and c0 is not None else ''
+            print(f'[{_now()}] xong lô {k}/{len(starts)} sau {mins:.1f} phút | EM lô {em}'
+                  f'{spent} | còn {left} lô ≈ {eta:.0f} phút', flush=True)
         files.append(path)
     out = f'outputs/results/{dataset}_{label}_{LLM_LABEL}_{tag}.json'
     os.system('python merge_results.py ' + ' '.join(files) + f' -o {out}')
     backup()
+    sm = json.load(open(out))['summary'] if os.path.exists(out) else {}
+    print(f'===== {label} XONG: EM {sm.get("ExactMatch")} | F1 {sm.get("F1")} | EM_lenient {sm.get("EM_lenient")}', flush=True)
     return out
 """)
 
