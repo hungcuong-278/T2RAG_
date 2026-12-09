@@ -34,7 +34,8 @@ def hop_chain(q):
     out = []
     for d in q.get("question_decomposition", []):
         p = paras[d["paragraph_support_idx"]] if d.get("paragraph_support_idx") is not None else None
-        out.append(((p["title"] + "\n" + p["text"]) if p else None, d.get("answer", "")))
+        body = (p.get("paragraph_text", p.get("text")) if p else None)
+        out.append(((p["title"] + "\n" + body) if p and body is not None else None, d.get("answer", "")))
     return out
 
 

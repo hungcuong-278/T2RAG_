@@ -9,8 +9,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import hard_analysis as ha  # noqa: E402
 
-P = [{"title": "A", "text": "A sinh ra B.", "is_supporting": True},
-     {"title": "B", "text": "B mất năm 1100.", "is_supporting": True}]
+# same paragraph fields as reproduce/dataset/vnhistory_hard.json
+P = [{"idx": 0, "title": "A", "paragraph_text": "A sinh ra B.", "is_supporting": True},
+     {"idx": 1, "title": "B", "paragraph_text": "B mất năm 1100.", "is_supporting": True}]
 Q = [{"id": "2hop_h001", "question": "q1", "answer": "1100", "answer_aliases": [], "paragraphs": P,
       "question_decomposition": [{"question": "con A?", "answer": "B", "paragraph_support_idx": 0},
                                  {"question": "B mất?", "answer": "1100", "paragraph_support_idx": 1}],
@@ -58,13 +59,27 @@ class TestHardAnalysis(unittest.TestCase):
         kind, hop, _ = ha.first_break(Q[0], trace(["A\nA sinh ra B.", "B\nB mất năm 1100."], [{"subject": "A", "predicate": "con", "object": "B"}]))
         self.assertEqual((kind, hop), ("final answer", 2))
 
+    def test_old_text_field_still_works(self):
+        q = dict(Q[0], paragraphs=[{"title": "A", "text": "x"}, {"title": "B", "text": "y"}])
+        self.assertEqual(ha.hop_chain(q)[0], ("A\nx", "B"))
+
+    def test_real_hard_set_file(self):
+        qs = ha.load_questions(os.path.join(ROOT, "reproduce", "dataset", "vnhistory_hard.json"))
+        self.assertEqual(len(qs), 56)
+        for q in qs.values():
+            chain = ha.hop_chain(q)
+            self.assertEqual(len(chain), int(q["id"][0]))
+            self.assertTrue(all(gold and gold.startswith(gold.split("\n")[0] + "\n") for gold, _ in chain))
+            self.assertTrue(all(a for _, a in chain))
+
     def test_report_tables_and_diff_rows(self):
         t = trace(["A\nA sinh ra B."], [{"subject": "A", "predicate": "con", "object": "B"}])
         base = self.run_file("trag", [("2hop_h001", 0), ("2hop_h002", 1)], [t, None])
         new = self.run_file("plus", [("2hop_h001", 1), ("2hop_h002", 0)], [None, t])
         out = os.path.join(self.d, "out.md")
         ha.main(["--questions", self.qpath, "--run", f"trag={base}", "--run", f"plus={new}", "--out", out])
-        md = open(out, encoding="utf-8").read()
+        with open(out, encoding="utf-8") as f:
+            md = f.read()
         self.assertIn("2 câu trag và plus khác nhau (plus đúng 1, trag đúng 1)", md)
         self.assertIn("| H1 alias | 1 | 100.0 (1) | 0.0 (0) |", md)
         self.assertIn("0 / missing passage bước 2", md)
