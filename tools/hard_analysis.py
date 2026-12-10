@@ -99,13 +99,14 @@ def report(runs, qs, base, new):
         md.append(f"| {n} | {pct(sum(r['em'] >= 1 for r in rows.values()), len(rows))} | {len(rows)} "
                   f"| {runs[n]['n_trace']} |")
 
-    md.append("\n## Nhãn lỗi × phương pháp (số câu, EM = 0)\n")
-    md.append("| Nhãn | " + " | ".join(names) + " |\n|---|" + "---|" * len(names))
+    traced = [n for n in names if runs[n]["n_trace"]]  # labels need the trace of every wrong answer
+    md.append("\n## Nhãn lỗi × phương pháp (số câu, EM = 0; chỉ các lượt có trace)\n")
+    md.append("| Nhãn | " + " | ".join(traced) + " |\n|---|" + "---|" * len(traced))
     for lab in ["gan_dung"] + ea.LABELS:
-        cells = [sum(em_label(r) == lab for r in runs[n]["rows"].values()) for n in names]
+        cells = [sum(em_label(r) == lab for r in runs[n]["rows"].values()) for n in traced]
         if any(cells):
             md.append(f"| {LABEL_VI[lab]} | " + " | ".join(map(str, cells)) + " |")
-    cells = [sum(r["em"] < 1 and r.get("format_error") for r in runs[n]["rows"].values()) for n in names]
+    cells = [sum(r["em"] < 1 and r.get("format_error") for r in runs[n]["rows"].values()) for n in traced]
     md.append("| (cột phụ) lỗi định dạng | " + " | ".join(map(str, cells)) + " |")
 
     md.append("\n## Kiểu khó × phương pháp (EM %, số câu trong ngoặc)\n")
@@ -154,11 +155,11 @@ def report(runs, qs, base, new):
         md.append("\n## Standard RAG và NoR\n")
         md.append(f"Cả hai đúng {c[(True, True)]}, chỉ Standard đúng {c[(True, False)]}, "
                   f"chỉ NoR đúng {c[(False, True)]}, cả hai sai {c[(False, False)]}.\n")
-        md.append("| Nhóm | n | Standard EM | NoR EM | Standard: câu sai đã lấy đủ đoạn vàng |\n|---|---|---|---|---|")
+        md.append("| Nhóm | n | Standard EM | NoR EM | Standard: câu sai có đủ đoạn vàng trong top 5 |\n|---|---|---|---|---|")
         for name, sel in (("H2", lambda q: "H2" in q.get("hard_types", [])),
                           ("không H2", lambda q: "H2" not in q.get("hard_types", []))):
             g = [i for i in ids if sel(qs[i])]
-            wrong_full = sum(s[i]["em"] < 1 and s[i].get("gold_docs_found") == s[i].get("gold_docs_total")
+            wrong_full = sum(s[i]["em"] < 1 and s[i]["rec"].get("gold_docs_found_first5") == s[i].get("gold_docs_total")
                              for i in g)
             md.append(f"| {name} | {len(g)} | {pct(sum(s[i]['em'] >= 1 for i in g), len(g))} "
                       f"| {pct(sum(n[i]['em'] >= 1 for i in g), len(g))} | {wrong_full} |")
